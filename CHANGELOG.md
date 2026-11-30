@@ -2,6 +2,20 @@
 
 Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round are not deleted: add `?archive` to the URL (for example `index.html?archive#home`) to see them again in the notes panel, marked “Retired in R2”.
 
+## R6 (Nov 30, 2026)
+
+From the Nov 30 Figma comments (Mary, Laura) and the UI Fixes R4 notes (Figma Read me › UI Fixes R4):
+- Live TV: the radio rows get a “WXXI Live Radio” heading with the same treatment as “Live TV Schedule” and “Live Events” (H2, red icon: headphones for radio).
+- Live events: new scenario (Scenarios › Live events). A live and an upcoming event, styled after the PBS.org Live TV designs (LIVE Event Row), above the Live TV & Radio row on Home and above the schedule on Live TV. Sample events from those designs.
+- New option: Row height on Live TV (standard or compact rows).
+- Mobile header: the PBS.org lockup (PBS | station ▾, search, menu). The menu matches the PBS.org mobile menu, with a Live Radio line under Live TV.
+- New option: Bottom player on phones (three lines, two lines, or one line without the logo tile). Two lines is recommended.
+- New option: Cookie and promo banners with the bottom player (banners above the player, player above the banners, or no coordination), with a Bottom banners scenario. Based on how dotorg-next places the Ketch cookie banner and the PromoBadge.
+- Stream name in the logo tile: “Logo only” is back as an option, with type as the fallback when there’s no logo (Mary).
+- Expanded player schedule: timestamps are 14px in the panel’s secondary color (Moon on Blue-Gray, Slate on Fog) and earlier rows no longer fade with opacity. The scrollbar uses dotorg-next’s schedule pattern (Fog thumb on dark, Slate on light).
+- Checked: the Now Playing badge shows on the playing card on phones.
+- Figma: Logo lab lockup spacing fixed (logos sized by equal area), card pattern options for neighboring radio cards (not in the prototype yet), Schedule row “No schedule” variant for the cells layout, and the R5 changes.
+
 ## R5 (Nov 20, 2026)
 
 From the R3 UI fixes notes (Figma Read me › UI Fixes R3):
