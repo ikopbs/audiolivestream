@@ -1185,6 +1185,35 @@ button.mm-i:hover{color:var(--pebble)}
 @container dev (max-width:767px){.pop-local,.pop-urgent{right:12px;left:12px;width:auto;top:60px}.pass-cols{grid-template-columns:1fr}}
 .dec.rules ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:12.5px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){.up-img.kb{animation:none}#bp .up{transition:none}.up-panel,.up-panel-in{transition:opacity .15s}}
+
+/* R7.2: compact radio cards (Mary): square logo tile, or no image */
+#bp .up.cmp{width:380px}
+.up.cmp .up-body{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 10px 12px 12px}
+.up.cmp .up-art{width:64px;height:64px;border-radius:6px;overflow:hidden;position:relative;display:grid;place-items:center;flex:none}
+.up.cmp .up-art .lockup{position:relative;z-index:1}
+.up.cmp .up-meta{padding:0;cursor:pointer;gap:2px}
+.up.cmp .up-meta .over{display:flex;align-items:center;gap:8px;text-transform:none}
+.up.cmp .up-meta .over>span{text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.up.cmp .up-t2{font-size:14px}
+.up.cmp .up-ctl{display:flex;align-items:center;gap:2px}
+.up.cmp .up-ctl .up-ic{width:32px;height:32px}
+.up.cmp .up-ppb svg{width:22px;height:22px}
+.up.cmp .up-prog{top:auto;bottom:0}
+.up.cmp.noimg .up-ppr{width:44px;height:44px;background:rgba(238,240,245,.12)}
+.up.cmp.noimg .up-ppr svg{width:20px;height:20px}
+#bp .up.cmp.m-card{width:auto;left:12px;right:12px}
+.up.cmp .up-x,.up.cmp.m-card .up-x{position:static}
+.up.cmp.m-card .up-pp{position:static;width:40px;height:40px}
+.up.cmp.m-card .up-art{width:56px;height:56px}
+.up.cmp.m-card .up-meta b{font-size:14px}
+
+/* R7.2: Details pill in the floating player */
+.up-det{--bp-fg:#fff;--bp-hover:var(--pebble);height:28px;padding:0 10px 0 12px;font-size:12px;gap:6px;border-color:rgba(255,255,255,.85)}
+.up-det svg{width:10px;height:10px}
+.up-det[aria-expanded="true"] svg{rotate:180deg}
+.up.cmp .up-det{border-color:var(--fog);color:var(--fog)}
+#bp .up.cmp{width:400px}
+.up.m-card:not(.cmp) .up-det{display:none}
 /* ===== Notes drawer ===== */
 .notes{width:400px;border-left:1px solid var(--pt-line);background:var(--pt-bg);overflow-y:auto;min-height:0}
 .notes[hidden]{display:none}
@@ -1398,7 +1427,7 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'dock', stationPlayer:'bar', art:'mesh', npStyle:'bars', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'dock', stationPlayer:'bar', art:'mesh', npStyle:'bars', upAudio:'square', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
@@ -2054,7 +2083,8 @@ function upHTML(kind, st, o) {
       ${st.sched ? `<div class="sch-list sch-scroll">${st.sched.map(e => `<div class="${NOW >= e.s && NOW < e.e ? 'cur' : e.e <= NOW ? 'past' : ''}"><time datetime="${new Date(e.s).toISOString()}">${NOW >= e.s && NOW < e.e ? 'Now' : fmtS(e.s, tz)}</time>${esc(e.t)}</div>`).join('')}</div>` : '<p class="up-none">No schedule available</p>'}
       ${sib.length ? `<div class="up-ph"><span>More from ${esc(st.station)} radio</span></div><div class="up-list">${sib.map(s => `<button class="up-li" data-play="${s.id}" data-switch="1"><span class="sq">${field(s, 'brand')}</span><span><b>${esc(s.name)}</b><span>${esc(nowOf(s).none ? s.freq : nowOf(s).title)}</span></span></button>`).join('')}</div>` : ''}`;
   }
-  const exp = `<button class="up-ic up-exp" data-expand="1" aria-expanded="${!!P.expanded}" aria-label="${P.expanded ? 'Hide' : 'Show'} ${kind === 'video' ? 'what’s next' : 'schedule and streams'}">${SVG.baCaret}</button>`;
+  // R7.2: a labelled Details pill (as on the bottom player since R5) instead of a bare caret
+  const exp = `<button class="bp-det up-det" data-expand="1" aria-expanded="${!!P.expanded}" aria-label="${P.expanded ? 'Hide' : 'Show'} ${kind === 'video' ? 'what’s next' : 'schedule and other streams'}"><span>${P.expanded ? 'Hide details' : 'Details'}</span>${SVG.baCaret}</button>`;
   const close = `<button class="up-ic up-x" data-upclose="1" aria-label="Close player">${SVG.baClose}</button>`;
   const mq = (k, s, tag = 'span', cls = '') => `<${tag} class="mq ${cls}" data-k="${k}"><span class="mq-in">${esc(s)}</span></${tag}>`;
   if (dock) return `<div class="up m-dock ${kind} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
@@ -2063,6 +2093,16 @@ function upHTML(kind, st, o) {
         <div class="up-meta" data-expand="1"><span class="over">${esc(over)}</span>${mq('t', title, 'b')}</div>
         <button class="up-ic up-pp" ${ppAttr}>${pp}</button>${close}</div></div>`;
   const paused = kind === 'video' ? !VID.playing : !isPlaying(st.id);
+  if (kind === 'audio' && S.opt.upAudio !== 'video') {
+    const sq = S.opt.upAudio === 'square';
+    return `<div class="up cmp ${sq ? 'sqa' : 'noimg'} ${mob ? 'm-card' : ''} audio ${paused ? 'paused' : ''} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
+      <div class="up-panel" ${P.expanded ? '' : 'inert'}><div class="up-panel-in">${panel}</div></div>
+      <div class="up-body">${prog}
+        ${sq ? `<div class="up-art">${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, 12)}</div>` : `<button class="up-pp up-ppr" ${ppAttr}>${pp}</button>`}
+        <div class="up-meta" data-expand="1"><span class="over">${liveBadge(true)}<span>${esc(over)}</span></span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
+        <div class="up-ctl">${sq ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}${exp}${close}</div>
+      </div></div>`;
+  }
   return `<div class="up ${mob ? 'm-card' : ''} ${kind} ${paused ? 'paused' : ''} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
     <div class="up-panel" ${P.expanded ? '' : 'inert'}><div class="up-panel-in">${panel}</div></div>
     <div class="up-body">
@@ -2129,7 +2169,7 @@ function bottomPlayer() {
   requestAnimationFrame(() => { const bar = el.querySelector('.bp-bar'); setBarH(hide || !bar || float ? 0 : bar.offsetHeight); });
 }
 // Logo artwork scales with its tile: shrink any lockup that doesn't fit 84% of its square.
-const SQUARES = '.sq,.bp-art,.sq-spec,.st-art,.b-np-art,.up-media';
+const SQUARES = '.sq,.bp-art,.sq-spec,.st-art,.b-np-art,.up-media,.up-art';
 function fitLockups(root) {
   if (!root) return;
   root.querySelectorAll('.lockup').forEach(lk => {
@@ -2490,9 +2530,14 @@ const DENSITY_NOTE = { key:'density', title:'Row height on Live TV', sub:'Turn o
   ['compact','Compact rows','Schedule rows drop to 84px: title and time, with the play icon left out (the whole cell still plays). Event cards drop to 96px. Live events, TV and radio sit closer to one screen.'] ],
   why:'With live events, TV channels and radio, Live TV gets long. Compact rows show more of it on landing; the cost is room for longer titles, which cut off sooner.' };
 const UP_NOTE = { key:'player', title:'Player on PBS.org', sub:'Design team, Dec 2', opts:[
-  ['float','Floating player, lower right','One player for both radio and the video that follows you around the site: a card in the lower-right corner, built from the Floating Video Player. Start radio, or scroll away from a video that’s playing (Watch Now on the home page, or Live TV), and it moves into the card. Press ↖ to go back to the full player.',true],
+  ['float','Floating player, lower right','One player for both radio and the video that follows you around the site: a card in the lower-right corner, built from the Floating Video Player. Start radio, or scroll away from a video that’s playing (Watch Now on the home page, or Live TV), and it moves into the card. Press ↖ to go back to the full player; Details opens the schedule or what’s next.',true],
   ['bar','Bottom player (R1–R6)','The full-width bar from earlier rounds. Still the default on station sites.'] ],
   why:'PBS.org is video first. A full-width bar reads as a radio site and competes with the cookie banner and promo badge along the bottom. A corner card holds radio and minimized video in one place, the way people already know from YouTube and Netflix, and stays out of the way of every other popup on PBS.org.' };
+const UPA_NOTE = { key:'upAudio', title:'Floating player for radio', sub:'Mary, Dec 3 · play a radio card', opts:[
+  ['video','16:9, like the video player (R7)','Radio uses the same 16:9 card as a minimized video, with the stream’s art and logo. Seamless when you switch between radio and video, but it reads as video and takes the most space.'],
+  ['square','Square logo tile','A small square logo tile next to the program, like album art in music players: LIVE and the stream name, the program, then play/pause, schedule and close. About 88px tall.',true],
+  ['none','No image','Just the text and controls: play/pause, LIVE and the stream name, the program, schedule and close. The smallest (about 64px tall); the station shows up only as text.'] ],
+  why:'Radio has no picture, so a 16:9 area mostly shows art and can be mistaken for video. A square tile keeps the station’s logo, which stations care about, in a card a third the height. Video keeps the 16:9 card.' };
 const UPM_NOTE = { key:'mplayer', title:'Floating player on phones', sub:'Switch to Mobile', opts:[
   ['dock','Docked compact bar','A slim bar along the bottom: thumbnail or logo tile, title, play/pause and close. Tap the text for the schedule or what’s next. Banners stack above it.'],
   ['card','Small floating card','The same card as desktop, smaller (60% of the width), in the lower-right corner. Covers some content, but looks the same as on desktop.'] ],
@@ -2543,7 +2588,7 @@ function decCard(d) {
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;
 function renderNotes() {
   const box = document.getElementById('notesIn');
-  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPM_NOTE, ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
+  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPM_NOTE, ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
   const seen = new Set();
   box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams appear with their real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.' }[S.page]}</p>
     ${(() => { const uniq = decs.filter(d => { if (seen.has(d.key)) return false; seen.add(d.key); return true; });
