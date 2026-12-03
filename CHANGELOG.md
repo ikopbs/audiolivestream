@@ -2,6 +2,22 @@
 
 Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round are not deleted: add `?archive` to the URL (for example `index.html?archive#home`) to see them again in the notes panel, marked “Retired in R2”.
 
+## R7 (Dec 3, 2026)
+
+From the Dec 2 design team review (Figma Read me › UI Fixes R5) and comments from Mary, Laura and Iko:
+- PBS.org player: PBS.org is video first, so the bottom player becomes the alternative there. New default: a floating player in the lower right, built from the Floating Video Player, that holds both radio and the video that follows you around the site.
+  - Press Watch Now on the home page, or watch Live TV, then scroll or navigate away: the video shrinks into the card and keeps playing. ↖ goes back to the full player.
+  - Starting radio stops the video; starting a video pauses radio. The card swaps in place.
+- Phones: two options for the team, a docked compact bar or a small floating card.
+- Station sites keep the bottom player by default, with the floating player as an option.
+- Popups: the player avoids everything in Laura's audit of PBS.org popups. It owns the lower right, rises above the cookie banner and promo badge, and stays under the Passport modal (radio keeps playing, video pauses). New scenario: Other popups (localization, Passport, emergency message), next to Bottom banners.
+- Motion: enters by rising and fading in (280ms), a video travels from the page into the card (360ms) and back, closes by fading and dropping (200ms), and rises with banners (300ms). Only fades with reduced motion. The full spec is in Figma (🎬 Floating player).
+- Header: one "Live" item with a tooltip like Shop's, "Watch live TV and listen to live radio" (Mary's suggestion, decided Dec 3). The phone menu has one "Live" line. The hover menu with Live TV and Live Radio is retired to `?archive`.
+- Radio card art: a mesh of the stream's blues replaces the broadcast rings everywhere, so nothing is cut off at card edges. The rings stay as an option.
+- Badges: 4px corners on every badge (LIVE, Now Playing, Live Events).
+- New option: Now playing on Live TV as animated bars under the channel logo, as in the PBS TV apps.
+- New option: Now Playing in place of the LIVE badge on home page cards (Laura).
+
 ## R6 (Nov 30, 2026)
 
 From the Nov 30 Figma comments (Mary, Laura) and the UI Fixes R4 notes (Figma Read me › UI Fixes R4):
