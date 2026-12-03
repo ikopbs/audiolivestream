@@ -1212,7 +1212,9 @@ button.mm-i:hover{color:var(--pebble)}
 .up-det svg{width:10px;height:10px}
 .up-det[aria-expanded="true"] svg{rotate:180deg}
 .up.cmp .up-det{border-color:var(--fog);color:var(--fog)}
-#bp .up.cmp{width:400px}
+#bp .up.cmp{width:min(500px,calc(100% - 48px))}
+.up.cmp .up-body{gap:16px;padding:14px 14px 14px 14px}
+.up.cmp .up-ctl{gap:8px}
 .up.m-card:not(.cmp) .up-det{display:none}
 /* ===== Notes drawer ===== */
 .notes{width:400px;border-left:1px solid var(--pt-line);background:var(--pt-bg);overflow-y:auto;min-height:0}
@@ -2535,7 +2537,7 @@ const UP_NOTE = { key:'player', title:'Player on PBS.org', sub:'Design team, Dec
   why:'PBS.org is video first. A full-width bar reads as a radio site and competes with the cookie banner and promo badge along the bottom. A corner card holds radio and minimized video in one place, the way people already know from YouTube and Netflix, and stays out of the way of every other popup on PBS.org.' };
 const UPA_NOTE = { key:'upAudio', title:'Floating player for radio', sub:'Mary, Dec 3 · play a radio card', opts:[
   ['video','16:9, like the video player (R7)','Radio uses the same 16:9 card as a minimized video, with the stream’s art and logo. Seamless when you switch between radio and video, but it reads as video and takes the most space.'],
-  ['square','Square logo tile','A small square logo tile next to the program, like album art in music players: LIVE and the stream name, the program, then play/pause, schedule and close. About 88px tall.',true],
+  ['square','Square logo tile','A small square logo tile next to the program, like album art in music players: LIVE and the stream name, the program, then play/pause, Details and close. 500px wide, about 100px tall. Wider than the 402px video card so the text has room; both share the same corner.',true],
   ['none','No image','Just the text and controls: play/pause, LIVE and the stream name, the program, schedule and close. The smallest (about 64px tall); the station shows up only as text.'] ],
   why:'Radio has no picture, so a 16:9 area mostly shows art and can be mistaken for video. A square tile keeps the station’s logo, which stations care about, in a card a third the height. Video keeps the 16:9 card.' };
 const UPM_NOTE = { key:'mplayer', title:'Floating player on phones', sub:'Switch to Mobile', opts:[

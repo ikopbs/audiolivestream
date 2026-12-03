@@ -15,7 +15,7 @@ From the Dec 2 design team review (Figma Read me › UI Fixes R5) and comments f
 - Header: one "Live" item with a tooltip like Shop's, "Watch live TV and listen to live radio" (Mary's suggestion, decided Dec 3). The phone menu has one "Live" line. The hover menu with Live TV and Live Radio is retired to `?archive`.
 - Radio card art: a mesh of the stream's blues replaces the broadcast rings everywhere, so nothing is cut off at card edges. The rings stay as an option.
 - Badges: 4px corners on every badge (LIVE, Now Playing, Live Events).
-- Floating player for radio (Mary, Dec 3): three options. A: 16:9 like the video player. B (recommended, default): a square logo tile next to the program, about a third of the height. C: no image, the smallest. Video keeps the 16:9 card.
+- Floating player for radio (Mary, Dec 3): three options. A: 16:9 like the video player. B (recommended, default): a square logo tile next to the program, about a third of the height, in a 500px-wide card so the title gets two full lines (video keeps the 402px card; both share the same corner). C: no image, the smallest. Video keeps the 16:9 card.
 - Floating player: the expand caret is now the labelled Details pill (Hide details when open), as on the bottom player since R5. People didn't know what the caret did.
 - Floating player titles: on desktop the title wraps to two lines (as in the Floating Video Player), so long program names read in full without motion. Phones keep scroll-once, and hovering the text replays it.
 - Now playing on Live TV: animated bars under the channel logo, as in the PBS TV apps, are the new default (recommended). The Now Playing badge in the cell stays as an option.
