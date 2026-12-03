@@ -1396,7 +1396,7 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'live', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'dock', stationPlayer:'bar', art:'mesh', npStyle:'badge', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'dock', stationPlayer:'bar', art:'mesh', npStyle:'badge', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
@@ -1405,7 +1405,7 @@ if (!['A', 'B', 'C', 'D'].includes(S.opt.bar)) S.opt.bar = 'A';
 if (!['card', 'embed', 'header', 'below'].includes(S.opt.widget)) S.opt.widget = 'card';
 // R2 (Nov 19 review): options that were not kept. They stay in the code and come back with ?archive in the URL.
 const ARCHIVE = /(^|[?&#])archive\b/.test(location.search + '&' + location.hash.slice(1));
-const RETIRED = { homeTile:['B','C'], navLive:['radio','tv'], av:['ask','end'], bar:['B','C','D'], marquee:['loop','off'], panelBg:['navy'],
+const RETIRED = { homeTile:['B','C'], navLive:['radio','tv','live'], av:['ask','end'], bar:['B','C','D'], marquee:['loop','off'], panelBg:['navy'],
   imagery:['art','scenery'], label:['full'], color:['station','genre'], logoSize:['box','height'], logoPad:['delivered'], logoVariant:['white','wcob'],
   vizAccent:['purple','yellow'], livePlace:['section','grid'], liveClick:['banner','bar','drawer'], theme:['brand'], badge:['radio','dot'] };
 const isRetired = (k, v) => (RETIRED[k] || []).includes(v);
@@ -2463,11 +2463,11 @@ const BADGE_NOTE = { key:'badge', title:'Radio badge', sub:'Tiles, player area, 
   ['dot','Red dot + LIVE + headphones','Identical to the Live TV bug, with headphones after “Live.”',true,'B'] ],
   why:'TV tiles say just “LIVE,” so radio drops “RADIO” too. B keeps the red dot meaning “live” the same on TV and radio, and the headphones say it’s audio. A reads as audio first, but loses the shared live dot.' };
 const NAV_NOTE = { key:'navLive', title:'Live radio in the PBS.org header', sub:'Hover the header item', opts:[
-  ['live','“Live” with a menu: Live TV or Live Radio','Live TV becomes “Live” with the red dot. Hovering opens a menu like Shop and Donate, with Live TV and Live Radio. Clicking “Live” still goes to Live TV, so nothing changes for people who don’t hover.',true],
+  ['live','“Live” with a menu: Live TV or Live Radio','Live TV becomes “Live” with the red dot. Hovering opens a menu like Shop and Donate, with Live TV and Live Radio. Clicking “Live” still goes to Live TV, so nothing changes for people who don’t hover.'],
   ['radio','A “Live Radio” item next to Live TV','A second header item with the headphones icon. Hovering lists the station’s streams to play right there, with a link to the radio schedule on Live TV.'],
-  ['tip','“Live” with a tooltip, like Shop','Mary’s suggestion: one “Live” item (desktop and mobile) that goes to Live TV & Radio. Hovering shows a tooltip like Shop’s: “Watch live TV and listen to live radio.” On phones the menu has one “Live” line.'],
+  ['tip','“Live” with a tooltip, like Shop','One “Live” item (desktop and mobile) that goes to Live TV & Radio. Hovering shows a tooltip like Shop’s: “Watch live TV and listen to live radio.” On phones the menu has one “Live” line.',true],
   ['tv','Live TV only (today)','No header change. Radio is reached from the Live TV row on the home page and from the radio rows on Live TV.'] ],
-  why:'“Live” adds radio without adding a header item (at tablet widths My Station and My List already drop off), and stations without radio simply show Live TV. Menus open on hover with a mouse; on phones they open on tap.' };
+  why:'Mary’s suggestion, agreed Dec 3. One “Live” item adds radio without a new header item or a menu to open: the tooltip says what’s there, and the page itself holds both live TV and live radio. It matches the Shop tooltip people already see, and works the same on phones.' };
 const MARQUEE_NOTE = { key:'marquee', title:'Long titles in the bottom player', sub:'Try Stream names: Long, on mobile', opts:[
   ['once','Scroll once, then rest','When a line is cut off, it waits a moment, scrolls to show the rest, and slides back. Lines take turns: title, then details, then stream name. Runs again when the program changes, or when you hover over it.',true],
   ['loop','Keep scrolling','The title repeats for as long as it’s cut off, like many podcast apps. Pauses while you hover over it. Other lines stay cut off.'],
@@ -2523,7 +2523,7 @@ const PLAYER_NOTE = { key:'bar', title:'Bottom player', sub:'Persists across pag
   why:'People already use the PBS video player, so the same icons in the same places mean nothing new to learn. There’s no seek bar: live radio can’t be scrubbed, and pause means stop and rejoin live.' };
 
 // Decided items read as notes, not options: no letters, badges or buttons.
-const DECIDED_IN = { badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20' };
+const DECIDED_IN = { navLive:'R7 · Dec 3 (Mary’s suggestion)', badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20' };
 const isDecided = (d) => d.opts.filter(o => !isRetired(d.key, o[0])).length === 1;
 function decNote(d) {
   const o = d.opts.find(x => !isRetired(d.key, x[0]));
