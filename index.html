@@ -1125,6 +1125,8 @@ button.mm-i:hover{color:var(--pebble)}
 .up-meta b{font-size:15px;line-height:1.35}
 .up-meta .l2{font-size:13px;color:var(--moon)}
 .up-meta .mq-in{font:inherit;color:inherit;white-space:nowrap}
+/* R7.1: on the desktop card the title wraps to two lines (no motion needed); phones keep scroll-once */
+.up-t2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.35}
 .up-panel{max-height:0;overflow:hidden;transition:max-height .28s cubic-bezier(.2,0,0,1);background:var(--paynes);border-bottom:1px solid rgba(148,161,178,.18)}
 .up.expanded .up-panel{max-height:360px;overflow:auto}
 .up-panel-in{padding:6px 16px 12px;opacity:0;transition:opacity .2s}
@@ -2068,7 +2070,7 @@ function upHTML(kind, st, o) {
         <div class="up-ov">${ret}${close}${kind === 'video' || mob ? `<button class="up-pp" ${ppAttr}>${pp}</button>` : ''}
           <div class="up-bot">${kind === 'audio' && !mob ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}${kind === 'video' || !mob ? `<button class="up-ic" data-mute="1" aria-label="${P.vol ? 'Mute' : 'Unmute'}">${P.vol ? SVG.baVol : SVG.baMute}</button>` : ''}${live}<span class="up-sp"></span>${exp}${kind === 'video' && !mob ? `<button class="up-ic" aria-label="Fullscreen" tabindex="-1">${SVG.upFs}</button>` : ''}</div></div>
         ${prog}</div>
-      <div class="up-meta"><span class="over">${esc(over)}</span>${mq('t', title, 'b')}${mob ? '' : mq('s', sub, 'span', 'l2')}</div>
+      <div class="up-meta"><span class="over">${esc(over)}</span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${mob ? '' : mq('s', sub, 'span', 'l2')}</div>
     </div></div>`;
 }
 function floatPlayer(el) {
@@ -2166,7 +2168,7 @@ function marquee(root, replay) {
     inner.onanimationend = () => el.classList.add('mq-done');
   }
 }
-document.addEventListener('pointerenter', (e) => { const b = e.target.closest && e.target.closest('.bp-t,.fl-info'); if (b && e.target === b && S.opt.marquee === 'once') { b.querySelectorAll('.mq').forEach(m => delete MQ[m.dataset.k + '|' + m.textContent]); marquee(b); } }, true);
+document.addEventListener('pointerenter', (e) => { const b = e.target.closest && e.target.closest('.bp-t,.fl-info,.up-meta'); if (b && e.target === b && S.opt.marquee === 'once') { b.querySelectorAll('.mq').forEach(m => delete MQ[m.dataset.k + '|' + m.textContent]); marquee(b); } }, true);
 let BAR_H = 0, BN_H = 0;
 function padVp() { document.getElementById('vp').style.paddingBottom = (BAR_H + (S.opt.banner === 'none' ? 0 : BN_H)) + 'px'; }
 function setBarH(h) { BAR_H = h; document.getElementById('device').style.setProperty('--bar-h', h + 'px'); padVp(); }
@@ -2469,7 +2471,7 @@ const NAV_NOTE = { key:'navLive', title:'Live radio in the PBS.org header', sub:
   ['tv','Live TV only (today)','No header change. Radio is reached from the Live TV row on the home page and from the radio rows on Live TV.'] ],
   why:'Mary’s suggestion, agreed Dec 3. One “Live” item adds radio without a new header item or a menu to open: the tooltip says what’s there, and the page itself holds both live TV and live radio. It matches the Shop tooltip people already see, and works the same on phones.' };
 const MARQUEE_NOTE = { key:'marquee', title:'Long titles in the bottom player', sub:'Try Stream names: Long, on mobile', opts:[
-  ['once','Scroll once, then rest','When a line is cut off, it waits a moment, scrolls to show the rest, and slides back. Lines take turns: title, then details, then stream name. Runs again when the program changes, or when you hover over it.',true],
+  ['once','Scroll once, then rest','When a line is cut off, it waits a moment, scrolls to show the rest, and slides back. Lines take turns: title, then details, then stream name. Runs again when the program changes, or when you hover over it. On the desktop floating player the title wraps to two lines instead, since the card has room.',true],
   ['loop','Keep scrolling','The title repeats for as long as it’s cut off, like many podcast apps. Pauses while you hover over it. Other lines stay cut off.'],
   ['off','Cut off with …','Today’s behavior. Tapping the text opens the full title in the expanded player.'] ],
   why:'Scrolling once lets people read the whole title without text moving at the edge of the screen the whole time (WCAG 2.2.2 asks for a way to pause anything that moves for more than 5 seconds). With reduced motion turned on, lines stay cut off and tapping opens the full title.' };

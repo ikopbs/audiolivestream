@@ -15,6 +15,7 @@ From the Dec 2 design team review (Figma Read me › UI Fixes R5) and comments f
 - Header: one "Live" item with a tooltip like Shop's, "Watch live TV and listen to live radio" (Mary's suggestion, decided Dec 3). The phone menu has one "Live" line. The hover menu with Live TV and Live Radio is retired to `?archive`.
 - Radio card art: a mesh of the stream's blues replaces the broadcast rings everywhere, so nothing is cut off at card edges. The rings stay as an option.
 - Badges: 4px corners on every badge (LIVE, Now Playing, Live Events).
+- Floating player titles: on desktop the title wraps to two lines (as in the Floating Video Player), so long program names read in full without motion. Phones keep scroll-once, and hovering the text replays it.
 - Now playing on Live TV: animated bars under the channel logo, as in the PBS TV apps, are the new default (recommended). The Now Playing badge in the cell stays as an option.
 - New option: Now Playing in place of the LIVE badge on home page cards (Laura).
 
