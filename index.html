@@ -1068,6 +1068,121 @@ button.mm-i:hover{color:var(--pebble)}
 /* R6.1: radio channel column: center every line of the lockup, like the TV logos above (logo was left-aligned, text centered) */
 .ch-btn .lockup{align-items:center;text-align:center}
 .ch-btn .lk-t{text-align:center}
+
+/* ===== R7 (design team, Dec 2) ===== */
+/* badges: 4px corners everywhere (LIVE, Now Playing, Live Events) */
+.bug,.bug.radio,.bug.radio.min,.np-badge,.li .np,.ev-badge{border-radius:4px}
+/* mesh-gradient card art */
+.field.mesh{background:radial-gradient(55% 75% at var(--ax) var(--ay),var(--m1) 0,transparent 72%),radial-gradient(65% 90% at var(--bx) var(--by),var(--c2) 0,transparent 75%),radial-gradient(80% 100% at var(--cx) var(--cy),color-mix(in srgb,var(--c1) 70%,#000525) 0,transparent 80%),var(--c1)}
+.field.mesh::before{display:none}
+/* Live nav tooltip (like Shop) */
+.tipw{position:relative}
+.ntip{position:absolute;left:50%;top:calc(100% + 14px);translate:-50% 0;width:300px;padding:20px 22px;border-radius:10px;background:var(--blue-gray);color:var(--fog);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;z-index:40}
+.ntip::before{content:"";position:absolute;top:-8px;left:50%;translate:-50% 0;border:8px solid transparent;border-top:0;border-bottom-color:var(--blue-gray)}
+.ntip p{margin:0 0 14px;font-size:15px;line-height:1.45;font-weight:400}
+.ntip-b{border:2px solid var(--fog);background:none;color:var(--fog);border-radius:9999px;padding:6px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tipw:hover .ntip,.tipw:focus-within .ntip{opacity:1;visibility:visible}
+/* Now Playing in place of LIVE (home cards) */
+.np-badge.np-top{margin:0}
+/* Now playing bars under the channel logo (TV apps) */
+.ch-eq{display:flex;justify-content:center;color:var(--fog);margin-top:6px}
+.ch-eq .eq{height:14px;gap:3px}.ch-eq .eq i{width:3px}
+/* home hero playing the episode inline */
+.hero.vplaying img{opacity:.8}
+.hero-v{position:absolute;inset:auto 0 0 0;z-index:2;display:flex;align-items:center;gap:16px;padding:12px var(--si) 14px;background:linear-gradient(0deg,rgba(0,5,37,.85),transparent)}
+.hero-vpp{width:28px;height:28px;border:0;background:none;color:#fff;padding:0;cursor:pointer}.hero-vpp svg{width:22px;height:22px;fill:currentColor}
+.hero-vbar{flex:1;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--fog)}
+.hero-vbar .up-prog{position:relative;flex:1;height:3px}
+/* ----- floating player (lower right) ----- */
+#bp .up{position:absolute;right:24px;bottom:calc(24px + var(--bn-h,0px));width:360px;z-index:46;border-radius:10px;background:var(--paynes);color:var(--fog);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(148,161,178,.18);overflow:hidden;font-family:var(--sans);transition:bottom .3s cubic-bezier(.2,0,0,1);display:flex;flex-direction:column}
+.up-media{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center;overflow:hidden}
+.up.audio .up-media .lockup{position:relative;z-index:1}
+.up-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up-img.kb{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.06) translate(-1%,-1%)}}
+.up-badge{position:absolute;left:12px;top:12px;z-index:2}
+.up-ov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:linear-gradient(0deg,rgba(0,5,37,.7),rgba(0,5,37,0) 45%,rgba(0,5,37,.35));opacity:0;transition:opacity .2s}
+.up-media:hover .up-ov,.up-media:focus-within .up-ov,.up.paused .up-ov{opacity:1}
+.up.audio .up-ov{opacity:1;background:linear-gradient(0deg,rgba(0,5,37,.55),rgba(0,5,37,0) 40%)}
+.up-ppb svg{width:22px;height:22px}
+.up-ic{width:28px;height:28px;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.up-ic svg{width:18px;height:18px;fill:currentColor}
+.up-ret{position:absolute;left:10px;top:10px}.up-x{position:absolute;right:10px;top:10px}
+.up.audio .up-ret{left:auto;right:44px}
+.up-pp{width:56px;height:56px;border:0;border-radius:50%;background:rgba(0,5,37,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
+.up-pp svg{width:26px;height:26px;fill:currentColor}
+.up-bot{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:10px;font-size:12px}
+.up-sp{flex:1}
+.up-live{font-size:11px;font-weight:700;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px}
+.up-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.up-time{font-variant-numeric:tabular-nums}
+.up-exp[aria-expanded="true"] svg{rotate:180deg}
+.up-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.3);z-index:4}
+.up-prog i{display:block;height:100%;background:var(--coral)}
+.up.audio .up-prog i{background:var(--fog)}
+.up-meta{padding:12px 16px 14px;display:grid;gap:3px;min-width:0}
+.up-meta .over{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--pebble);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-meta b{font-size:15px;line-height:1.35}
+.up-meta .l2{font-size:13px;color:var(--moon)}
+.up-meta .mq-in{font:inherit;color:inherit;white-space:nowrap}
+.up-panel{max-height:0;overflow:hidden;transition:max-height .28s cubic-bezier(.2,0,0,1);background:var(--paynes);border-bottom:1px solid rgba(148,161,178,.18)}
+.up.expanded .up-panel{max-height:360px;overflow:auto}
+.up-panel-in{padding:6px 16px 12px;opacity:0;transition:opacity .2s}
+.up.expanded .up-panel-in{opacity:1;transition-delay:.12s}
+.up-ph{display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--pebble)}
+.up-panel .sch-list{--bp-sub:var(--moon);--bp-fg:#fff;max-height:186px}
+.up-panel .sch-list div time{color:var(--moon)}.up-panel .sch-list div.past{color:var(--moon)}
+.up-list{display:grid;gap:4px}
+.up-li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:6px;border:0;border-radius:6px;background:none;color:var(--fog);text-align:left;font:inherit;cursor:pointer}
+.up-li:hover,.up-li.cur{background:rgba(148,161,178,.14)}
+.up-li img,.up-li .sq{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;position:relative;overflow:hidden;display:block}
+.up-li b{display:block;font-size:13px}.up-li span span{display:block;font-size:12px;color:var(--moon)}
+.up-none{margin:0 0 8px;font-size:13px;color:var(--moon)}
+/* phones: small floating card */
+#bp .up.m-card{width:60%;right:12px;bottom:calc(12px + var(--bn-h,0px) + env(safe-area-inset-bottom,0px))}
+.up.m-card .up-meta{padding:8px 10px 10px}.up.m-card .up-meta b{font-size:13px}.up.m-card .up-meta .over{font-size:10px}
+.up.m-card .up-pp{width:40px;height:40px}.up.m-card .up-pp svg{width:18px;height:18px}
+.up.m-card .up-bot{display:none}.up.m-card .up-ov{opacity:1;background:rgba(0,5,37,.25)}
+.up.m-card .up-ret{display:none}
+.up.m-card.audio .up-ov{display:block;background:linear-gradient(0deg,rgba(0,5,37,.5),transparent 50%)}
+.up.m-card.audio .up-pp{position:absolute;left:8px;bottom:8px;width:34px;height:34px}.up.m-card.audio .up-x{top:6px;right:6px}
+.up.m-card .up-badge{left:8px;top:8px}
+/* phones: docked compact bar */
+#bp .up.m-dock{left:0;right:0;bottom:var(--bn-h,0px);width:auto;border-radius:0;box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+.up.m-dock .up-body{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px)) 12px}
+.up.m-dock .up-media{width:80px;border-radius:4px}
+.up.m-dock.audio .up-media{width:44px;aspect-ratio:1}
+.up.m-dock .up-badge{display:none}
+.up.m-dock .up-meta{padding:0;cursor:pointer}
+.up.m-dock .up-pp{width:32px;height:32px;background:none}.up.m-dock .up-pp svg{width:22px;height:22px}
+.up.m-dock .up-prog{top:0;bottom:auto}
+.up.m-dock .up-x{position:static}
+.up.m-dock.expanded{top:0}.up.m-dock.expanded .up-panel{max-height:none;flex:1}
+/* bottom banners with the floating player: banners keep the bottom; the card rises */
+#bnr.bn-float{bottom:0;z-index:60}
+/* other popups */
+#pops{position:absolute;inset:0;z-index:65;pointer-events:none}
+#pops>*{pointer-events:auto}
+#pops.modal-on{z-index:70}
+.pop{position:absolute;background:var(--blue-gray);color:var(--fog);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45);padding:18px 20px;font-size:14px;line-height:1.45}
+.pop p{margin:4px 0 12px}
+.pop-b{display:flex;gap:8px;justify-content:flex-end}
+.pop-btn{border:2px solid var(--fog);background:none;color:var(--fog);border-radius:9999px;padding:6px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.pop-btn.solid{background:var(--fog);color:var(--pbs-blue);border-color:var(--fog)}.pop-btn svg{width:14px;height:12px}
+.pop-local{top:80px;right:var(--si,24px);width:300px}
+.pop-urgent{top:124px;right:var(--si,24px);width:320px;padding-top:22px}
+.pop-urgent b{font-size:17px}
+.pop .promo-x{color:var(--fog);right:10px;top:16px;translate:none}
+.pop-scrim{position:absolute;inset:0;background:rgba(0,5,37,.7);display:grid;place-items:center;padding:16px}
+.pop-pass{position:relative;width:min(620px,100%);padding:28px;background:var(--paynes);text-align:center}
+.pop-pass>b{font-size:18px}
+.pass-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;text-align:left}
+.pass-cols>div{background:rgba(148,161,178,.1);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start}
+.pass-cols p{margin:0;font-size:13px;color:var(--moon)}
+.pop .ck-tag{top:-10px;left:16px}
+@container dev (max-width:767px){.pop-local,.pop-urgent{right:12px;left:12px;width:auto;top:60px}.pass-cols{grid-template-columns:1fr}}
+.dec.rules ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:12.5px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.up-img.kb{animation:none}#bp .up{transition:none}.up-panel,.up-panel-in{transition:opacity .15s}}
 /* ===== Notes drawer ===== */
 .notes{width:400px;border-left:1px solid var(--pt-line);background:var(--pt-bg);overflow-y:auto;min-height:0}
 .notes[hidden]{display:none}
@@ -1104,7 +1219,7 @@ button.mm-i:hover{color:var(--pebble)}
 
 <div class="proto">
   <header class="pt">
-    <div class="pt-brand"><b>Audio Livestream</b><span>Design exploration · synced with Figma Nov 30, 2026</span></div>
+    <div class="pt-brand"><b>Audio Livestream</b><span>Design exploration · synced with Figma Dec 3, 2026</span></div>
     <div class="seg" role="group" aria-label="Page">
       <button data-page="home">PBS.org Home</button>
       <button data-page="livestream">PBS.org Live TV</button>
@@ -1126,6 +1241,7 @@ button.mm-i:hover{color:var(--pebble)}
         <div id="layer"></div>
         <div id="bp"></div>
         <div id="bnr"></div>
+        <div id="pops"></div>
       </div>
     </div>
     <aside class="notes" id="notes" aria-label="Options and notes"><div class="notes-in" id="notesIn"></div></aside>
@@ -1145,6 +1261,9 @@ const IMG = {
   evBall:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCACHAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD86houp+FrbzJdPsLqNyA0rlZsZ7dePwq39nvNOsmnbw9p95BKxk8yNAxUHjGPvKPwrovA9l4X06CSe6SfU5p5iqJKsn7mPHBG0bWcn14GKX4natoC3enxeG1u7OeCJYrq4aXIlb+8VBI3D1FdU5yk7yuHKo6GEdKuNLhnnvfBbmNm35JkHlKAMjg8DvkimxaVb2sEl9c+E9VjtJSGidDIFRcDPzEc+uTXWweCJtQ8T2lre6xd6daT6Yt7IuOWUKqgDLclj1PbnrXSeIPhnrnh/wAUppmjXFz4gaSwVksLOFjtLx/JvwSSCe/GabTjHna0+RSSeiZ5VbJpEYkuprXX4bNmHkOkgwBjnkrg060vNE86WR9Y1iK3VsQFgGI4+bPb8q9K8Y/Dn4n/AA18NeH7/wAQXy6Db6s32aGxmlJ+zqMDDgbtowQcZzjtwa5rUdR1nwnpMdvbeKtL1OwgCxm1i8zjPXCsoBx60Rakrrb+vMhlK48MxNoy61d+JJf7MkkEFu8kCyOQQT8y7sgcGum+C3hzUF8TSanp9tJrNkgMcM8Nv5Yc8ZHA69enNc94fl8SR6VJcWvh2fUtNkURA/YBcQ5XuAVI4BPPX3r6v8CeAND+FkmlXVvqN1rOjS2sc5+zIFeBXQEsyjOcseF6iqhGpKS5Frc0tSmnz7W69WcFf+LtC+Jtxu16a50e+05jZ20mkyOBngkSb8kHOR1HvXmninQI5Zpzo2p2+r6ewjL2urzqTvOfmDA4IwBycHmtX476b4guPHOq6roVjPfaU8guoJ7dEVjvUFnaNSWycntXE+JNS1ZPh1DpraZE0kVwZI7uGPbNHEgy8eAucKWBLGtatSbbU0csIQpJKlDy+X9dD0jwX8JPDFj4KfWNcYW2u3urm00mGymzbzoFy5+bPHUDpg4rn/jV8Irb4barbLpaahqmjajaJfWmopcgFQ45WQDgFW4OBjpWL4ZksL/w7Da+INSube5jaP7LEkGVt9+d0khJHPJwMZOe1a/i74Na6NElSz1d9astMQNHcLdLCqQld5HlSENkA9ASKc4UvZqpCV+6tszoTk1yteZ6g/7JF14c8MIuseI9BW8j0+WeY/a3AZThlywX5iB0HqfTmu8+GPw71rwD4N09tchszpGnWy6sb6HEsbs3WRiRuYBAeMYGBXzS3iq68Z+Cr22GqySxaXNDN9oeN/OliOQ4YA4IHHT0r1jwz8VfHmr6TYaX4aivrfSGAsBO6H50ZW3FQwOF68ZP1occLy3u13vt/wAMaQqVLrT0Nf4sab4X1bTL281Q6X513Es0DW6AXDxk7ocLzywPfGQa+YPEPhmXwvrzSx2S20E8SvDHdcbgwBzxwPpX1P8AEX4S33xi0rR/FPhuKG4fT9KWzvtIbrO6t+5kBBGPv7G5GNi+5qDS/gVqnh67tPEPijR5b5LdEt57LzFlSB/lCsy8lVAyRngnHNeRgqNCjBRpSdnd67L08j08XGc5S5oq6t8z5lXwVdF7tH0qEyxIsrPbzOYwOQRkdD69qy30C4itt32K7QqSAY7pWJx7dxXp/iLxF4rPjZdUs7WTStBtZSsNpaybEKk/MG2nLE85PfvXU+LdXl8QeGtdtk8O2h02K2a6jlt4VhkbbtcsZQAzNt3KQc52r3HPQqsGro4Xh2m07o8G/suaBURbfVI45mBA8tZCT2wQP0ro/Bniax8PW+r6Nqfh7ULx7wK0OoW0Qiu7Ug5+XIxgnrWTp9j/AGvo8lzZaHqpihGWu4Z2bPPHB4PpwKkdoohbXi2niOytD8hcsWV/ZWKDBz9a6EjlTaZF46uLC9uEvrTS1sWAMUy3MO0yt2chflDHvj1r6j8OaTDH8O/CUFnarbSzWKqZLOFVZZSCSA3UnJHJz078CuC8M/CmfRtl5rl5dXEkw82Pw9fEHyxjO+67KB12df72Oh39K1fXPixZarpHw/1yyhutPw1xLcoVaQs2N0LZ+UcEZxnoQRxXBVnUr1fY4bd7nvYOFLCQ+s4tf4V1bPLfjXoUvhm9sLOxiWIohV/KMa8HBRWA+dm+9lnPPYDFeXvLe3DExyXxY8sAoZSO/Feh6ho/iibxHeRDUINVvNLR4r5mhkJt9mRufg++GFcY+kiSSZEXTppLfLNLDesvnDbk4yRn9Dmu3kcFyXvY8etUjVqOcVZPoYD2xUA7mC/eQyWxGTjpkUrXk5WJPNtwq5ByCpweqn2rXfTZURWEEyRSn90Ib1H2tjuM/wA6rzWlwnmBkv1K/wCvyocDjrS1WxgZEumLESYJ4plPWNH5FWdL8SXOhXMZ8qJ/LDACWIFjkHuOakkDROHZmDD/AFfm2nDCnQXtp/acb35S4hb5WaOMqVGee3pWTjfQuLad0HhWRB4u0i8mUMovIndGiLblDgnA5z3r6pvmu7pPFkeoQi5glt5p1SVNrplX2kHAI5IbHHTpzz80LbHRdTjudH1TasEvmRGSMg5U5Xg5z+PAr6H/ALYj1nwPLrNoyH7Rp7xyRtICdyoVYdskAZxXJiFOnUptd0exl6p1IVYTetrngWjeIb/R9U1Gxms9Oup5JG87z4xKu8E/cKkADJPKnFehWGh297pUWq/2F4UYTXIg+ym7mSVP+mjBZQAvB5ryu80+LRmljht9Rgv0/dl5BtVnyPu8A4xn36VL4dtNV1SYzRXJW3hbfN5twE+UdeCRmvThPo1c8Ro9h13xnb6Rqs1pf+FdLnuLSAxpdWepXDbo8bgA+WyOn416R8PPjl4m+H3g+w1fUNDgm0+9lNvbKNSBKIQWVZECkjCnjceh6V4n8Pvhd4n8V+NNL07VHurfS7lfOkuopkdPK45ByV5JUY9+ldF4Y8MafrOoeJPCXifxUvha50yaRLa6uEBjeZZCq71IyV255ByM5pyvLSSuvMuNrPU92+LOu6V8SfBMd/4g0RtesbSRLlbFNXS2ljQx/fRdgLABiMe1eI+Hvhr4E8favIPDvgzxHcGCPe1nLrNukXBzjc6gkkAgDPJxWV4w+FPjDQLCOaLXtE13y4t6pbyBZRCV3qQkqLkENkYyTmub8DeMdQ0/VLOFZbqa4mYs0FhAmSR93AUfMeKVSVOnpCNjSlTdSXvvQ9J0/wAU+CPA13La2Nr4os4BEbabT5pLeVVx6nchyD6EVoT/ABh8NnWbC3fVp7jShGoubNrKKFLZMbfkAkO6TJ5549a818TWM+heMrWDUtThnsbpBc3dyEAaMljuQlSQSD6d6k074beGvHWoXt1DqM9hFHGZY4bW1aR5VycsckDjIzjsDT9vKStHZ/LYpUpU5ea/U6LWdR8LeJ/E09/ZeL9W8OXVlcIIZLXT5JCUAG0sROQCuOMcEc+w0Lz4a6F4stLmDw14hvJta80zXGqXIJjuEfJdfs6KzKR1684Nc7rWmaNpt14ej0qyih0+8Bt3ugshYyBsDktgsAeh5rptH8HePPAHj+WTwONu20W6N/cTRRtIrZDRhnO0v1G0c1pTiqjSs7/Mh+5zOVn0OfsPhFFMLhrfxvaapG5MZeK2ZCs2MLvLjOOvTnivZholj4tmXR99vq2nRWQtbh7C7Et1IRtLS/XcOhGAOK1LfwzdS6FdRXUpvLPTNQ3yTWMRLteSgNyWHz7Tx05qj8Hvi54n1TxVr0I8J3GoXuqQqtk1hbeUdqPiWVlGCclBnHfiuXEzdGE5QXM+iN4Qs4p6X0ZZj8LBfEGn4sLNNFfCt/bl8ITMpwGJYFfu84Cgdq2viL8DX0RrrUtL1+HTrNn87Tr+OXf5bHlUCgksDjnrxnrWB8VPifpvinS28MT2k+rXflM9taWkfmtHICQ6Mg6DocHGMVwuibv2iPD7eHrqc6PceH5I5ZJbsBECEsrKFyeRgYHbHvXLha6xVJyrQs/Prpv6WN6qdGTjTd1svvPZvhl4h13QtcvL6xnuodMSOEG7MBTNxtImCLtGY+nt165NdNrtvq2jaxrOveHPE2iyaVrdqq6tb3kpheJhuXcgcYZSCMqDkHOARjHzlD4m8caB4j0jw34cnt9I0xnW3gup5VjiuNrlfMc84V/lPI4zgetetfFj4d6ymh3UDwQajFZyWss9zY3KlN7nOFzyy7uOnGRW2CoqriadKEfdk0reun5G86t6EueXvJXv+hzsR/szW7tbi2t47KWMfuThiwK/eGScfrj1qtF8Kn1bw9YSy3M7Wckk9mJHXLAyQjbvx2+RxnjJ9+vnPiNNTS8trB9TFqqx4mmVPNYbQzPtY9MgKcdiT70zxt4s1C38Bx2P9oXLQ+WxeN5OfmJAU444XOcd2r6KlwfX9tOo5qNKOuurfy/C5NXPKVWhGnyvne/b+tDqfEXgbTdX0gaJp+rQW1nZRpDplybpY3hccFpkGWAJzgYyRzV/TNI0vwBpInj1ubU7+xUtPr+oHyoY8/8APKMZyQejNk5PGDivMP2ZtGXxNr2oWlxFMEYo32pI90cKgkEuf4RyOa9v+MHwxtvEHgmbRZbC4s9QgK3NjdB2aP7wBLIo+bcuSCenavm8ZCr7Z0qN4w79XdX0N6EqEaKrz9+olou1tNTxzxf8TNP1DTWh8M+Jv7KljZnlmlhPmXbD/bzlVPpjnue1cvYeMNf0a7j1jTfG9gNQuI0guD5TJJszn5iV+cA9e9dN8PfBEvg/wX4q1a1Wy1y9txzby6PHeKqrjdu8xS0Y5PIHbrXK/D3xFoxnu7zXPBumX+grMxmCwsh3tj5FkU/JgZIHTjFa4eEKMeSnpb137nk4mrVrz9pVer29BNR8da7qEuowW2mwarJqB2XN3YWzb55ORnKjJz2B/Ksq78Maisix3PhvSrae3+ZopZPIkkG3OCpYZ6/XNeu+Itc8F2XhS2Nv4AVdGMqi3v7DWbiCZZB8wSRWBw31BB7GuOu/GHgLXnUar4P1yMQN8gGuMWkyOSd6HnIz8uOtdclG7bZzXbVn0PP5dFBQXJ8PILafaIxb3uSjEYHG4kZPrVOTRJE2RDS9RS4UBn8uXcHXpkcHvXeXdt8NBPMF0rxRaxMMrEt/E+zjtlQT+NZmi6F4T8QwQQ2lx4mOrNJ5cccUMUu4lsBQu4EkjH41k0hHFyW4Q7v+JpDbp9wsuQrdwTgVAJFgIea4uGJOXilixn3z9a9c+JXwNvvhfY291rj+IdJtbvA/02xX7xwdpZXIBxztPNZnhD4SXnj6/mt9F8SiSa2Aw13bvEmCeBnJ546DPQmsm1a99DWNOcpKEVr2OV8T2d9Dp+ka/HPb3EOoEpHBCnzoy8cr744r2ey0DwkPDF3q0mqxajLZaZJJbQyAJJFO6lBHt9fnLY/2DXmGpeEPEOnaxceG3t1fVrXDNCPNYgHneoCkYII+Ycc12/w58EaXD8PPF9n4mtJ5NWuFWeylVGHk+SjtncRlcl8cjBAIpxjK8Z9Lo1TtNwtr1v3/AOHOMtfhf4sTUoJ7tbSPy23I11PDJGW7AqGOcnA9Oea5zxe0+nERJJHJqSyTQ3a2sYKbcLtcMvHzBiMHkbfevTfBnw+HhXx5YXd8+m65pL3EkSRxzLdK3BxuTHHGOtN8W+BLnw9rniJdG1Sz0/Trgbox9rCSFcZAK5yMgnrWmnM4JNMydOSh7R7bHnnh3xDrmlWFrHHrsMEcIZ4Y2lZHjJHQkDpnBwa6b/hb/wASdUja0ufGQubVRseKaaPy2B6qNw54P61wk+lapqX2jUUsZ3tTIQ8yIzIrdTycn869b/Zh+DKfFPxFcXc2rf2XZaMwkkdIy8s8jH5Y0XIAPBOTikuZ6ER0ejses/DH4WWnxXtbm58RtaSy3FosKJBaB2O1BGkguCS4wAhwDx9K+WLjRtR0yGSGGWxtnjY5uLfUFZwAuCNofODyenev0f8Ah54Fl0rWru4uGW0hVdtvGiF2kPTBOMAnAyfXNZXx5/Ze8H/E7wrqsvhzwxp3hzxRbr51o+mxiATEDJidEOw7hkBtuQcc4rnoxqzlN1l10PUxXsIwprDaO2p+e2n6BNLa28eqi4MA/jS6iHlqT1CE5bHXjrXffAc3lv8AEG2Fm1/b28Ksbe4jsPOjfAOC4f5VBA55rgdW8GzWzTN/aFjLljhI7gO4OcAEYGfqBW54ds/E2jy2Im8RQSaXAwb+z11XYCOuNuRj+ddSW0UjzIys7ts9w8Ry6pdRgaXfW8Gp6SZTYpDaq1tLkj967KWGcMyjjg9T0rf+FelanqumXuj+Ko7/AEu3mRh5N2BGZyRk7HxtBBGcjmvJbLxHctb3drpUcFtoM3zPYtqhjiMnIZlLsG5HUE1X8ReJfEGuXEdhplz9kgaNZZ7GC/3xFgxw29icHA7HFepKSpTVSnay3V3r+Bzz/eRcX1Przw5baZ4at7qA3l5p0qyiaOaVDsQKvG9iBnGOHzz2rn7wS2GtTazazajaarrU0ccjxXIb7PHvUMyqDyGYbs7sc1806H8RfGXhprbTbzUI59NLeS1rPMLqG53ZJ3qGII46EjHau48dfHPxjZ+HdGh0bTbXSEtQyzpvD7UX5lPXcqnn5eg4qpPDuDfL8ghOumry172Oo8PfAbxSfE3iq/1TVrZ/LvmSGVYdrXZYbvMJDYRcPjBzyTXIfFH4NeJPhXqeu6oLm1v7C5gX7NfaapUFnY7kbP8AGADnr6jvXU+A/iT4sh8Mav498WXr20qWzyafpunuITPgY3zkZyhIXC9Wx1UDnX+K3xb8TeKfBXgO21R4prHVp7ZpYAu1I8W5ZmAHVvmJz7nj0+fxVWlGU/Zvb/h9T2sNQqSUI1FZPX79Difhv4X1bxJFaXb2LXiREL5cjYk8vgSBQepwSQOuTXpXjjUdV+GdjpVw0dxNqt0i2k1taTkNIFZXUDAOcjKkAc5NM8GW95o2q6a41g2UE0uzyNqjII+9kjtjr717F4j8b6JqX7Pug3MlpHrKtr8EVvqGoKHlJN4sTSq4AK/x424AAFc2VYqLxEalRXjG7PXzLBxw1HlhvLT/AIJ8tW/xL0zxddWuleKBFDLHKsMjaqSJdjyuZT5oA2sEZFGSvQ+uKyvif8PbTTVhS11FrizvhK0ZeMny8SFFBZc5VhghsDqOxUt738Sf2U9D8UxTxWWrzWDT37akzNskAZs7kXgEL9SegrD1P9kXxHZ6DAdB8SwaulujJFY3+6I+WTlo0bLLknJ6KN2Dkcmvtsuz7Ce1fPU5Yv7Lu1/wD56tleJjHSF2uqMj9mL4e6x4E0K98TMtqNMlaOJ4J3G6SJdzv8p+9uO0DH9zmvWL3xjLe/EW8fVNeV0voGhitrkArIXjAVCO5UjI9K8k1LW/EMPhjWILawsw3hq5ks5laSSN7lVYrhQRgEA5POD+Nc1qfh/Uvivp2t63p0t6DoLRxz2P2WRzagRjDiWMFcEgnnnA5NfK06k8Ti6s6qSbldJfyrRde1jpqONGhHl6qzuu+v5nQeC/gPe+FvB73uo+JUn8XeIpUN1aLM4S0gIOFk2kbjk8jt0rV8K/AbxB8LPAnie0h8FaJqV34ijNtay/aRP5qiNvmiLECPL7SC3cVm+E/iN4OdYrXW/EMdvcoqrBcB2fzR3LjZ8rD/e5r2ZdGv7JNLulvLjUdK8sF2jDqUJBK4HpyPeu2tRjCN4bnNSlGdoyeiv0Pz38R+E/EGhXqM+h61YSrtjmW5DHyps4JyB0PbP61QW38iVHXX0k1CQqi/O42A9csRgduQfWvZPj/Hp+gfELX3vNL1q01mYrJt80Pbtx8rjGMgnnmvP9A+HujztD/afiGCQ3Fs0gWCKVZIjx83KYOM/dOM+o61nyu9kchh6jo2r+H71YpNVha8uQB5ockFPXzCMEe4JFelfsx6Dcy/EUt9tgm+zRPNut8MWlIIUbsZGBubP+ya5WO+g8PaReRCxbxJpcbGIzTOVgQsPlYJjejd85HIxzX2V+yf4a0bwj8GDfzWEL3V9BNqM888SmRY9pCqr4yOAeRjhuOtcuJcFTacrX0+87MHCUqqklfl1+4pftG6jbah+zfq9peXQYzywGBZyoBnWVWGHOByoYkZzhTgV8qfA7XvEaeL7a0063tfLv5gnm8YTYrE4TzFVhzyxzj8wf0b8c/DHwzd+D9U0DXNLX+yZdqGS9fy4yf9ZGyt68c46civmj4ffs+6d8MIvFkz6ppt/Zapbpb2V7a3IkltxvJkjAKBskFRlQeAamnhJU8Ok3dtP5NdDtrYuNTGRqR91Ky+Xf8Ttr2y8C/FDw9a3viHfZalYFoYtQt3Ecy84ZAylgyk87SSOciuE8R+B/AWgeEtdFo2qarOtnM0c1zdM+xhG21hhVxjPb1Pqavar8OE+FPhi816bVLG8s7bhltmcHfxn7wHOM8d8Vw2nfGDwXrWhazFDPHZ3t5YXNvGs9uY3cmNiAGAI+8Bxury8NLFT5YxuoXXmunmfRYz6lzSlKznb0Z41ZeNtU8KanaeGLjU4rK00u4kjS4tCn7lm4kYOBls+pzW9rs1j8brS3/ssxwHTLdVe41S5SKVgC24M+MsANuM5PBryXxxqNqPGmsT2kOLZruVo+R90uSOnsa928EfAfTfGXwRvvEFuZx4nRftMcUciiJ4wfuHJ6kZOfXAr2b06c7vqfEwjWrJwjqlr8jnrzTrzw/wCD7aC61PTzb+bLbyLFc43gElueMupbp6H3r3r9mrRLXwx8PNVfT5La5hs7wSLeW7bmuhsBMhPUAngKegHPJNfOSfCLxdaSpazaXdCEi5mMSXUOR5bBWYc9QSB719Ffs0+HV034ea7p9+kJu5NzsVJLRsONpP8As4HA46VOJquCWm+h04Oi61R+SufSPhvUo7yyjlUAM0gRR6nIGa2dc1htD0dLtVy4njUY46nHWvPfhys5khhct5duv3j/ABMc4/8AQifwFegeILBdV8LXasC0aETYUkEhGB4/AVSlKVJ33sdChH2qXS5+enxw8Hyab8ddeCTWljbS3xvlBbyY1ST95tVjkA4b8PTpXI618Ltb8P6DbahcS2c9lcMI4JrWdZd74zggHI4yc47V7b8efAGseMPi9ots0UljFc28G6bzfNUoN6tKEHG7ao4JB+XHTBruvGngGC/+DNnJ4fuL3T9T0hWuXR2DC6Xy2RgTjKttZiMcdsdxEatlBS3kZzwvv1eVO0T5o8JfBLxH4mE66NLpt95Eal1W/TdjnkKcEZwSB1ro/h98OvD2v+A/E5u+PEsLbrO4ecxxrjGAVxghuRk9K9K/ZT8JT2ceof2i6tFOmyJYdrYYZ5bdjmuy+JGm31nfanqdjAtu0fkOJ7WAbYvKPy4AGBgBcj2qryqOSp/ZJjRjSjGdRaSTPlDw98P21nxVYwX06CxjlQ3UlnICUVm28OAVz9T3r6j8G/Cf4eeBzPPLaxeIdQeTdam72uEjOPkdHjZcjH3gAfm7Y57vQLTwp46+EnibW4rOLT7u8aK6vLqOPy43miHGUwAMsMNgcnnrXzjoeo6jY65IJLx1ZWIxMocD8Mg/rXl5tiamEjaG7R9Fw9gKGMm3VV7P+tz3f4s/D/RviR4Jv7Lw9pU3hfU5oSI/MmElu4xwhVVG1QAAGXOM8gmuS+N/g2XR/h54WuI4mki0C8tjcSqMhIPKaJm+g3KT7A10ekeOLz7JbRN9nm+bI8uQq2ADuO0jGMf7XcVuz+PdR8K+E57vWZNMi0GX5Ql9bNK6p5PCYVx5jPJwFAPy9z0Hz+FxcsRPkaW2vm9j6DNsDTwVNVYN72V+i369jwS617UfE1zbeGfDafaNX1BTaxy4z5CNw8hP8KhSSW7fjXtXx80QeFvgf4a8NaDCb46PdWSRQK4RpxGcsQT3JBY/ia5LwJ4sujomual4N8P+HtMdlh2XC2cllHLIGzOp3ZLKASqleNyEkDdgfOP7QnxS1bx34rj066vXmtNLZtpACK0rY3EBewGFGeep43Yr38Fhrv2MNup8ljcZKratP5dj1TTfFnxp1W8iktbTTNNglwIY9Qulyo+m/J/KvYPgfrvjy1+Kk+n+NNZ06+AhEMVnpzjET/eyRnnI7/418M+C9ZW21SZbiJr15YfJiViSV5zkc8Ace1fZXwp8MTWHxO8EeNru1iFtdaBBZ/aEly0kyDB7DcdvljGe49DXtYnJqFHBrERaT10S2ttrd6s5sLmFatXUJNv5nofi7RfC6eI/Ec19bWMGmO7nUFeU4uHbl8ruBDHjkVifBHxTN8PfEN3ceDNPttN0LVEguHWJjI12iqRsfccq45BODngmvnn4reH/ABrD8ZvHPn6XNqej3epSzLsmXy5bZzui2knGfLKZ7jFdj8NPizqfhvxXFHB4aZrXTrYwJN5uzyF24xIPlDDIADHBxVUKKnCLbtp0OGrXSqSi431e/wAzA/a78Lah8Rfj82paTojTvfWdrIYNMiBdSVwdyr/Fx+PFe6eD9du/AepaR4buPEGpafbPZBZEvIWnYsuVLHOOmNvFW38SeGdavbHxTcWVtZ+JLU5a5tCWjeQxsgXA67QTg9iOtcF4n8R6P4n8bWGkeK7WbVrSCcyQTfaWihmikUZVipB+RiO/WuJYqVHERSheHV9DR4RqDi2lJ2sYPx++Fdzrbaz4i0f4kw6/J5WBoDwMlzsAAxFjO7ucED6mvDNM1bXbRIrFfCWn/wBoLF5fy27ecVwOSM5z0JrZ+Jnw51Hwn4+vdO0NdRSxvrpo7GOSU5kiO0xqOctySPfFfQWg6H4X8A/D/U/CuqaMuo3y2rPe6tnF0JcHIjfOQFbAAHoM16FWvHSaVr/M5KeGqTlKPVHyvpmkaIbQxavo2rvq9zchJRBciJF3MB90ocYz0NfpD8OLDSvBGhw+HZ5YbZNOto7NE2BmzGirzwASSCSfXNfLX7Nfwmutcum07XNU1nTL64vDJBBFMmBEqbi5DA88Hg8cdK+x7fwhrY8TSW+myabr17LayX0kU6rBdIAyouXUMuWJbHyKDtPNebioTqKPst09bno4Jww6brbSWljjPif44gudEhOtaolxplrIshW+kWOMuEKnjjIyx4AHbOea+ZPjx4hnh0fTNR8E2KCGS5Iu57aHzI85Ty9wBPl/Nu7DdkV6D+0Akuh2eqeE7jTn1O7sLSGe0i1FY1umlIDFkeLAYg88DnB4PNfN/wAPLbVPEnxL8NSJf61qlrbXqfbrWSFzJBtZWO/kqULDuc4XkCtqdOr8dST+6yKrV6fJ9XpU4+9bW92te/Q+yPG3g8fEz4enwdql8ltdzpGHu1yIpLkKH8scE9Qeo4A57V8GfEjwhJ8NvF82g6xosLrbRsYxYu4DEghJSzZPB5IwM47V+kPjnSJdQsdP1LTWtrW4tZWuFjUfJPvALH2fjg8jmvMvjh4W8OeLfDl/qF3b3drrx0iSRru1nKArGrsI2x8rAsTnPbFefgsQqWKVGOz1v8zqxmFnXpe2fxLT5JHwXYfDHWLDxpp2k+JrO70q2meMyuqBv3RIyysMjpnntX3P8P8AwVfeBrSdLS2EkGsEW9paLbmWIFf3bA7t3Hy+Zzxtf24+Cbvx/qt1eBm1K6eLOwvLw2OeeO/JH0NfbXwn+LR8b+H9P0uW9uLDVrK2EdxGruESXaSrgqG6gqCODjvXTVUXNJu0e/mefhHyxlyK8vzRZ8R/CLRr/wCLemeJrHTf7Nt7e9u4NS0hUIt9xdnikVDwFYAAgfKSFIAya9dudFh8L6za6pCsD2+oQD7Q0Mqr5croob5ByPnVjxx8xFcn431W80rxP4YewvYdd0y4sZLO9t5Ji0sUkbNIJc7VY4LsMnPRRjk1q+D/AAhqOuLBfm60m50tl8+RXmdREz5JcKB1HXJPXPFZOM6k5K910fb+tj0qTpUYRly2fVWeqsl/wTM8L+N9PsbGaQQ3cjW7FHjijBIPTPWuv0L4oweLLUadpdrJb/aT5K3NzgBTnB+Qdenc14z8Pbu3tL7xDY3V3HEkFyT5zZYbdxG7A5I6UfDu4XT9em06O8REgkl8qd8qAPmwx7gdD614EswxV7JpK9jr+q0r31Pa9T8O6P8A8Jk2oT2D3c80EtlDC7HyI182TBjXorMp69eRUD+Ex4W8Ba3ZXsIuoQn2YrPGFZyqOGZD1A5Q7gev0pkevW9/4R8M3CLcmaeRiAIySUQBH+YcZ7gE5PJFZnxK09h4Klj0Ce51TUHSCEyOjIwJnj35yTwFBJ9q9qzldt6/Z+ehhL3Zbafa87a/ibNroGmm4s9QtpoLS6gg+x+QkyQpaqCWRyvHQSN05+Uda8v/AGg/A3jnxV4qttW+HtxaWsXmXEd3C8yxLO6yHy2A75VufotdH4S8dwfEHUtG0/TI4Gma4e3e5i+aOYxyqPnVlOFPlkHoSrHBrY1y3trLxRd/2iI7zUtN1b7bZX9tGUslLR/PFIGYlcHIz6hT7V1UpQp8s3LW65vW1jlqUp1r04xurPl9L3KXg3wfqOifBGGz1N1uvFRkRrxhHHsjw+WiUKvzcbsuSSW5GBxXjn7QX/CJ+B18P3EtpfP4i1dmP2SxC52hmQvgngkgADvknjHPt83j+5sdN1BUltrdppgyG5/eQOpHzJuHT9K+ePE+jap4r/aA0bXdcubF7aCNFtfsTjyAFRyipnkAHk+/1rnrqhXvKs/I66TxWCSjh+utzufDXw4trF47iW9laMhS1u/3m77WbJ49hx710F54dszFLEVW802Rt50zUGE0Mb9mjLZZOewOB2Aro08IXUlotyyGCMd2yU/PjH54rj/ippNxps8Btb4XFkIUaWC3G0qfmyWPUg+xxxXiqlTw6birHpzq1sc4qo72+5HMeIPh/wCJNd8Pmw0R7Tw/o1opMWn6fOtvJNySVDFsgHrgBeveviDVrW90fV7u11CKSO8imdZVkyW3ZOee/wBa/Sn4PZ8R2chmgH2VQY/lAxxXhPx4+EWlXHjvUJmZmtmjDhl4dW5BAPfkV62HzCOH1lGyfU82tlUsRpTlqu+x5L8Hfh39pMOuakWaxZ+LaMHMgBwMn0Jr7ZsbnR9G+AusWHiq3ezPhzTje2V3aOPLuyuFTgg7JVLIMD7yk4OCQOH+EnwmH/COac1xJ5caKJDF2bqQD+NL8U/EGo6/qJ8HaDe2sTxwvJqTTBXTBH3MEdQvP4+vTbDZlXqYuLlP3VfR7Jen9XNMRgKNDCOMV73frc+T4da8T/FjxPcmXUpdVvAB+/nuFjRY1A6MxVVH8ye5NJB4pvPBel6lDDNPLJelUBmlLKQOoI9OvfvXfeItU1rxL4Ii09vD93a6biN5LvT9HEWUVidwZR0wSawPjD8J/C3gPwL4c1rSvEv23Vb59k+lySrI6LgnzOMbewx79a9iS9jpF/cfIXc23Lc9B8Nao1v4eszpnhnRp7GWFZALq9vgWLqC2VWbbwSR07VLP4guisYbwb4Y/dQmBP8AStQ4QkEj/X+oHPWu0/YT03wp8R7mw0bxZG8lhCJYSUn8nDAh1y3phiPwr60sv2Xvg5Z3WopqOprdJJqUk1sDftGba0hkiSeGTDYyGZ/m6lcEGteWLirrcTm09z4Zm8f6q2q6VqR8IeFjf6ZH5VpcPPqDPGvI6/aOep5NWJvjLr8d3JdHwj4Pa4kVldmW+bcGxuBBuMc45r7Yb9nr4RW+m6heeJfDSeGGUXcNvb2niE3TTIieYlxH8/3tqvhG4zjI5rmNd/Zn+GVzY+Ej4evNG1O6W4sbvUDLrHkrf2JytwRuk+RuFfAwQXIo5I9DaGLrU1aE2vmfNnwX+MS+G/FV1qd94W8N6XBY6fczQjSUuVnll2YSNBJM6kuSF+7nn2r3D9gfxb4k8R+JfiR4t8U28sNxqSwmFpshVCFyY0U8hVDqB/8AWrtLr4L/ALPema3b39rqWnxzWtq9oLJNQaVZbprkQQ3KneTlGBJXoQQcYFVfCX9m6Tod7DrWqw6LFIJDBdSzrEokCEquSRnJXGB657V5+JrVKMlCEb8y/I78HRp4inKdSVuX9TgP21o7vwz8RPBHii1tNHnTUB9la7voZZGgkjYc4SVVIKyenY8+lOPTNd0yDOnyaBa6lcSF7q8XTXPmk4HyjzNwyPVjXW+Jbrwxq/wo8UXviTT9N1i60/TpbjTDqcjqgnJUKVKsDuZSQvPXbXNeDvEyal4G0XX2jE7GBC6HgNIvykf99A19DkU8JjsHVrYuN1TTla72S12aPkOJ1mmXYyjQy2dnUko35U9ZNWaunbrqj2zwhpWjrrGl6ZetK7TIVgV5cAsgBIA7nBz36GvJ/jB8DPitouh+N7rT57SfwvFa3k0DnT1ylt5bMyoTL8p253FVGSCcU7x7pOofEaLwzNpOsXPhvUNFuhqUMixhmMgUjHHPTjrggnINfR/xQ8bNN+z54sCaZrtxfP4fvVmJtZhbwu1q2/a20DAYEZPq3avIyZwqPmhTUm7XTurX1T0a/E93OlVpKMXVcNd1Z3tutU/nY/E7XfHWj6pfxajHolpZ3cGGT7NkKSvIJU5B6fjXWfAz4ga1q/xS8979Yjdu1xOlvGI0duFztXAHY8DtWlqHwiurjwFceH49Ph/tyC/WczrE28RtH90EoHIJA4wckjFWPgV8GtW0zXLS8vXi017g3NnE1zHKuJUJTHKgH5l7HPtWeKoTUUt7q5rhp2qqT6Mf/wALv1e++NKXX9pxSQyamUTafmVd5HOOxx+te4+GPiLqegfE/wAfSRap/wASu3iF2bdjlBvgEjAg9vmP518/65+zt4jsLy4uo0tIrjTX81xawz87QXY/MvQALyOMuOa+hz8DLnVbbxTc2OpW8kmp6VaSLi2fLptVG3YYZ4UgYx71508N73u6f8OepQxkkm6j1v8Ao9PvOV0wWfiH4P6r4lW6jtrm4spJJbtVJ8vA3HGOcZHSpvhxcRS2jRtKt282lvLbXDAgyN5R3Y79DuA9ql+G3wj1y98Fa94Wktp7zSXgkEl7DBtW23EsmUzzwVbr7VueEvB9tjRPC8NpJLdWai2a6lTY0rA8SqAflXacck9/x8GrhnGM/KWnp5HdSxDk1fqvxOG8Y+NdS8Nfs16BfxalOmoXt7FMGg5IXZJuHsMAfjXS/B/426pdfBHXdXe7lnvNMuopJEkckiEyIrNj2Vyfwqz8X/gj4g0Xw54Z8NQaDqlrYWVwLWW6eNbiO4jmYgyLgnhAAc5wc9sVt+BPgBN4L8U+I9CuLG41Twvc2rWlxcRYj+0JKgX5Au5Qyls8HjaSelfQPDxhBNtX/Q836/NV4qKbTsvnbf7zzqa01HwZ+0XDa6bey2+iaqv9sQGMkbVckuo+j7vwxU3h/wCK+tePfEfxTjupbhYntbkRxYJkJ8twrAHudoP417K3wFvNV8H6OJr1ovEPh+0vrBb+eIAXgZcwkHPy4+p5J7iuN+EXwW16z+InjbWtQtHtHaxiNkjMpS4cIAw65B4I5HeuVRpyV+ZX06/ed061ahVVPldtX/ktPM8t+IGtaxp/7OfhuLTxefbry4Rrm5QEtgqeG47swFdz4N8L/wBra1aWk/76KxgjgOehKqAzH6kVd8c+G9P/ALI8JJfTiG+0JFV7GGNQrSgcFyvBIbDY56DOK7X4YaY1zohn0+1aafeN7SnaGJOBk/TJ/CuTGNTlGjTa9emp6uDvGMsTVvZLb0/zPJ/2rfHV74G0vQNN0K/ntNOu55Uu4reQhCYxGQCM4/jJIxzjnpXoer6rO/w+1yDQy8mv/wDCNxTWzIAzsxkITAPByQeO9O+Jn7MNr4+8A6lBLetpurQarNd2c8rGVJDJy8ZUfdBwMHnGBWLqttb+Gdcng06eYfZ9OtNNmJkypaJGLbe/3pG/EUqsKWHiouSk4326mFCvVxNSaUWlJLfppqaPw58YXfhS10kXyeROI0N9DGQVExALjj3z0pfHms2XiX4gWKpFtt7tziMnqEAz/wCPMfyqHwh4C1bxTbXdzYQiRYiCpkbaGf0GevrTfjB4Fvfh/H4J1S5dBLJJKjCJslMFDgnochjXlc8qnT3VqfQQdOmlDm956HS/Fbx7P8JvhbfX+nxK14oWGEtyqs7BQ2O4Gc49q8W+C3inVdW03W/FmuPHqN5bRSbUeBIw4A3HJC4JJPOc19FaT4QHjh4BfxR6ppJtDHPp8kO4M7EFH9sEGtDR/gjY2EGv2r6WRZ39sIfItIhCEbywpdRgjOQT06mvYwlSjGjdvVvXR9D5XM1WqYlpfCloeB+Lv2m/EGm/Di4ePTrOGy/49VtlhjKBCMcjaBgZ6ACuG1P9nnQ/A/7NbfETxW8kuualao9naeY6NHLNJ+5wAcEBDuII7HpXuN5+ydLc6A+nTXdzLavMHZDEoLJkErnPcDGfevRP2ifgA3xs8HeH7EXFzpunae3mfZLbYATtCrnP90AgD3r2njaM1KTd7LszwfqlW6Vt/NHwn+z741s9Al1iz1C48mCdEljOCfmUlSOPZv0r0+f4haCHYnUGbJ6CN/8ACuy0P9hG102YuNQ1Att28vH/AEFb0f7FFk4+a7v2/wC2i/0WlTzKkopa/cW8FV62+88buviDohVj9plf0PlPx+lZQ8eaLcXEcTTSRI7hTK8LbUBPU4GcfQV9JaX+x1oNoUN1YyXqr1E91IufrtxWzcfsqeAba2eaXwnb7Yl3OzajddO54kH5VssfTlovyIeEqR3scd+z74W0TULpvES3EOsCCXZbOY3WOJ15L4cDJGRg9B164x5j8cfj9YeMfFR0mwSWTQ7G4McUq7Qsz52mTr09Pb619VWPwes9K8H3Oh6bBFp2k3KtBHHbTOwMTffwxYt8xJGSc8kVwc37I/hGxtpZ10hLho0MgjBkJbAzgZfrXlrESeIlUqJ6aJHrzpqNCNGlJa6yffyOX/ab1+Hwd8KtLto1Zmv7pLdY0YDMMaluc+4jryv4XftOW/hbw3D4dv8ARHuLVbrzFuvtAXyUYgn5cHODk/jX1jrvws0H4h6Do8+qxQajBab9kUkZPl525HPfgflVLS/2avAsgBXQ4WycbYbeMv8A+PAD9aeWVa1ChOgo6yUubbVPcyzSjTxWJjWctIOLjvo47Gfrvxe07wfqHhW5u41NhrUbxC+ifEazDaVBPYMGBB9jXG/tM/tPeO/BFvNoVvcXF74b8QafKsdxJfzdHUpKjKOCRuz7hhX0dH8LvD8/h1/CTaF9p0uJVlgdoY28mRQcNjscEjjsayPG/hTSb74K+LtLXw7HeQ6Rpl00d3cowaCRYXztA6H616eW18Xh6q5Z8zlZPRO9tFunay6nnZjhcHiqdpwsou6s2rX1ezV7sjl8AW7BpvOja5ZlJk8tSxx0yc/SrWm+H7yzmQQw2rBc4Y28WQT1OcdSec9a3flXAEc31yBV20UhgQHGPVq+UdVtrV6ep7nLfocTfeH/ABDeTrg6fHt+UEoucZ9lrW/4RvxHcyXKtq0MG+NVzFCpPAHXKc9K6qVSsqnO4MeBuq5bwiW4ZimAR/ezQpyvo2Plstjj/D/ge7tWuZbzxNrUtw8TRhYJikJBGBlNuOO1aKeDrSeCKO/lub8Yw0k5YsRn1rZjAjkkjxjtwTUkJQTqhIP1zTeIm9L7Eqmk7obf2Nsmmww2f2q3iRhgiZyeAR03YqDS9KhgWWbfcNgE7WclSTxnG7Fa0aJ9kBcpy3TGasMiRWrbNoBGflStHUlLViUEtjFfQrUw21t5ReJNxwT3brnmuX+IT2vgjwnq2qJbLFcrH5ULEDIduAfw6/hXfR/61WLEgt02147+0NJfeJtT0vw3pdtLcwPcedcmFSQrDART+ZNZON4uSjex0UveqxjJ2ueL+B/BUvirUYUlja4e4fdsPORnJJ9vU19X6R4asND0SC0tbOKKKIj5VUDJ9elVPh/4AtPBukbfLMl86gSzKOg/uD2/nXWoES0ciJpCOQvGTxWVGEo6y3Z04quqj5IfCjkfGd2nh/wzd38dtFJcojtDFwPMlIwo/E4r5w+Gvwe1bx7q002ppLa2UTmW7mkUq0jk5KjPc5/AH6Z7nXPFV3rvjS50jWC4gaXEUAXCqDgqCDyCOPckfWvcvCbm30eaGZQZITksVILIRlTj6fyNd9XCRdPnve25zUsROg3G260PKPi0T8P/AAzoY0d49MjS4NvGkQGGBQnkHOT8ua8Z+P8Aa6peeA/Cmp6jcyzs8twR5gwAD5W3jpztNe8+OvGzReM49I1K2so9LUJPA8jHLno27qO5xj+7ziua/aCt1+JHgPTrbTmg+0/2siQNyIxEsRBUYB5Jx19K5fqc25TUumiPahTqU6UJSjpo+bvfp6rW/axqfs8Wkr+Fri/kON/lRKSM/dGT/MV6omfO+/nI/uiqPw18PP4U8D6bpzhDMqb5GUcFic9x6YH4Vr3hkWUcDBHqBU04OEFFni4iaq1ZTRUkDSIf3mPpio5IlWy2eYSWyCT/APqqVfNB+baB6bxTJWaSMKTn8yK0c2cyiQ6TpX2m8VA8p3en/wCqug/4REln+ZyVkZOg9Rj+dZmiyrY3sUxUsAeiLXQnxCiyz4SXLyhxzjHIr0sK6fs/eOeqp83ulM+EQyPsbeVLAj6AmszXfCcc+losjyRCQKu5cnk5GCO461qT63IzOUgkySx5cjqKy21CZ4hHKu1cYG5+hGfWuqVSnFXSM1GT3Mzw9pslvcy2l5Hk79gmjHyHBAz+QrornStNiECtPDl0J5cYHyk1QnnggWJjcQICDkNIvXFY91qds5RTdwMoHGDntUrEKUXKS1KVFppJlPUNNt4bnfpN5LZzGM+ZJbEMA+eqhxt6deKtWzW8UAUM0jdS/AyfXgAflTbx9LS3izdIowSQEOf1rIml0aBBtllY9ggGK6stxXs6c61tk7W2CvQ5pqHmex/C2C1Onale3HyovyqxPTCsT/SuL+JNva6r8NfibdWRe1hGjXxyhwHPkSEgj/PWs3SNajg054YHuGikYnbuCg8fWua+IOoz2/wo8bRpbTKr6TeZO8kDMDjPArXByjWqU1LXq35syxNJ01Nr0XyOZl1jxDpU6rcsJD12XMI3EfXIb9a6rSfEcTxobmNYn6t5TcD8Dn+dcfc6skVwdmk2uc9TuJ/9DrQtNRW9BKwRRkKfliQj+pr4NVbTdpX/ABPeVO61VjuzfWd3JGsd8kbA9JTsz/T9a1bW1mBVhI0icfPHgr19c15bc295fzKba3aTD5z5bMensK3LO11i02TeTc2oTH7xY2UdfWuqNdczvH7jJ0tElL7zrlii+1Sl7jkN03L/AI0+OG1ku9xctg9q5u01vUY7mYPPFcRsxwsygnr/AHgc/rV6K4jkYvL5lu2c7oZ9w/AHn/x6p54Svy/iS4TW50Mi2kA8rDbc54Un+lTfaLY20m1TgeoIrlLyNJbpXi1yBdw4W7d4yP0K/rSXOn39pp0s085MBH+uhVpUH/AsgfrXQp72X5ENLZv8zpLnVIrbT3cxjJXC9c7jwP1rkdG8PLpWowXTbYo87ngnfGHByGGemPT6Vz050/xTZ/2ZDqOoCR8D7TZQKNhBBGGZivUVYPhzVPDemTO2u6lr0SDKw3JiTA+qxg5/Gu6jXUaMk1r8jOVJOadz1IazbC2cm4swf98H+tA1yw8n5rmNSOTtTNePWfjKB0eO4hubY9CGmBx+IWtZtdJhjNtbtcr6Cfk/jxXD7VGyps6vxXpWheIjb3WYV1KNSsdzJbbsj+6w4JH48dRVjw/4quLKyksL60XC8i6tpd4GO2GAb8K841TxrdWDES+Gd8Sn78lwSP5mrsHjFrmxJSxs7UEZO+aNv065/CtFiJRThdWZXs09+hyvhuO2+InxFv8AWNftTa6fDIRDbXLhHfbwNwPPTHf/ABqT4laPZa14pguLWZo7Gzt1t40hUFYnLM3bjBBAz1+tW5/F7wakhlj08wSJtdI403Z5GchRk9K5jwzfXEN/dtq6QiBp2dZba4A8xd3yhozGe2O9d+BrQlNXdmj6OjWrU5wrNtQj8Kjd+umu/W+57poniR30rT1kgnmmMKksQTnjjkDHSnX+qXhlLR6TP93jMbY/pXI/8Js0rnFyIIkJURg7VAHTbnGRiqkmvyX0TG0nmyeDN5TMPw7V5tScpTlddTwJ2nJzta93Y6p/EN0riOSCG2YjgTSIhP4Madba7qEmYw9sigZ/1iH+lcbp8k9oZHSyknnP3p5GG5vxxxVq01m5juzv0wuzDgrcoAPr1NRB3lo/xsZOOmq/A3Z9XvQhIv0Ug9F8z+i1KdWklKmbUZmDc4Xf/Wuam1K5ZWY6NH16NOx/kKni1i78pWGnwpzjCjdj8xXQrxWj/EhpO2h0M2taBbbvtUN3dvjPExA/lTf+Ei8PT2pEOikADq80mf5CuH1rxJfpOyrCAO/lxoMfWqNv401ABlVZ4/8AgR5/IVM6078v6II0o7/qzurHVLO5ZlS18kA/dLsRiqU00plZFtYpMHooJ/qa4218eX9rd4kkeEOdokmaTb+qgfrXRwxTvaSyrPGJG+bzpCCCMcc56VzxUlu9zrSUlbsaEovLqd1ktVht0HyBIgxP6ZqGJpgAEEiEc/JGQT+QrAe4Ph2weQOk8kjcyRknIx7Kaw7XxuwmEa2k0xZsBgjYH5kfyrWLlThy3FUipTuesiGa+a2CTXO7fzw44x71558aSLHw34yiJnffptwRy2AfJaumt9TuYIYnS3ldh28s15v8aru5k8K+IJ2spiZNPuAW24C/u2963w1RQnGPW6MqkG4t9LHGfs4ftqL8SNK0zw5qsiWnjONBCxFkpjvQBjzFcKQrYGWDbRk8Z6D6lht/G2GBIjz05hGPyoor18dgIQrNwlJJ9E9D56hi5ezV4p/IR9B8Y3P+s1IQDvi4I/8AQVp8HhjVoSzXevuFA7TSt/QUUV5s8LCKu236tnXTxM5OySXyRPpHgO31KdgmriRickeQ38yRW9J8LoUtZAl7mTBxui4/nRRWlHC0ZQu4/n/mKria0ZWUvyPP/GHgq/0VY7uSCN4VGDLFJkD/AICSDWJZ3s8HzwzPC5/jj+U/oaKK+bxtNYeulTZ7mFqyxFNuZqWviO8Dobjyb0DoLmNWb/voLu/WtSfxDpV7aSC4tJ7MupQtZuGA+isP60UUliKlnd39TT2MG1ZW9Dk5PC1rq8jJpusCaU9I7lJYmPt8u5f1rD1/wjqnhrBu4khPUOk5IP8AOiivVpwjUw7q2szinOVOuqV7pmKwu7q7aLd5qEDrM39RWpd+FZI9HkvJIo2ZB8oMpOT+VFFckIqXNJ9Dvk3GyRleH1d5VE9rbxlGzu3GTjP0FdJq9jp9tqbkjeZEVgTnAOPQUUVnRqzu0vI9KlKTnGLehzupPPH4gT7VO1xFEqBI4iQo+UdQcVuWPiOaXl0lWFeFCbQev1ooqpy5ptPuebPSb87m3BeC5BC28mDgk7gf5mrcssCXCb4WJxwCeB+tFFRSWjMpMrnVIZIZVAdQpxjGT+pqS1umkjcIjLj+JtuaKK6eVJXM+ZmRf6pFGG82Z9o6nb/hWc15bkFhFLIDyCmBn82zRRXLOKXvG0JN6GWvhufxH4jtmmUW1hGCRG75du5PAIzx616TpmijUxJbwQr5YXLHdjp0FFFa0KkpShfZCkuVSsReLltdD0+zgIKH0x19eRmuO/texhmXdKVyeANxooqq9JSdxQm7HYT6pam0QiUqOOSCf6VwXxf1awfwH4gjMmZG065xlDyfKb2oop0oL28PVfmVOTdOR//Z', evCourt:'data:image/jpeg;base64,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'
 };
 const SVG = {
+  /* Floating Video Player icons (PBS.org library): back to the full player, fullscreen */
+  upRet:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v2H6.4l6.3 6.3-1.4 1.4L5 6.4V11H3zM13 21v-2h6v-6h2v8z"/></svg>',
+  upFs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-5.3 5.3-1.4-1.4L17.6 5H14zM3 14h2v3.6l5.3-5.3 1.4 1.4L6.4 19H10v2H3z"/></svg>',
   /* PBS.org library: / Misc Icons / Live Event, and the clock used on Upcoming badges */
   bolt:'<svg class="bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.91.08c.37.15.54.45.41.73L13.05 8.13h6.04c.36 0 .69.15.83.38.14.23.08.5-.17.68L5.21 19.8c-.29.21-.75.26-1.12.11-.37-.15-.54-.45-.41-.72l3.27-7.32H.91c-.36 0-.69-.15-.83-.38-.14-.23-.08-.5.17-.68L14.79.2c.29-.21.75-.26 1.12-.12Z"/></svg>',
   boltS:'<svg viewBox="0 0 8 11" aria-hidden="true"><path d="M6.01.05c.14.08.2.24.16.4L4.93 4.46h2.28c.14 0 .26.08.32.21.05.13.03.27-.07.37L1.97 10.88a.33.33 0 0 1-.56-.34l1.24-4.02H.34a.34.34 0 0 1-.25-.58L5.59.11a.34.34 0 0 1 .42-.06Z"/></svg>',
@@ -1277,8 +1396,8 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'live', mbar:'simple', density:'std', banner:'lift', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
-  scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none' }
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'live', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'dock', stationPlayer:'bar', art:'mesh', npStyle:'badge', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
 try { const saved = JSON.parse(localStorage.getItem('alsp') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
@@ -1298,7 +1417,10 @@ LAB.push({ call:'WETA', name:'WETA', city:'Arlington', state:'VA', sample:true, 
   { id:'weta-classical', name:'WETA Classical', call:'WETA', freq:'90.9 FM', now:'Sample listing', sub:'Custom logo uploaded by the station', sched:true,
     custom:{ uri:IMG.wetaCustom, W:300, H:52, bb:[0, 0, 300, 52], lum:1 } } ] });
 S.lab = { mode:'station', call:'WXXI', stream:0, filter:'all', boxes:false, pick:'first' };
-const P = { decOpen:false, npSw:false, navPop:false, shift:0, swapUntil:0, id:null, status:'idle', sim:false, expanded:false, vol:0.8, pausedBy:null, drawer:false, picker:false, hdrPop:false, mmenu:false, cookieX:false, promoX:false };
+const P = { decOpen:false, npSw:false, navPop:false, shift:0, swapUntil:0, id:null, status:'idle', sim:false, expanded:false, vol:0.8, pausedBy:null, drawer:false, picker:false, hdrPop:false, mmenu:false, cookieX:false, promoX:false, popX:false };
+// R7: a video that follows you around the site in the floating player
+const VID = { on:false, kind:null, ch:null, playing:true, pos:0, dur:0, over:'', title:'', sub:'', img:'' };
+const floatMode = () => S.page === 'station' ? S.opt.stationPlayer === 'float' : S.opt.player === 'float';
 const V = { ch:'WXXI', playing:true };   // /livestream TV player
 let stageVisible = false, toastTimer = null;
 const save = () => { try { localStorage.setItem('alsp', JSON.stringify({ opt:S.opt, scen:S.scen, device:S.device })); } catch (e) {} };
@@ -1397,6 +1519,12 @@ function field(st, mode = S.opt.imagery) {
   if (mode === 'scenery' && st.scenery) return `<span class="field scenery" aria-hidden="true"><img src="${st.scenery}" alt=""></span>`;
   const [c1, c2] = colorsFor(st);
   if (mode === 'art' && st.item && st.item.art) return `<span class="field art" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="cover">Album art</span></span>`;
+  if (S.opt.art === 'mesh') {
+    // R7: a mesh of the stream's blues. Every point is placed in percentages, so the art scales with the card and nothing is ever cut off.
+    let h = 0; for (const ch of (st.id || st.name || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const r = (k, lo, hi) => lo + ((h >> (k * 4)) & 15) / 15 * (hi - lo);
+    return `<span class="field brand mesh" style="--c1:${c1};--c2:${c2};--m1:${lighten(c2, .32)};--ax:${r(0, 62, 92).toFixed(0)}%;--ay:${r(1, 8, 40).toFixed(0)}%;--bx:${r(2, 8, 38).toFixed(0)}%;--by:${r(3, 60, 95).toFixed(0)}%;--cx:${r(4, 35, 70).toFixed(0)}%;--cy:${r(5, 35, 65).toFixed(0)}%" aria-hidden="true"></span>`;
+  }
   return `<span class="field brand" style="--c1:${c1};--c2:${c2}" aria-hidden="true"></span>`;
 }
 const eq = (still) => `<span class="eq${still ? ' still' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
@@ -1419,6 +1547,8 @@ function navLive() {
   const sts = streamsFor('WXXI'), mode = sts.length ? S.opt.navLive : 'tv', cur = S.page === 'livestream' ? 'cur' : '';
   const tv = `<button class="lnk ${cur}" data-go="livestream"><span class="dot"></span>Live TV</button>`;
   if (mode === 'tv') return tv;
+  if (mode === 'tip') return `<span class="nm tipw"><button class="lnk ${cur}" data-go="livestream" aria-describedby="liveTip"><span class="dot"></span>Live</button>
+    <div class="ntip" role="tooltip" id="liveTip"><p>Watch live TV and listen to live radio.</p><button class="ntip-b" data-go="livestream">Go to Live</button></div></span>`;
   if (mode === 'radio') return `${tv}<span class="nm hide-sm ${P.navPop ? 'open' : ''}"><button class="lnk" data-navradio="1" aria-haspopup="true" aria-expanded="${P.navPop}">${SVG.head.replace('<svg', '<svg class="hp"')}Live Radio</button>
     <div class="nmenu" role="menu" aria-label="WXXI live radio"><div class="nm-h">WXXI Live Radio</div>
       ${sts.map(st => `<button class="nm-st" data-play="${st.id}" role="menuitem" aria-label="${isPlaying(st.id) ? 'Pause' : 'Play'} ${esc(st.name)}"><span class="sq">${field(st, 'brand')}</span><span style="min-width:0"><b>${esc(st.name)}</b><span class="s">${esc(nowOf(st).title)}</span></span>${IB(st.id, true)}</button>`).join('')}
@@ -1481,8 +1611,8 @@ function radioTile(st) {
   if (mine && P.status === 'unsupported') { title = 'Can’t play in this browser'; sub = 'Try another browser'; }
   return `<button class="tile radio" data-play="${st.id}" aria-pressed="${on}" aria-label="${on ? 'Pause' : 'Listen to'} ${esc(st.name)} live: ${esc(n.title)}">
     ${field(st)}
-    <span class="tile-i"><span class="tile-name">${liveBadge()}${lockup(st, 20, true)}</span>
-    <span class="t-txt">${on ? '<span class="np-badge">Now Playing</span>' : ''}<span class="t-show">${esc(title)}</span><span class="t-ep">${esc(sub)}</span></span></span>
+    <span class="tile-i"><span class="tile-name">${on && S.opt.npHome === 'replace' ? '<span class="np-badge np-top">Now Playing</span>' : liveBadge()}${lockup(st, 20, true)}</span>
+    <span class="t-txt">${on && S.opt.npHome !== 'replace' ? '<span class="np-badge">Now Playing</span>' : ''}<span class="t-show">${esc(title)}</span><span class="t-ep">${esc(sub)}</span></span></span>
   </button>`;
 }
 function listenTile() {
@@ -1519,7 +1649,7 @@ function pageHome() {
   if (o === 'C') row = `<section class="row"><h2 class="row-h"><span class="live-dot"></span>WXXI Live TV</h2><div class="tiles">${TV.map(tvTile).join('')}</div></section>
       ${sts.length ? '' : '<!--'}<section class="row"><h2 class="row-h"><span class="live-dot"></span>WXXI Live Radio</h2><div class="rcards">${sts.map(radioCard).join('')}</div></section>${sts.length ? '' : '-->'}`;
   return `<div class="site">${nav()}
-    <section class="hero"><img src="${IMG.lwxxi}" alt=""><div class="hero-c">
+    <section class="hero ${VID.on && VID.kind === 'vod' ? 'vplaying' : ''}" id="vhero"><img src="${IMG.lwxxi}" alt="">${VID.on && VID.kind === 'vod' ? `<div class="hero-v"><button class="hero-vpp" data-vidpp="1" aria-label="${VID.playing ? 'Pause' : 'Play'} video">${VID.playing ? SVG.baPause : SVG.baPlay}</button><div class="hero-vbar"><span class="up-time">${mmss(VID.pos)} / ${mmss(VID.dur)}</span><span class="up-prog"><i style="width:${(VID.pos / VID.dur * 100).toFixed(2)}%"></i></span></div></div>` : ''}<div class="hero-c">
       <p class="hero-show">Crime and Punishment in America</p>
       <h2>“A House of Repentance” (Beginnings - 1880)</h2>
       <p>Some colonists argue that public punishments make “bad men worse” and look for an alternative.</p>
@@ -1588,9 +1718,9 @@ function grid(stn = 'WXXI') {
   const radioSel = (id) => P.id === id && (isPlaying(id) || P.status === 'offline');
   const anyRadio = sts.some(s => radioSel(s.id));
   const tvRows = TVS[stn].map(ch => { const sel = !anyRadio && V.ch === ch.id && V.playing;
-    return `<div class="ch ${sel ? 'sel' : ''}"><div class="ch-btn"><button data-watchtv="${ch.id}" aria-label="Watch ${esc(ch.name)}"><img src="${ch.logo}" alt=""></button></div>
+    return `<div class="ch ${sel ? 'sel' : ''}"><div class="ch-btn"><button data-watchtv="${ch.id}" aria-label="Watch ${esc(ch.name)}${sel ? ' (now playing)' : ''}"><img src="${ch.logo}" alt="">${sel && S.opt.npStyle === 'bars' ? `<span class="ch-eq">${eq(false)}</span>` : ''}</button></div>
     <div class="lst">${ch.list.map(l => { const st = pos(l.s, l.e); if (!st) return ''; const now = NOW >= l.s && NOW < l.e;
-      return `<button class="li ${now ? 'now' : ''}" style="${st}" ${now ? `data-watchtv="${ch.id}" aria-label="Watch ${esc(ch.name)}: ${esc(l.show)}"` : 'tabindex="-1"'}>${pg(l.s, l.e)}${now && sel ? '<span class="np">Now playing</span>' : ''}<b>${esc(l.show)}</b><span class="d">${now ? remain(l.e) : Math.round((l.e - l.s) / 60000) + ' minutes'}</span>${now && !sel ? SVG.ibPlay : ''}</button>`; }).join('')}</div></div>`; }).join('');
+      return `<button class="li ${now ? 'now' : ''}" style="${st}" ${now ? `data-watchtv="${ch.id}" aria-label="Watch ${esc(ch.name)}: ${esc(l.show)}"` : 'tabindex="-1"'}>${pg(l.s, l.e)}${now && sel && S.opt.npStyle !== 'bars' ? '<span class="np">Now playing</span>' : ''}<b>${esc(l.show)}</b><span class="d">${now ? remain(l.e) : Math.round((l.e - l.s) / 60000) + ' minutes'}</span>${now && !sel ? SVG.ibPlay : ''}</button>`; }).join('')}</div></div>`; }).join('');
   const radioRows = sts.map(st => { const sel = radioSel(st.id);
     let ev = st.sched ? [...st.sched] : [{ s:t0 - 3600e3, e:t0 + 4 * 3600e3, t:st.name, nometa:true }];
     if (st.sched) { const filled = []; let c = t0 - 3600e3; for (const e of ev) { if (e.s > c) filled.push({ s:c, e:e.s, t:'No program listed', gap:true }); filled.push(e); c = Math.max(c, e.e); } if (c < t0 + 4 * 3600e3) filled.push({ s:c, e:t0 + 4 * 3600e3, t:'No program listed', gap:true }); ev = filled; }
@@ -1602,11 +1732,11 @@ function grid(stn = 'WXXI') {
       place = (s, e) => { const i = ev.findIndex(x => x.s === s && x.e === e); return ev.length === 1 ? 'left:0;width:calc(var(--ppm)*120)' : `left:calc(var(--ppm)*${i * 30});width:calc(var(--ppm)*30)`; };
       prog = (s, e) => ev.length === 1 && ev[0].nometa ? '' : NOW > s && NOW < e ? `<span class="pg" style="width:calc(var(--ppm)*${(ev.length === 1 ? 120 : 30) * (NOW - s) / (e - s)})"></span>` : '';
     }
-    return `<div class="ch radio ${sel ? 'sel' : ''}"><div class="ch-btn"><button data-play="${st.id}" aria-label="${isPlaying(st.id) ? 'Pause' : 'Listen to'} ${esc(st.name)}">${lockup(st, 18)}</button></div>
+    return `<div class="ch radio ${sel ? 'sel' : ''}"><div class="ch-btn"><button data-play="${st.id}" aria-label="${isPlaying(st.id) ? 'Pause' : 'Listen to'} ${esc(st.name)}${sel ? ' (now playing)' : ''}">${lockup(st, 18)}${sel && S.opt.npStyle === 'bars' ? `<span class="ch-eq">${eq(!isPlaying(st.id))}</span>` : ''}</button></div>
     <div class="lst">${ev.map(e => { const p = place(e.s, e.e); if (!p) return ''; const now = NOW >= e.s && NOW < e.e;
       const title = now && st.item ? (st.item.composer ? st.item.composer + ': ' : '') + st.item.title : e.t;
       const d = now ? (P.id === st.id && P.status === 'offline' ? 'Stream offline' : st.item ? st.item.artist : e.nometa ? 'No schedule available' : e.gap ? 'No program information' : remain(e.e)) : (S.opt.livePlace === 'cells' ? fmt(e.s, tzOf(st)) + ' · ' : '') + Math.round((e.e - e.s) / 60000) + ' minutes';
-      return `<button class="li ${now ? 'now' : ''}" style="${p}" ${now ? `data-play="${st.id}" aria-label="${isPlaying(st.id) ? 'Pause' : 'Listen to'} ${esc(st.name)}: ${esc(title)}"` : 'tabindex="-1"'}>${prog(e.s, e.e)}${now && sel ? '<span class="np">Now playing</span>' : ''}<b>${esc(title)}</b><span class="d">${esc(d)}</span>${now && !sel ? SVG.ibPlay : ''}</button>`; }).join('')}</div></div>`; }).join('');
+      return `<button class="li ${now ? 'now' : ''}" style="${p}" ${now ? `data-play="${st.id}" aria-label="${isPlaying(st.id) ? 'Pause' : 'Listen to'} ${esc(st.name)}: ${esc(title)}"` : 'tabindex="-1"'}>${prog(e.s, e.e)}${now && sel && S.opt.npStyle !== 'bars' ? '<span class="np">Now playing</span>' : ''}<b>${esc(title)}</b><span class="d">${esc(d)}</span>${now && !sel ? SVG.ibPlay : ''}</button>`; }).join('')}</div></div>`; }).join('');
   const tl = [0, 30, 60, 90].map(m => `<span style="left:calc(var(--chw) + var(--ppm)*${m} + 8px)">${fmtS(t0 + m * 60000, STN[stn].tz)}</span>`).join('');
   return `<div class="grid-scroll"><div class="grid"><div class="tl"><span class="day">Wed 11/18 ▾</span>${tl}<i class="nowm" style="left:calc(var(--chw) + var(--ppm)*5)"></i></div>
     ${tvRows}
@@ -1836,7 +1966,139 @@ function floatHTML(st, o) {
       ${o.status === 'playing' && o.pct !== null ? `<div class="bp-prog" aria-hidden="true"><i style="width:${o.pct}%"></i></div>` : ''}</div>
     <div class="fl-info" data-expand="1" style="cursor:pointer"><span class="over">${esc(st.name)}</span><b class="mq" data-k="ft"><span class="mq-in">${esc(o.line1)}</span></b><span class="l2 mq" data-k="fs"><span class="mq-in">${esc(o.line2)}</span></span></div></div>`;
 }
+const mmss = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+// Where the video is playing in the page (the home hero or the Live TV player). While it's on screen, the floating player stays away.
+let vio = null, vsrcVisible = false, UPS = { shown:false, kind:null };
+const vsrcEl = () => !floatMode() || !VID.on ? null : (VID.kind === 'live' && S.page === 'livestream') ? document.querySelector('#page .lv-player') : (VID.kind === 'vod' && S.page === 'home') ? document.getElementById('vhero') : null;
+function observeVsrc() {
+  if (vio) vio.disconnect(); vio = null;
+  const el = vsrcEl(); vsrcVisible = !!el; if (!el) return;
+  vio = new IntersectionObserver(es => { const v = es[0].intersectionRatio > 0.25; if (v === vsrcVisible) return; vsrcVisible = v; if (v) upReturn(); else bottomPlayer(); }, { root:document.getElementById('vp'), threshold:[0, .25, .5] });
+  vio.observe(el);
+}
+// Keep the Live TV player and the floating video in step.
+function syncVid() {
+  if (!floatMode() || S.page !== 'livestream') return;
+  const st = P.id ? byId(P.id) : null, audioHero = st && st.station === 'WXXI' && audioActive() && stageMode();
+  if (V.playing && !audioHero) { const ch = TVALL.find(c => c.id === V.ch) || TV[0], l = curL(ch) || {}; Object.assign(VID, { on:true, kind:'live', ch:ch.id, playing:true, over:ch.name, title:l.show || ch.name, sub:l.ep || (l.e ? remain(l.e) : ''), img:l.img || IMG.lwxxi }); }
+  else if (VID.kind === 'live') VID.on = false;
+}
+function startVod() {
+  if (P.id && ['playing', 'connecting'].includes(P.status)) { stopAudioEl(); P.status = 'paused-video'; toast(`${esc(byId(P.id).name)} paused while video plays`); }
+  V.playing = false;
+  Object.assign(VID, { on:true, kind:'vod', ch:null, playing:true, pos:0, dur:54 * 60, over:'Crime and Punishment in America', title:'“A House of Repentance” (Beginnings - 1880)', sub:'S1 Ep1 | 54min', img:IMG.lwxxi });
+  render();
+}
+function closeVid() { VID.on = false; if (VID.kind === 'live') V.playing = false; render(); }
+// Motion: enter = rise 24px + fade + 96%→100%, 280ms decelerate. Minimize = the video frame travels from the page into the card, 360ms.
+function upEnter(card, kind) {
+  const media = card.querySelector('.up-media'), rest = card.querySelectorAll('.up-meta,.up-panel');
+  if (RM.matches) { card.animate([{ opacity:0 }, { opacity:1 }], { duration:150 }); return; }
+  const src = kind === 'video' ? (S.page === 'livestream' ? document.querySelector('#page .lv-player') : S.page === 'home' ? document.getElementById('vhero') : null) : null;
+  if (src && media) {
+    const a = src.getBoundingClientRect(), b = media.getBoundingClientRect();
+    if (a.width && b.width) {
+      card.style.overflow = 'visible';
+      const an = media.animate([{ transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`, borderRadius:'0px' }, { transformOrigin:'0 0', transform:'none', borderRadius:'10px 10px 0 0' }], { duration:360, easing:'cubic-bezier(.4,0,.2,1)' });
+      rest.forEach(r => r.animate([{ opacity:0 }, { opacity:0, offset:.5 }, { opacity:1 }], { duration:360 }));
+      card.animate([{ backgroundColor:'transparent', boxShadow:'none' }, { backgroundColor:'transparent', offset:.6 }, {}], { duration:360 });
+      an.onfinish = () => { card.style.overflow = ''; };
+      return;
+    }
+  }
+  card.animate([{ opacity:0, transform:'translateY(24px) scale(.96)' }, { opacity:1, transform:'none' }], { duration:280, easing:'cubic-bezier(.2,.8,.2,1)' });
+}
+// Scrolling back to the page's player: the card flies back into it, then hides.
+function upReturn() {
+  const card = document.querySelector('#bp .up'), src = vsrcEl();
+  if (!card || RM.matches || !src || !UPS.shown || UPS.kind !== 'video') { bottomPlayer(); return; }
+  const media = card.querySelector('.up-media'), a = src.getBoundingClientRect(), b = media.getBoundingClientRect();
+  card.style.overflow = 'visible';
+  card.querySelectorAll('.up-meta,.up-panel').forEach(r => r.animate([{ opacity:1 }, { opacity:0 }], { duration:160, fill:'forwards' }));
+  const an = media.animate([{ transformOrigin:'0 0', transform:'none' }, { transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`, opacity:.4 }], { duration:320, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards' });
+  an.onfinish = () => bottomPlayer();
+}
+// Close: fade and drop 16px, 200ms accelerate, then stop.
+function upExit(then) {
+  const card = document.querySelector('#bp .up');
+  if (!card) return then();
+  const an = card.animate([{ opacity:1, transform:'none' }, { opacity:0, transform:RM.matches ? 'none' : 'translateY(16px)' }], { duration:RM.matches ? 150 : 200, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards' });
+  an.onfinish = then;
+}
+function upHTML(kind, st, o) {
+  const mob = S.device === 'mobile', dock = mob && S.opt.mplayer === 'dock';
+  let media, over, title, sub, pp, ppAttr, live, prog = '', panel = '', aria, ret = '';
+  if (kind === 'video') {
+    const v = VID; aria = 'Video player';
+    media = `<img class="up-img ${v.playing ? 'kb' : ''}" src="${v.img}" alt="">`;
+    over = v.over; title = v.title; sub = v.kind === 'vod' ? v.sub : (v.sub || 'Live');
+    pp = v.playing ? SVG.baPause : SVG.baPlay; ppAttr = `data-vidpp="1" aria-label="${v.playing ? 'Pause' : 'Play'} video"`;
+    live = v.kind === 'live' ? '<span class="up-live">Live</span>' : `<span class="up-time">${mmss(v.pos)} / ${mmss(v.dur)}</span>`;
+    if (v.kind === 'vod') prog = `<span class="up-prog"><i style="width:${(v.pos / v.dur * 100).toFixed(2)}%"></i></span>`;
+    ret = `<button class="up-ic up-ret" data-upret="1" aria-label="Back to the full player">${SVG.upRet}</button>`;
+    const list = v.kind === 'live' ? TV.map(ch => { const l = curL(ch) || {}; return `<button class="up-li ${ch.id === v.ch ? 'cur' : ''}" data-upch="${ch.id}"><img src="${l.img || ch.logo}" alt=""><span><b>${esc(l.show || ch.name)}</b><span>${esc(ch.name)}</span></span></button>`; }).join('')
+      : `<button class="up-li"><img src="${IMG.lwxxi}" alt=""><span><b>The Criminal Type (1880-1929)</b><span>Crime and Punishment in America</span></span></button>`;
+    panel = `<div class="up-ph"><span>${v.kind === 'live' ? 'Live now on WXXI' : 'Up next'}</span></div><div class="up-list">${list}</div>`;
+  } else {
+    const n = nowOf(st), tz = tzOf(st); aria = 'Radio player';
+    media = `${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, mob ? 14 : 30)}<span class="up-badge">${liveBadge(true)}</span>`;
+    over = st.name; title = o.line1; sub = o.line2;
+    const on = isPlaying(st.id); pp = on ? SVG.baPause : SVG.baPlay; ppAttr = `data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}"`;
+    live = '<span class="up-live">Live</span>';
+    if (o.status === 'playing' && o.pct !== null) prog = `<span class="up-prog"><i style="width:${o.pct}%"></i></span>`;
+    ret = st.station === 'WXXI' ? `<button class="up-ic up-ret" data-upret="1" aria-label="Open in Live TV">${SVG.upRet}</button>` : '';
+    const sib = streamsFor(st.station).filter(s => s.id !== st.id);
+    panel = `<div class="up-ph"><span>${st.sched ? 'Today on ' + esc(st.name) : 'Schedule'}</span></div>
+      ${st.sched ? `<div class="sch-list sch-scroll">${st.sched.map(e => `<div class="${NOW >= e.s && NOW < e.e ? 'cur' : e.e <= NOW ? 'past' : ''}"><time datetime="${new Date(e.s).toISOString()}">${NOW >= e.s && NOW < e.e ? 'Now' : fmtS(e.s, tz)}</time>${esc(e.t)}</div>`).join('')}</div>` : '<p class="up-none">No schedule available</p>'}
+      ${sib.length ? `<div class="up-ph"><span>More from ${esc(st.station)} radio</span></div><div class="up-list">${sib.map(s => `<button class="up-li" data-play="${s.id}" data-switch="1"><span class="sq">${field(s, 'brand')}</span><span><b>${esc(s.name)}</b><span>${esc(nowOf(s).none ? s.freq : nowOf(s).title)}</span></span></button>`).join('')}</div>` : ''}`;
+  }
+  const exp = `<button class="up-ic up-exp" data-expand="1" aria-expanded="${!!P.expanded}" aria-label="${P.expanded ? 'Hide' : 'Show'} ${kind === 'video' ? 'what’s next' : 'schedule and streams'}">${SVG.baCaret}</button>`;
+  const close = `<button class="up-ic up-x" data-upclose="1" aria-label="Close player">${SVG.baClose}</button>`;
+  const mq = (k, s, tag = 'span', cls = '') => `<${tag} class="mq ${cls}" data-k="${k}"><span class="mq-in">${esc(s)}</span></${tag}>`;
+  if (dock) return `<div class="up m-dock ${kind} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
+      <div class="up-panel" ${P.expanded ? '' : 'inert'}><div class="up-panel-in">${panel}</div></div>
+      <div class="up-body">${prog}<div class="up-media">${media}</div>
+        <div class="up-meta" data-expand="1"><span class="over">${esc(over)}</span>${mq('t', title, 'b')}</div>
+        <button class="up-ic up-pp" ${ppAttr}>${pp}</button>${close}</div></div>`;
+  const paused = kind === 'video' ? !VID.playing : !isPlaying(st.id);
+  return `<div class="up ${mob ? 'm-card' : ''} ${kind} ${paused ? 'paused' : ''} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
+    <div class="up-panel" ${P.expanded ? '' : 'inert'}><div class="up-panel-in">${panel}</div></div>
+    <div class="up-body">
+      <div class="up-media">${media}
+        <div class="up-ov">${ret}${close}${kind === 'video' || mob ? `<button class="up-pp" ${ppAttr}>${pp}</button>` : ''}
+          <div class="up-bot">${kind === 'audio' && !mob ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}${kind === 'video' || !mob ? `<button class="up-ic" data-mute="1" aria-label="${P.vol ? 'Mute' : 'Unmute'}">${P.vol ? SVG.baVol : SVG.baMute}</button>` : ''}${live}<span class="up-sp"></span>${exp}${kind === 'video' && !mob ? `<button class="up-ic" aria-label="Fullscreen" tabindex="-1">${SVG.upFs}</button>` : ''}</div></div>
+        ${prog}</div>
+      <div class="up-meta"><span class="over">${esc(over)}</span>${mq('t', title, 'b')}${mob ? '' : mq('s', sub, 'span', 'l2')}</div>
+    </div></div>`;
+}
+function floatPlayer(el) {
+  const st = P.id ? byId(P.id) : null;
+  const audioOn = st && P.status !== 'idle';
+  let kind = null;
+  if (VID.on) kind = vsrcVisible ? null : 'video';
+  else if (audioOn) {
+    const hide = stageVisible && audioActive() && ((S.page === 'livestream' && st.station === 'WXXI' && stageMode()) || (embedOn() && st.station === 'WTJX' && stageMode()) || (S.page === 'station' && S.opt.widget === 'below' && st.station === 'WTJX'));
+    kind = hide ? null : 'audio';
+  }
+  if (!kind) { el.innerHTML = ''; UPS = { shown:false, kind:null }; setBarH(0); return; }
+  let o = {};
+  if (kind === 'audio') { const n = nowOf(st), [line1, line2] = barLines(st); o = { line1, line2, status:P.status, pct:n.prog ? Math.max(0, Math.min(100, (nowAt(st) - n.prog.s) / (n.prog.e - n.prog.s) * 100)) : null }; }
+  el.innerHTML = upHTML(kind, st, o);
+  const card = el.querySelector('.up');
+  if (!UPS.shown) upEnter(card, kind);
+  else if (UPS.kind !== kind) card.querySelector('.up-body').animate([{ opacity:0 }, { opacity:1 }], { duration:200 });
+  UPS = { shown:true, kind };
+  fitLockups(el); marquee(el);
+  const sc = el.querySelector('.sch-scroll'), cu = sc && sc.querySelector('.cur'); if (sc && cu) sc.scrollTop = Math.max(0, cu.offsetTop - sc.offsetTop - 8);
+  setBarH(S.device === 'mobile' && S.opt.mplayer === 'dock' ? card.querySelector('.up-body').offsetHeight : 0);
+}
+// VOD progress
+setInterval(() => { if (!VID.on || VID.kind !== 'vod' || !VID.playing) return; VID.pos = Math.min(VID.dur, VID.pos + 1);
+  document.querySelectorAll('.up-time').forEach(e => e.textContent = `${mmss(VID.pos)} / ${mmss(VID.dur)}`);
+  document.querySelectorAll('#bp .up.video .up-prog i,#vhero .up-prog i').forEach(e => e.style.width = (VID.pos / VID.dur * 100).toFixed(2) + '%'); }, 1000);
 function bottomPlayer() {
+  if (floatMode()) return floatPlayer(document.getElementById('bp'));
+  UPS = { shown:false, kind:null };
   const el = document.getElementById('bp');
   if (!P.id || P.status === 'idle') { el.innerHTML = ''; setBarH(0); return; }
   const st = byId(P.id), n = nowOf(st), tz = tzOf(st);
@@ -1865,7 +2127,7 @@ function bottomPlayer() {
   requestAnimationFrame(() => { const bar = el.querySelector('.bp-bar'); setBarH(hide || !bar || float ? 0 : bar.offsetHeight); });
 }
 // Logo artwork scales with its tile: shrink any lockup that doesn't fit 84% of its square.
-const SQUARES = '.sq,.bp-art,.sq-spec,.st-art,.b-np-art';
+const SQUARES = '.sq,.bp-art,.sq-spec,.st-art,.b-np-art,.up-media';
 function fitLockups(root) {
   if (!root) return;
   root.querySelectorAll('.lockup').forEach(lk => {
@@ -1914,7 +2176,14 @@ function renderBanners() {
   const el = document.getElementById('bnr'), dev = document.getElementById('device'), b = S.scen.banners, mob = S.device === 'mobile';
   const cookie = (b === 'cookie' || b === 'both') && !P.cookieX;
   const promo = (b === 'promo' || b === 'both') && !P.promoX && !mob;   // below 768px the PromoBadge is a band at the top of the page
-  el.className = 'bn-' + S.opt.banner;
+  el.className = floatMode() ? 'bn-float' : 'bn-' + S.opt.banner;
+  // Laura's audit: localization popover and emergency message (top right), Passport prompt (center modal)
+  const pops = document.getElementById('pops'), pv = S.scen.pops, mod = pv === 'passport' && !P.popX;
+  pops.className = mod ? 'modal-on' : '';
+  pops.innerHTML = P.popX ? '' : pv === 'local' ? `<div class="pop pop-local" role="dialog" aria-label="Your local station"><p><b>WXXI</b> is your local PBS station.</p><div class="pop-b"><button class="pop-btn" data-popx="1">Change Station</button><button class="pop-btn solid" data-popx="1">OK</button></div><span class="ck-tag">Localization</span></div>`
+    : pv === 'emergency' ? `<div class="pop pop-urgent" role="dialog" aria-label="Message from WXXI"><button class="promo-x" data-popx="1" aria-label="Dismiss">${SVG.xm}</button><b>Power the Stories that Unite Us</b><p>Support the programs you love from WXXI.</p><button class="pop-btn solid" data-popx="1">${SVG.heart} Donate to WXXI</button><span class="ck-tag">Emergency message</span></div>`
+    : mod ? `<div class="pop-scrim"><div class="pop pop-pass" role="dialog" aria-modal="true" aria-label="Discover more from PBS"><button class="promo-x" data-popx="1" aria-label="Close">${SVG.xm}</button><b>Discover More from PBS</b><div class="pass-cols"><div><b>Watch without WXXI Passport</b><p>Watch new specials and current-season shows.</p><button class="pop-btn" data-popx="1">Continue Without Passport</button></div><div><b>Watch MORE with WXXI Passport</b><p>Get extended on-demand access to PBS shows when you donate to WXXI.</p><button class="pop-btn solid" data-popx="1">Get Passport</button></div></div><span class="ck-tag">Passport prompt</span></div></div>` : '';
+  if (mod && VID.on && VID.playing) { VID.playing = false; VID.pausedByModal = true; bottomPlayer(); }
   el.innerHTML = (promo ? `<div class="promo" role="region" aria-label="Promotion"><span><b>PBS Shop</b> Gifts for every fan</span><button class="promo-x" data-promox="1" aria-label="Dismiss">${SVG.xm}</button></div>` : '')
     + (cookie ? `<div class="ck" role="region" aria-label="Cookie consent"><p><b>We value your privacy.</b> PBS and our partners use cookies to measure how the site is used and to personalize content. <a>Privacy Policy</a></p><div class="ck-b"><button class="ck-btn" data-ckx="1">Manage</button><button class="ck-btn" data-ckx="1">Reject all</button><button class="ck-btn solid" data-ckx="1">Accept all</button></div><span class="ck-tag">Sample cookie banner</span></div>` : '');
   requestAnimationFrame(() => { BN_H = el.offsetHeight; dev.style.setProperty('--bn-h', BN_H + 'px'); dev.classList.toggle('bn-yield', S.opt.banner === 'yield' && BN_H > 0); padVp(); });
@@ -1939,8 +2208,8 @@ function layer() {
     const it = (ic, label, attr = '', cls = '') => `<li><${attr ? 'button' : 'span'} class="mm-i ${cls}" ${attr}>${ic}<span>${label}</span></${attr ? 'button' : 'span'}></li>`;
     h += `<nav class="mmenu" aria-label="Menu"><ul>
       ${it(SVG.mGenres, 'Genres')}
-      ${it('<span class="mm-dot"></span>', 'Live TV', 'data-go="livestream"', S.page === 'livestream' ? 'cur' : '')}
-      ${streamsFor('WXXI').length ? it(SVG.head, 'Live Radio', 'data-goradio="1"') : ''}
+      ${S.opt.navLive === 'tip' ? it('<span class="mm-dot"></span>', 'Live', 'data-go="livestream"', S.page === 'livestream' ? 'cur' : '') : `${it('<span class="mm-dot"></span>', 'Live TV', 'data-go="livestream"', S.page === 'livestream' ? 'cur' : '')}
+      ${streamsFor('WXXI').length ? it(SVG.head, 'Live Radio', 'data-goradio="1"') : ''}`}
       ${it(SVG.mShows, 'Shows')}${it(SVG.pin, 'My Station')}${it(SVG.mCheck, 'My List')}${it(SVG.mBag, 'Shop')}${it(SVG.heart, 'Donate')}
     </ul><span class="mm-sign">Sign In</span></nav>`;
   }
@@ -2007,6 +2276,7 @@ function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null
 function togglePlay(id, isSwitch) {
   if (P.id === id && isPlaying(id)) { stopAudio(false); return; }
   if (S.page === 'livestream' || embedOn()) V.playing = false;
+  if (floatMode() && VID.on) { VID.on = false; V.playing = false; }
   P.picker = false; P.npSw = false;
   if (S.page === 'livestream' && S.opt.liveClick === 'drawer' && !isSwitch) P.drawer = true;
   startAudio(id);
@@ -2063,7 +2333,7 @@ function drawViz(c, t) {
     g.stroke();
   } else if (mode === 'ambient') {
     // slow, eased drift; one accent color mixed into the stream's blues
-    const x = t / 1000 * .45, L = VZ.lv, acc = ACCENT[S.opt.vizAccent] || ACCENT.coral;
+    const x = t / 1000 * .45, L = VZ.lv, acc = S.opt.art === 'mesh' ? '#486cd8' : (ACCENT[S.opt.vizAccent] || ACCENT.coral);
     const blobs = [
       [.2 + .12 * Math.sin(x * .5), .32 + .14 * Math.cos(x * .37), .6, '#ffffff', .07 + L * .05],
       [.8 + .1 * Math.cos(x * .31), .7 + .12 * Math.sin(x * .43), .7, lighten(c1, .25), .5],
@@ -2079,6 +2349,7 @@ function drawViz(c, t) {
 function startVideo(chId, label, navigateTo) {
   const go = () => { if (navigateTo) { V.ch = chId || V.ch; V.playing = true; setPage('livestream'); } else { V.ch = chId || V.ch; V.playing = true; render(); } };
   const audioOn = P.id && (P.status === 'playing' || P.status === 'connecting');
+  if (chId === 'vod' && floatMode()) { startVod(); return; }
   if (!audioOn) { if (chId === 'vod') { toast('Video would start here (outside this prototype)'); return; } go(); return; }
   const name = byId(P.id).name;
   const apply = () => {
@@ -2194,6 +2465,7 @@ const BADGE_NOTE = { key:'badge', title:'Radio badge', sub:'Tiles, player area, 
 const NAV_NOTE = { key:'navLive', title:'Live radio in the PBS.org header', sub:'Hover the header item', opts:[
   ['live','“Live” with a menu: Live TV or Live Radio','Live TV becomes “Live” with the red dot. Hovering opens a menu like Shop and Donate, with Live TV and Live Radio. Clicking “Live” still goes to Live TV, so nothing changes for people who don’t hover.',true],
   ['radio','A “Live Radio” item next to Live TV','A second header item with the headphones icon. Hovering lists the station’s streams to play right there, with a link to the radio schedule on Live TV.'],
+  ['tip','“Live” with a tooltip, like Shop','Mary’s suggestion: one “Live” item (desktop and mobile) that goes to Live TV & Radio. Hovering shows a tooltip like Shop’s: “Watch live TV and listen to live radio.” On phones the menu has one “Live” line.'],
   ['tv','Live TV only (today)','No header change. Radio is reached from the Live TV row on the home page and from the radio rows on Live TV.'] ],
   why:'“Live” adds radio without adding a header item (at tablet widths My Station and My List already drop off), and stations without radio simply show Live TV. Menus open on hover with a mouse; on phones they open on tap.' };
 const MARQUEE_NOTE = { key:'marquee', title:'Long titles in the bottom player', sub:'Try Stream names: Long, on mobile', opts:[
@@ -2206,7 +2478,7 @@ const MBAR_NOTE = { key:'mbar', title:'Bottom player on phones', sub:'Switch to 
   ['simple','Two lines','Logo tile, the program, and the stream name under it; pause and close. “Next” moves to the expanded player.',true],
   ['mini','One line, no logo tile','Pause, the program with the stream name above it in small type, and close, in a 56px bar. The closest to NPR.org’s player once you start browsing.'] ],
   why:'On a phone the bar sits over the page the whole time. Volume is already left out on phones (iPhone browsers don’t let a website set it), and the expanded player keeps everything else: what’s next, the full day and other streams. The station’s identity stays in every option, in the logo tile or the stream name.' };
-const BANNER_NOTE = { key:'banner', title:'Cookie and promo banners', sub:'Turn on Bottom banners under Scenarios', opts:[
+const BANNER_NOTE = { key:'banner', title:'Cookie and promo banners (bottom player)', sub:'Bottom player only · Scenarios › Bottom banners', opts:[
   ['lift','Banners sit above the player','The player keeps the bottom edge, so its controls never move. The cookie banner and promo badge rise by the player’s height while it’s open.',true],
   ['yield','Player sits above the banners','The banners keep their place at the bottom of the screen and the player rises above them. Dismissing a banner drops the player back down.'],
   ['none','No coordination (today’s code)','Both are fixed to the bottom with nothing between them, so the cookie banner covers the player until it’s dismissed.'] ],
@@ -2215,6 +2487,30 @@ const DENSITY_NOTE = { key:'density', title:'Row height on Live TV', sub:'Turn o
   ['std','Standard rows','The schedule’s 136px rows and 135px event cards, as on pbs.org today.'],
   ['compact','Compact rows','Schedule rows drop to 84px: title and time, with the play icon left out (the whole cell still plays). Event cards drop to 96px. Live events, TV and radio sit closer to one screen.'] ],
   why:'With live events, TV channels and radio, Live TV gets long. Compact rows show more of it on landing; the cost is room for longer titles, which cut off sooner.' };
+const UP_NOTE = { key:'player', title:'Player on PBS.org', sub:'Design team, Dec 2', opts:[
+  ['float','Floating player, lower right','One player for both radio and the video that follows you around the site: a card in the lower-right corner, built from the Floating Video Player. Start radio, or scroll away from a video that’s playing (Watch Now on the home page, or Live TV), and it moves into the card. Press ↖ to go back to the full player.',true],
+  ['bar','Bottom player (R1–R6)','The full-width bar from earlier rounds. Still the default on station sites.'] ],
+  why:'PBS.org is video first. A full-width bar reads as a radio site and competes with the cookie banner and promo badge along the bottom. A corner card holds radio and minimized video in one place, the way people already know from YouTube and Netflix, and stays out of the way of every other popup on PBS.org.' };
+const UPM_NOTE = { key:'mplayer', title:'Floating player on phones', sub:'Switch to Mobile', opts:[
+  ['dock','Docked compact bar','A slim bar along the bottom: thumbnail or logo tile, title, play/pause and close. Tap the text for the schedule or what’s next. Banners stack above it.'],
+  ['card','Small floating card','The same card as desktop, smaller (60% of the width), in the lower-right corner. Covers some content, but looks the same as on desktop.'] ],
+  why:'For the team to decide. The docked bar is what YouTube and Spotify do on phones. The card keeps one look across sizes but covers part of the page on a 390px screen.' };
+const STP_NOTE = { key:'stationPlayer', title:'Player on station sites', opts:[
+  ['bar','Bottom player','Station sites keep the full-width bottom player: radio is a bigger part of what many stations do.',true],
+  ['float','Floating player, lower right','The same corner card as PBS.org.'] ],
+  why:'Design team (Dec 2): the bottom player stays the main option for station sites, which can still use the floating player.' };
+const ART_NOTE = { key:'art', title:'Art behind radio cards', sub:'Tiles, logo tiles, player area, floating player', opts:[
+  ['mesh','Mesh gradient in the stream’s blues','Soft color fields placed in percentages, so the art scales with every card size and is never cut off. Each stream gets its own arrangement of the same blues; the player area drifts slowly.',true],
+  ['rings','Broadcast rings (R1–R6)','Concentric circles from the lower-left corner. Get cut off at card edges, and jump between neighboring cards.'] ],
+  why:'People found the rings confusing where they were cut off (player area, tiles in a row). A mesh has no edges to cut, and uses only the stream’s blues.' };
+const NPS_NOTE = { key:'npStyle', title:'Now playing on Live TV', sub:'Play a channel or a radio row', opts:[
+  ['badge','Now Playing badge in the cell','Today’s pbs.org/livestream.'],
+  ['bars','Animated bars under the channel logo','As on PBS’s TV apps: the playing channel’s logo gets moving bars underneath, and the cell stays clean. The bars stop when you pause.'] ],
+  why:'Bars keep the program title as the first thing in the cell, and match the TV apps. The badge is more explicit for people who don’t read bars as sound.' };
+const NPH_NOTE = { key:'npHome', title:'Now Playing on home page cards', sub:'Play a radio card', opts:[
+  ['below','Badge above the title','Where it is now: LIVE stays at the top and Now Playing sits above the program title.'],
+  ['replace','Badge in place of LIVE','Laura’s suggestion: Now Playing takes the LIVE badge’s spot at the top, so the card has one badge.'] ],
+  why:'Replacing LIVE gives a clearer hierarchy (one badge per card). Keeping both says the stream is live and that it’s yours.' };
 const PANEL_NOTE = { key:'panelBg', title:'Expanded player background', sub:'Press ⌃ on the bottom player', opts:[
   ['bluegray','Neutrals / Blue-Gray','The same surface as the PBS.org header menus (Shop, Donate). Separates the panel from the navy bar. Secondary text moves from Pebble to Moon to keep 4.5:1 contrast.',true],
   ['navy','Same navy as the bar','Panel and bar read as one piece. Less separation from the page above.'] ],
@@ -2245,7 +2541,7 @@ function decCard(d) {
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;
 function renderNotes() {
   const box = document.getElementById('notesIn');
-  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
+  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPM_NOTE, ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
   const seen = new Set();
   box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams appear with their real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.' }[S.page]}</p>
     ${(() => { const uniq = decs.filter(d => { if (seen.has(d.key)) return false; seen.add(d.key); return true; });
@@ -2253,6 +2549,13 @@ function renderNotes() {
         const done = uniq.filter(isDecided);
         return uniq.filter(d => !isDecided(d)).map(decCard).join('') + (done.length ? `<details class="n-decs" ${P.decOpen ? 'open' : ''}><summary>Design decisions <span>(${done.length})</span></summary><p class="n-decs-i">Settled in review. Each note says what the design does and why.</p>${done.map(decNote).join('')}</details>` : ''); })()}
     <p class="n-arch">${ARCHIVE ? 'Showing retired options. <a href="?#' + S.page + '">Hide them</a>' : 'Retired options are hidden. <a href="?archive#' + S.page + '">Show them</a>'}</p>
+    ${floatMode() ? `<section class="dec rules"><h3>How the floating player avoids other popups</h3><ol>
+      <li><b>Corners.</b> The player owns the lower right. Localization and the emergency message use the top right; the Passport prompt is centered.</li>
+      <li><b>Bottom banners.</b> The cookie banner and promo badge keep their places along the bottom; the player rises above them by their height and drops back when they’re dismissed.</li>
+      <li><b>Modals.</b> The player stays under the dimmed overlay. Radio keeps playing; a minimized video pauses until the modal closes.</li>
+      <li><b>Stacking order.</b> Modal, then cookie banner, then player, then promo badge, then the page. Consent is never under the player.</li>
+      <li><b>One at a time.</b> Starting a video pauses radio; starting radio stops the video. The card swaps in place.</li></ol>
+      <p class="why">Motion: enters by rising 24px and fading in (280ms, decelerate). A video shrinks from the page into the card (360ms) and flies back when you scroll up. Closing fades and drops 16px (200ms, accelerate). Rising above a banner takes 300ms, in step with the banner. Swapping radio and video crossfades (200ms); expanding grows upward (280ms). With reduced motion, only fades (150ms).</p></section>` : ''}
     <h4 class="n-h">Scenarios</h4>
     <p class="n-intro" style="margin-top:-6px">Scenarios change what the prototype pretends is happening. Pick one, then press play on a radio stream (a home page radio tile, a radio row on Live TV, or the station widget). Your choice stays until you change it or press “Use recommended.”</p>
     <section class="dec scen">
@@ -2268,6 +2571,8 @@ function renderNotes() {
       <p class="scen-h">${S.scen.events === 'on' ? 'A live event and an upcoming one, above the Live TV row on the home page and above the schedule on Live TV. The events are samples from the PBS.org Live TV designs.' : 'WXXI has no live events today. Turn this on to see a station with live events, live TV and live radio.'}</p>
       ${scenRow('Bottom banners', 'banners', [['none','None'],['cookie','Cookie'],['promo','Promo'],['both','Both']])}
       <p class="scen-h">pbs.org’s cookie banner and promo badge, to test with the bottom player. Play a stream, then compare the options under Cookie and promo banners. On phones the promo badge sits at the top of the page, so only the cookie banner shows.</p>
+      ${scenRow('Other popups', 'pops', [['none','None'],['local','Localization'],['passport','Passport'],['emergency','Emergency']])}
+      <p class="scen-h">The rest of Laura’s audit of popups on PBS.org. Localization and the emergency message sit at the top right, clear of the floating player. The Passport prompt is a modal: the player stays put under it, radio keeps playing and a minimized video pauses until it closes.</p>
       <label>Program change <button class="pt-btn" data-shiftdemo="1">${P.shift ? 'Back to now' : 'Preview next program'}</button></label>
       <p class="scen-h">While WXXI News or WTJX FM is playing, jumps to the next program so you can see the title change in the player and bottom player.</p>
       <label>Reset choices <button class="pt-btn" data-reset="1">Use recommended</button></label>
@@ -2277,6 +2582,7 @@ function renderNotes() {
 
 /* ---------- render ---------- */
 function render() {
+  syncVid();
   const vp = document.getElementById('vp'), top = vp.scrollTop;
   const keep = ['.tiles', '.grid-scroll', '.rcards'].map(s => [...document.querySelectorAll('#page ' + s)].map(el => el.scrollLeft));
   document.querySelectorAll('[data-page]').forEach(b => b.setAttribute('aria-pressed', b.dataset.page === S.page));
@@ -2288,7 +2594,7 @@ function render() {
   ['.tiles', '.grid-scroll', '.rcards'].forEach((s, i) => document.querySelectorAll('#page ' + s).forEach((el, j) => { if (keep[i][j]) el.scrollLeft = keep[i][j]; }));
   if (P.picker) positionPicker();
   observeHero();
-  bottomPlayer(); layer(); renderBanners(); renderNotes(); setSound();
+  observeVsrc(); bottomPlayer(); layer(); renderBanners(); renderNotes(); setSound();
   fitLockups(document.getElementById('page')); fitLockups(document.getElementById('layer'));
 }
 function positionPicker() {
@@ -2308,7 +2614,7 @@ function observeHero() {
   io = new IntersectionObserver(es => { const v = es[0].intersectionRatio > 0.25; if (v !== stageVisible) { stageVisible = v; bottomPlayer(); } }, { root: document.getElementById('vp'), threshold:[0, .25, .5] });
   io.observe(h);
 }
-function setPage(p) { P.mmenu = false; document.querySelectorAll('#page .tiles,#page .grid-scroll,#page .rcards').forEach(el => el.scrollLeft = 0); S.page = p; P.picker = false; P.hdrPop = false; P.drawer = P.drawer && p === 'livestream'; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); document.getElementById('vp').scrollTop = 0; render(); }
+function setPage(p) { P.mmenu = false; if (p === 'livestream' && floatMode() && VID.on && VID.kind === 'live') { V.ch = VID.ch; V.playing = VID.playing; } if (p !== 'livestream' && VID.kind === 'live' && VID.on) { /* keeps playing in the floating player */ } document.querySelectorAll('#page .tiles,#page .grid-scroll,#page .rcards').forEach(el => el.scrollLeft = 0); S.page = p; P.picker = false; P.hdrPop = false; P.drawer = P.drawer && p === 'livestream'; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); document.getElementById('vp').scrollTop = 0; render(); }
 
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
@@ -2338,7 +2644,7 @@ document.addEventListener('click', (e) => {
   if (t.id === 'notesBtn') { S.notes = !S.notes; return render(); }
   if (d.opt) { S.opt[d.opt] = d.val; save(); if (d.opt === 'liveClick') P.drawer = d.val === 'drawer' && P.id && P.status !== 'idle'; return render(); }
   if (d.shiftdemo) { if (!P.id || !isPlaying(P.id)) { toast('Start a stream with a schedule first'); return; } if (P.shift) { P.shift = 0; } else { const n = nowOf(byId(P.id)); if (!n.next) { toast('This stream has no next program listed'); return; } P.shift = n.next.s - NOW + 60000; } P.swapUntil = Date.now() + 900; return render(); }
-  if (d.scen) { S.scen[d.scen] = d.scen === 'streams' ? +d.val : d.val; if (d.scen === 'banners') P.cookieX = P.promoX = false; save(); if (P.id && !streamsFor(byId(P.id).station).some(s => s.id === P.id)) stopAudio(true); return render(); }
+  if (d.scen) { S.scen[d.scen] = d.scen === 'streams' ? +d.val : d.val; if (d.scen === 'banners') P.cookieX = P.promoX = false; if (d.scen === 'pops') P.popX = false; save(); if (P.id && !streamsFor(byId(P.id).station).some(s => s.id === P.id)) stopAudio(true); return render(); }
   if (d.reset) { S.opt = JSON.parse(JSON.stringify(DEF.opt)); S.scen = { ...DEF.scen }; save(); return render(); }
   if (d.navlive) { if (S.device === 'mobile') { P.navPop = !P.navPop; return render(); } P.navPop = false; return setPage('livestream'); }
   if (d.navradio) { if (S.device === 'mobile') { P.navPop = !P.navPop; return render(); } return goRadio(); }
@@ -2346,6 +2652,11 @@ document.addEventListener('click', (e) => {
   if (d.go) { P.navPop = false; P.mmenu = false; return setPage(d.go); }
   if (d.mmenu) { P.mmenu = !P.mmenu; return render(); }
   if (d.ckx) { P.cookieX = true; return renderBanners(); }
+  if (d.popx) { P.popX = true; if (VID.pausedByModal) { VID.playing = true; VID.pausedByModal = false; } renderBanners(); return bottomPlayer(); }
+  if (d.upclose) { return upExit(() => { P.expanded = false; if (VID.on) { closeVid(); } else { stopAudio(true); } }); }
+  if (d.vidpp) { VID.playing = !VID.playing; if (VID.kind === 'live') V.playing = VID.playing; return render(); }
+  if (d.upret) { const k = VID.on ? VID.kind : 'audio'; P.expanded = false; setPage(k === 'vod' ? 'home' : 'livestream'); if (k === 'live') { V.playing = true; } return; }
+  if (d.upch) { V.ch = d.upch; VID.ch = d.upch; const ch = TV.find(c => c.id === d.upch), l = curL(ch) || {}; Object.assign(VID, { over:ch.name, title:l.show || ch.name, sub:l.ep || (l.e ? remain(l.e) : ''), img:l.img || IMG.lwxxi, playing:true }); return bottomPlayer(); }
   if (d.promox) { P.promoX = true; return renderBanners(); }
   if (d.ev) return toast('Live events play in the Live TV player. Not built in this prototype.');
   if (d.scroll) { const tr = t.parentElement.querySelector('.tiles'); tr.scrollBy({ left: +d.scroll * tr.clientWidth * 0.75, behavior:'smooth' }); setTimeout(() => { if (P.picker) positionPicker(); }, 400); return; }
