@@ -167,11 +167,13 @@ img{max-width:100%}
 .lockup .lk-f{font-weight:500;font-size:calc(var(--lh,22px)*.48);opacity:.85;letter-spacing:.02em}
 .lockup.lk-row{flex-direction:row;align-items:center;gap:8px}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
-.eq i{width:3px;background:currentColor;border-radius:1px;height:30%;animation:eq 1s ease-in-out infinite}
+.eq i{width:3px;background:currentColor;border-radius:1px;height:100%;transform-origin:50% 100%;transform:scaleY(.3);animation:eq 1s ease-in-out infinite}
+/* R8: bars animate with scaleY (GPU) instead of height. Height animation could stall on iOS Safari inside the sticky, clipped, side-scrolling channel cell. */
 .eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.2s}.eq i:nth-child(4){animation-delay:-.7s}
-.eq.still i{animation:none;height:40%}
-@keyframes eq{0%,100%{height:25%}50%{height:100%}}
-@media (prefers-reduced-motion:reduce){.eq i{animation:none;height:60%}}
+.eq.still i{animation:none;transform:scaleY(.4)}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.55)}.eq i:nth-child(2){transform:scaleY(.95)}.eq i:nth-child(3){transform:scaleY(.4)}.eq i:nth-child(4){transform:scaleY(.75)}}
+/* Reduce Motion: a still equalizer icon with varied bars, so it reads as "now playing" rather than a frozen block */
 .playing-tag{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 
 /* option B: single listen tile + picker */
