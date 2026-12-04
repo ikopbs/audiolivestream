@@ -1233,6 +1233,9 @@ button.mm-i:hover{color:var(--pebble)}
 /* 5. floating player: the design system's Min badge (H7 caps: 8px bold, 150% line height, 15px tall) at every size */
 .up .bug.radio.min,.up .golive.min{height:15px;box-sizing:border-box;font-size:8px;line-height:1.5;padding:0 5px 0 4px;gap:3px;border-width:1px;border-radius:4px;flex:none}
 .up .bug.radio.min svg{width:9px;height:9px}
+/* R8.1: badge text and icon white like the design system's Min badges (LIVE TV, Now Playing), 4px gap, 8px icon */
+.up .bug.radio.min{color:var(--fog);border-color:var(--fog);gap:4px}
+.up .bug.radio.min svg{width:8px;height:8px}
 /* 7. Back to live: the LIVE spot becomes the control once you've paused (gray dot = behind live, as on the Live TV player) */
 .golive{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--fog);border-radius:9999px;background:transparent;color:var(--fog);font:inherit;font-size:14px;font-weight:700;line-height:1;padding:7px 14px;cursor:pointer;white-space:nowrap;text-transform:none;letter-spacing:0}
 .golive i{width:7px;height:7px;border-radius:50%;background:var(--pebble,#94a1b2)}
@@ -1268,6 +1271,25 @@ button.mm-i:hover{color:var(--pebble)}
   .stagebox:not(.banner) .pp{width:32px;height:32px}
   .stagebox:not(.banner) .golive{font-size:12px;padding:5px 11px;border-width:1.5px}
 }
+/* ===== R8.1 (Dec 4 comments) ===== */
+/* X in the upper-right corner of every floating card: 12px icon, 32px tap area (Amy) */
+#bp .up.cmp .up-x{position:absolute;top:4px;right:4px;width:32px;height:32px;z-index:3}
+#bp .up.cmp .up-x svg{width:12px;height:12px}
+#bp .up.cmp .up-body{padding-right:40px}
+#bp .up.cmp.m-card .up-body{padding-right:36px}
+.up-ov .up-x svg{width:12px;height:12px}
+/* Stream name as the way into details (option) */
+.up-name{background:none;border:0;padding:0;font:inherit;color:inherit;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-name:hover{color:var(--white)}
+.up-name:focus-visible{outline:2px solid var(--white);outline-offset:2px;border-radius:2px}
+/* Logo tile opens the Live page */
+button.up-art{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;transition:filter .15s}
+button.up-art:hover{filter:brightness(1.15)}
+button.up-art:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.up-go{padding:12px 0 4px;border-top:1px solid rgba(148,161,178,.22);margin-top:10px}
+.up-golink{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:var(--fog);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.up-golink:hover{color:var(--white)}
+
 /* ===== Notes drawer ===== */
 .notes{width:400px;border-left:1px solid var(--pt-line);background:var(--pt-bg);overflow-y:auto;min-height:0}
 .notes[hidden]{display:none}
@@ -1481,7 +1503,7 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'pill', homeTap:'live', liveFloat:'always', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
@@ -2161,12 +2183,13 @@ function upHTML(kind, st, o) {
     over = st.name; title = o.line1; sub = o.line2;
     const on = isPlaying(st.id); pp = on ? SVG.baPause : SVG.baPlay; ppAttr = `data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}"`;
     live = '<span class="up-live">Live</span>';
-    if (o.status === 'playing' && o.pct !== null) prog = `<span class="up-prog"><i style="width:${o.pct}%"></i></span>`;
+    if (o.status === 'playing' && o.pct !== null && !(S.opt.upDet === 'link' && S.opt.upAudio !== 'video')) prog = `<span class="up-prog"><i style="width:${o.pct}%"></i></span>`;
     ret = st.station === 'WXXI' ? `<button class="up-ic up-ret" data-upret="1" aria-label="Open in Live TV">${SVG.upRet}</button>` : '';
     const sib = streamsFor(st.station).filter(s => s.id !== st.id);
     panel = `<div class="up-ph"><span>${st.sched ? 'Today on ' + esc(st.name) : 'Schedule'}</span></div>
       ${st.sched ? `<div class="sch-list sch-scroll">${st.sched.map(e => `<div class="${NOW >= e.s && NOW < e.e ? 'cur' : e.e <= NOW ? 'past' : ''}"><time datetime="${new Date(e.s).toISOString()}">${NOW >= e.s && NOW < e.e ? 'Now' : fmtS(e.s, tz)}</time>${esc(e.t)}</div>`).join('')}</div>` : '<p class="up-none">No schedule available</p>'}
-      ${sib.length ? `<div class="up-ph"><span>More from ${esc(st.station)} radio</span></div><div class="up-list">${sib.map(s => `<button class="up-li" data-play="${s.id}" data-switch="1"><span class="sq">${field(s, 'brand')}</span><span><b>${esc(s.name)}</b><span>${esc(nowOf(s).none ? s.freq : nowOf(s).title)}</span></span></button>`).join('')}</div>` : ''}`;
+      ${sib.length ? `<div class="up-ph"><span>More from ${esc(st.station)} radio</span></div><div class="up-list">${sib.map(s => `<button class="up-li" data-play="${s.id}" data-switch="1"><span class="sq">${field(s, 'brand')}</span><span><b>${esc(s.name)}</b><span>${esc(nowOf(s).none ? s.freq : nowOf(s).title)}</span></span></button>`).join('')}</div>` : ''}
+      ${st.station === 'WXXI' ? `<div class="up-go"><button class="up-golink" data-upret="1">Go to Live TV &amp; Radio<span aria-hidden="true"> →</span></button></div>` : ''}`;
   }
   // R7.2: a labelled Details pill (as on the bottom player since R5) instead of a bare caret
   const exp = `<button class="bp-det up-det" data-expand="1" aria-expanded="${!!P.expanded}" aria-label="${P.expanded ? 'Hide' : 'Show'} ${kind === 'video' ? 'what’s next' : 'schedule and other streams'}"><span>${P.expanded ? 'Hide details' : 'Details'}</span>${SVG.baCaret}</button>`;
@@ -2180,12 +2203,17 @@ function upHTML(kind, st, o) {
   const paused = kind === 'video' ? !VID.playing : !isPlaying(st.id);
   if (kind === 'audio' && S.opt.upAudio !== 'video') {
     const sq = S.opt.upAudio === 'square';
-    return `<div class="up cmp ${sq ? 'sqa' : 'noimg'} ${mob ? 'm-card' : ''} audio ${paused ? 'paused' : ''} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
+    // R8.1 (Amy, Dec 4): "link" makes the stream name the way into details (no Details pill, no progress bar). On every card the X sits in the upper-right corner.
+    const link = S.opt.upDet === 'link', toLive = st.station === 'WXXI';
+    const art = `${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, 12)}`;
+    const name = link ? `<button class="up-name" data-expand="1" aria-expanded="${!!P.expanded}" aria-label="${esc(over)}: ${P.expanded ? 'hide' : 'show'} schedule and other streams">${esc(over)}</button>` : `<span>${esc(over)}</span>`;
+    const metaBtn = mob && !link ? `role="button" tabindex="0" aria-expanded="${!!P.expanded}" aria-label="${esc(over)}: ${esc(title)}. ${P.expanded ? 'Hide' : 'Show'} schedule and other streams"` : '';
+    return `<div class="up cmp ${sq ? 'sqa' : 'noimg'} ${mob ? 'm-card' : ''} ${link ? 'det-link' : ''} audio ${paused ? 'paused' : ''} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
       <div class="up-panel" ${P.expanded ? '' : 'inert'}><div class="up-panel-in">${panel}</div></div>
       <div class="up-body">${prog}
-        ${sq ? `<div class="up-art">${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, 12)}</div>` : `<button class="up-pp up-ppr" ${ppAttr}>${pp}</button>`}
-        <div class="up-meta" data-expand="1" ${mob ? `role="button" tabindex="0" aria-expanded="${!!P.expanded}" aria-label="${esc(over)}: ${esc(title)}. ${P.expanded ? 'Hide' : 'Show'} schedule and other streams"` : ''}><span class="over">${liveOrBack(st)}<span>${esc(over)}</span></span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
-        <div class="up-ctl">${sq ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}${mob ? '' : exp}${close}</div>
+        ${sq ? (toLive ? `<button class="up-art" data-upret="1" aria-label="Open ${esc(st.name)} on the Live page" title="Open on the Live page">${art}</button>` : `<div class="up-art">${art}</div>`) : `<button class="up-pp up-ppr" ${ppAttr}>${pp}</button>`}
+        <div class="up-meta" ${link ? '' : 'data-expand="1"'} ${metaBtn}><span class="over">${liveOrBack(st)}${name}</span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
+        <div class="up-ctl">${sq ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}${mob || link ? '' : exp}</div>${close}
       </div></div>`;
   }
   return `<div class="up ${mob ? 'm-card' : ''} ${kind} ${paused ? 'paused' : ''} ${P.expanded ? 'expanded' : ''}" role="region" aria-label="${aria}">
@@ -2204,7 +2232,7 @@ function floatPlayer(el) {
   let kind = null;
   if (VID.on) kind = vsrcVisible ? null : 'video';
   else if (audioOn) {
-    const hide = stageVisible && audioActive() && ((S.page === 'livestream' && st.station === 'WXXI' && stageMode()) || (embedOn() && st.station === 'WTJX' && stageMode()) || (S.page === 'station' && S.opt.widget === 'below' && st.station === 'WTJX'));
+    const hide = stageVisible && audioActive() && ((S.page === 'livestream' && st.station === 'WXXI' && stageMode() && S.opt.liveFloat !== 'always') || (embedOn() && st.station === 'WTJX' && stageMode()) || (S.page === 'station' && S.opt.widget === 'below' && st.station === 'WTJX'));
     kind = hide ? null : 'audio';
   }
   if (!kind) { el.innerHTML = ''; UPS = { shown:false, kind:null }; setBarH(0); return; }
@@ -2631,6 +2659,18 @@ const UPM_NOTE = { key:'mplayer', title:'Floating player on phones', sub:'Switch
   ['card','Small floating card','The desktop card, sized for phones: 12px from both sides and from the bottom. Logo tile, LIVE badge and stream name, the title on one line, pause and close; nothing else. Tap the text for the schedule and other streams.',true],
   ['dock','Docked compact bar','A slim bar along the bottom: logo tile, stream name, title, play/pause and close. Tap the text for the schedule. Banners stack above it.'] ],
   why:'Design review, Dec 4 (Laura, Amy): the floating card feels more modern and matches desktop, with the docked bar’s amount of information and the LIVE badge kept, so live radio isn’t mistaken for a podcast. Equal 12px gaps on the sides and bottom so it reads as one floating object.' };
+const UPD_NOTE = { key:'upDet', title:'Floating player: getting to details', sub:'Amy, Dec 4 · play a radio card', opts:[
+  ['pill','Details button (R7.2)','A labelled Details pill next to pause opens the schedule and the station’s other streams. A thin progress bar runs along the bottom.',true],
+  ['link','Stream name opens details','The stream name (WXXI CLASSICAL) is a text link that opens the schedule; no Details pill and no progress bar. The card gets quieter and the title gets more room.'] ],
+  why:'Amy (Dec 4): the card is a lot to take in. Fewer controls make the title the clear first read. The trade-off is that a link styled in caps is easier to miss than a labelled button, so this one is worth a quick check with people. On every floating card the X now sits in the upper-right corner as a 12px icon with a 32px tap area, which frees the controls column for play/pause.' };
+const HT_NOTE = { key:'homeTap', title:'Radio tile on the home page', sub:'Iko, Dec 4', opts:[
+  ['live','Opens the Live page and plays','A radio tile takes you to the Live page, starts the stream in the player area, and the floating player opens with it. Laura expected a tile in the Live row to lead to the Live page (Dec 4).',true],
+  ['here','Plays where you are (R7)','The stream starts in the floating player and you stay on the home page.'] ],
+  why:'The Live row on the home page is a door to Live TV & Radio, so the tile goes there, the same as the Live TV tiles. The floating player opens at the same time, so the stream keeps playing with you when you leave the page.' };
+const LF_NOTE = { key:'liveFloat', title:'Floating player on the Live page', sub:'Iko, Dec 4 · play radio on Live TV', opts:[
+  ['always','Stays open','The floating player stays in the corner while the stream also plays in the Live player area, so it never jumps in and out as you scroll.',true],
+  ['away','Only when the player area scrolls away (R7)','The floating player hides while the stream is in the Live player area and slides in once you scroll past it. Only one set of controls at a time.'] ],
+  why:'Both show the same stream with the same controls, so they always agree. Keeping the card open means the player doesn’t appear and disappear as people scroll the schedule. The alternative avoids having two pause buttons on screen.' };
 const STP_NOTE = { key:'stationPlayer', title:'Player on station sites', opts:[
   ['bar','Bottom player','Station sites keep the full-width bottom player: radio is a bigger part of what many stations do.',true],
   ['float','Floating player, lower right','The same corner card as PBS.org.'] ],
@@ -2679,7 +2719,7 @@ function decCard(d) {
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;
 function renderNotes() {
   const box = document.getElementById('notesIn');
-  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPM_NOTE, ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
+  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
   const seen = new Set();
   box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams appear with their real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.' }[S.page]}</p>
     ${(() => { const uniq = decs.filter(d => { if (seen.has(d.key)) return false; seen.add(d.key); return true; });
@@ -2804,6 +2844,8 @@ document.addEventListener('click', (e) => {
   if (d.hdr) { P.hdrPop = !P.hdrPop; return render(); }
   if (d.mute) { P.vol = P.vol ? 0 : (P.lastVol || 0.8); if (P.vol) P.lastVol = P.vol; audC.volume = audP.volume = P.vol; return bottomPlayer(); }
   if (d.wsel) { const cur = d.wsel; if (P.id && byId(P.id).station === 'WTJX' && isPlaying(P.id)) startAudio(cur); else { P.id = cur; P.status = 'idle'; render(); } return; }
+  // R8.1 (Iko, Dec 4): a radio tile on the PBS.org home page opens the Live page and plays there (a tile for a stream that's already on just goes to the Live page)
+  if (d.play && S.page === 'home' && S.opt.homeTap === 'live' && t.classList.contains('tile')) { e.preventDefault(); setPage('livestream'); if (!isPlaying(d.play)) togglePlay(d.play); return; }
   if (d.play) { e.preventDefault(); return togglePlay(d.play, !!d.switch); }
   if (d.expand) { if (e.target.closest('[data-play],[data-closebar],[data-mute],input')) return; P.expanded = !P.expanded; return bottomPlayer(); }
   if (d.closebar) { stopAudio(true); return; }

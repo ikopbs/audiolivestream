@@ -13,6 +13,18 @@ From the Dec 4 design team review (Figma Read me › UI Fixes R6), the clear act
 - Phone Live TV player area: fits in 16:9. The logo tile is 64px beside the text, the title is 16px (two lines max), the sub-line is 12px on one line, and Up next is hidden. The progress bar and controls sit at the bottom.
 - Back to live: pausing a live stream and playing again picks up where you left off, behind live. A "Back to live" button appears next to the controls, the same as the Live TV player. In the floating card and bottom player, it takes the LIVE badge's place. Pressing it jumps to the live edge. This needs streams with a rewind window (HLS with DVR). Plain Icecast/MP3 streams can only rejoin live.
 
+- Fixes after review: the Live tooltip moves right of center so it stays on screen (the arrow still points at Live). The Now Playing bars animate in a way iOS Safari handles reliably. With Reduce Motion on, they show as a still equalizer icon instead of a flat block.
+
+## R8.1 (Dec 4, 2026)
+
+From the Dec 4 comments (Laura, Amy, Iko):
+- Floating card badge: the Min badge now matches the design system examples. White text and icon, 8px icon, 4px gap, 15px tall.
+- X in the upper-right corner of every floating card (Amy): a 12px icon with a 32px tap area. The controls column now holds only play/pause (and Details).
+- New option: the stream name opens details (Amy). The stream name is an underlined text link to the schedule, with no Details pill and no progress bar. The Details button stays the default.
+- Getting to the Live page from the player (Laura): tap the logo tile in the floating card, or use "Go to Live TV & Radio" at the bottom of the details panel.
+- Home page radio tiles open the Live page and play there, and the floating player opens with them. Option: play where you are (R7).
+- The floating player stays open on the Live page while the stream also plays in the player area. Option: show it only once the player area scrolls away (R7).
+
 ## R7 (Dec 3, 2026)
 
 From the Dec 2 design team review (Figma Read me › UI Fixes R5) and comments from Mary, Laura and Iko:
