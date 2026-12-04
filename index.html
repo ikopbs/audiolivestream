@@ -140,7 +140,9 @@ img{max-width:100%}
 /* radio tile */
 .field{position:absolute;inset:0;overflow:hidden}
 .field.brand{background:linear-gradient(135deg,var(--c1),var(--c2))}
-.field.brand::before{content:"";position:absolute;width:180%;aspect-ratio:1;left:-90%;bottom:-120%;background:repeating-radial-gradient(circle,rgba(255,255,255,.09) 0 2px,transparent 2px 22px);}
+.field.brand::before{content:"";position:absolute;inset:0;--rp:max(8px,5.8%);--rw:max(1px,.5%);background:repeating-radial-gradient(circle farthest-corner at 0% 65%,transparent 0 calc(var(--rp) - var(--rw)),rgba(255,255,255,.09) calc(var(--rp) - var(--rw)) var(--rp))}
+/* R7.5 rings: the layer covers the whole card and the rings are drawn to its farthest corner, so they only ever meet the card's own edges.
+   Ring spacing is a share of the card (5.8%), so every size shows the same composition; 8px minimum keeps small logo tiles from turning to texture. */
 .field.scenery img{width:100%;height:100%;object-fit:cover;opacity:.55}
 .field.scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,5,37,.85),rgba(0,5,37,.1) 70%)}
 .field.art{background:linear-gradient(135deg,var(--c1),var(--c2))}
@@ -1217,30 +1219,12 @@ button.mm-i:hover{color:var(--pebble)}
 .up.cmp .up-ctl{gap:8px}
 .up.m-card:not(.cmp) .up-det{display:none}
 
-/* R7.3: On-air glow card art */
-@property --gh{syntax:'<percentage>';inherits:false;initial-value:60%}
-.field.glow{--gh:60%;background:
-  radial-gradient(135% var(--gh) at 50% 100%,transparent 95%,rgba(72,211,205,.6) 97%,transparent 99.5%),
-  radial-gradient(140% calc(var(--gh) + 5%) at 50% 100%,transparent 90%,rgba(72,211,205,.1) 95%,transparent 99.5%),
-  radial-gradient(135% var(--gh) at 50% 100%,rgba(64,96,206,.95) 0,rgba(38,56,196,.9) 62%,rgba(38,56,196,0) 99%),
-  linear-gradient(180deg,#0a145a 0,#0f1e8c 60%,#16239f 100%);transition:--gh .6s cubic-bezier(.2,.8,.2,1)}
-.field.glow::before{display:none}
+/* R7.5 card art: quiet brand field and liquid mesh */
 .field.plain{background:linear-gradient(160deg,#0f1e8c 0%,#2638c4 100%)}
 .field.liquid{background:var(--c1)}
 .field.liquid::before{display:none}
 .field.liquid svg{position:absolute;inset:0;width:100%;height:100%;scale:1.2;display:block}
 .field.plain::before{display:none}
-.field.glow.g-on{--gh:68%;animation:ghBreathe 4.8s ease-in-out .6s infinite alternate}
-.field.glow.g-tune{animation:ghPulse 1.4s ease-in-out infinite alternate}
-@keyframes ghBreathe{from{--gh:66%}to{--gh:71%}}
-@keyframes ghPulse{from{--gh:57%}to{--gh:64%}}
-/* where the logo is centered (logo tiles, player art, floating art) the crest stays low, below the logo */
-:is(.sq,.st-art,.bp-art,.up-art,.up-media,.sq-spec,.b-np-art,.np-head .sq) > .field.glow{--gh:24%}
-:is(.sq,.st-art,.bp-art,.up-art,.up-media,.sq-spec,.b-np-art,.np-head .sq) > .field.glow.g-on{--gh:30%;animation-name:ghBreatheSq}
-:is(.sq,.st-art,.bp-art,.up-art,.up-media,.sq-spec,.b-np-art,.np-head .sq) > .field.glow.g-tune{animation-name:ghPulseSq}
-@keyframes ghBreatheSq{from{--gh:28%}to{--gh:33%}}
-@keyframes ghPulseSq{from{--gh:21%}to{--gh:27%}}
-@media (prefers-reduced-motion:reduce){.field.glow{transition:none}.field.glow.g-on,.field.glow.g-tune{animation:none}}
 /* ===== Notes drawer ===== */
 .notes{width:400px;border-left:1px solid var(--pt-line);background:var(--pt-bg);overflow-y:auto;min-height:0}
 .notes[hidden]{display:none}
@@ -1454,7 +1438,7 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'dock', stationPlayer:'bar', art:'liquid', npStyle:'bars', upAudio:'square', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'dock', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
@@ -1578,12 +1562,6 @@ function field(st, mode = S.opt.imagery) {
   const [c1, c2] = colorsFor(st);
   if (mode === 'art' && st.item && st.item.art) return `<span class="field art" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="cover">Album art</span></span>`;
   if (S.opt.art === 'plain') return `<span class="field brand plain" aria-hidden="true"></span>`;
-  if (S.opt.art === 'glow') {
-    // On-air glow: one fixed composition for every stream and size. Light rises from the bottom edge to a teal crest; its height shows the stream's state.
-    const s = P.id === st.id ? P.status : 'idle';
-    const state = ['playing', 'ad'].includes(s) ? 'on' : ['connecting', 'reconnecting'].includes(s) ? 'tune' : 'rest';
-    return `<span class="field brand glow g-${state}" aria-hidden="true"></span>`;
-  }
   if (S.opt.art === 'liquid') return liquidField(st, c1, c2);
   if (S.opt.art === 'mesh') {
     // R7: a mesh of the stream's blues. Every point is placed in percentages, so the art scales with the card and nothing is ever cut off.
@@ -2411,20 +2389,8 @@ function drawViz(c, t) {
   if (playing && !VZ.prev) VZ.onAt = t; if (!playing && VZ.prev) VZ.offAt = t; VZ.prev = playing;
   VZ.lv += (level(t) - VZ.lv) * .035;                       // smoothed level: no jitter
   VZ.glow += ((playing ? 1 : 0) - VZ.glow) * .04;           // eases between stopped and playing
-  if (S.opt.art === 'glow') {
-    // On-air glow in the player area: the crest rises when the stream plays and breathes with its level; it settles when paused.
-    const base = g.createLinearGradient(0, 0, 0, h); base.addColorStop(0, '#0a145a'); base.addColorStop(.6, '#0f1e8c'); base.addColorStop(1, '#16239f'); g.fillStyle = base; g.fillRect(0, 0, w, h);
-    const pulse = tuning && !still ? .035 * (1 + Math.sin(t / 420)) : 0;
-    const H = h * (.18 + .08 * VZ.glow + (still ? 0 : .05 * VZ.lv * VZ.glow) + pulse * .6), RX = w * 1.35;
-    g.save(); g.translate(w / 2, h); g.scale(RX / H, 1);
-    const gr = g.createRadialGradient(0, 0, 0, 0, 0, H); gr.addColorStop(0, 'rgba(64,96,206,.95)'); gr.addColorStop(.6, 'rgba(38,56,196,.9)'); gr.addColorStop(1, 'rgba(38,56,196,0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, H, Math.PI, 2 * Math.PI); g.fill(); g.restore();
-    g.beginPath(); g.ellipse(w / 2, h, RX * .97, H * .97, 0, Math.PI, 2 * Math.PI); g.strokeStyle = 'rgba(72,211,205,.14)'; g.lineWidth = 14; g.stroke();
-    g.beginPath(); g.ellipse(w / 2, h, RX * .97, H * .97, 0, Math.PI, 2 * Math.PI); g.strokeStyle = `rgba(72,211,205,${.45 + .2 * VZ.glow})`; g.lineWidth = 2; g.stroke();
-    return;
-  }
   const maxR = Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy));
-  const stillRings = (a) => { g.lineWidth = 1.5; for (let i = 1; i < 18; i++) { g.strokeStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(ox, oy, i * 46, 0, 7); g.stroke(); } };
+  const stillRings = (a) => { g.lineWidth = 1.5; g.strokeStyle = `rgba(255,255,255,${a})`; for (let r = 46; r < maxR + 46; r += 46) { g.beginPath(); g.arc(ox, oy, r, 0, 7); g.stroke(); } };
   if (mode === 'rings') {
     stillRings(.045 + VZ.glow * .035);
     const sOn = t - VZ.onAt;                                  // ripple in: 3 rings, then nothing moves
@@ -2613,12 +2579,11 @@ const STP_NOTE = { key:'stationPlayer', title:'Player on station sites', opts:[
   ['float','Floating player, lower right','The same corner card as PBS.org.'] ],
   why:'Design team (Dec 2): the bottom player stays the main option for station sites, which can still use the floating player.' };
 const ART_NOTE = { key:'art', title:'Art behind radio cards', sub:'Tiles, logo tiles, player area, floating player', opts:[
-  ['liquid','Liquid mesh','Three colors per stream: its deep shade, its bright shade and a soft tint of that, blended into one smooth field with no grain. The color fields are anchored at the edges and corners, so they run into each other across the whole card instead of floating as blobs in the middle. Each stream gets its own arrangement, worked out from its ID, so neighboring cards differ but a card looks the same every time. The deep shade stays under the logo and the title, and the tint only comes in from the right edge, so white type stays at 4.5:1 or better.',true],
+  ['rings','Broadcast rings','Concentric rings spread from the left edge, like a signal going out on air: the one idea on the card that says radio. One layer covers the whole card and draws rings out to its farthest corner, so a ring only ever ends at the card’s own edge, never inside it. Spacing is a share of the card’s size, so a 48px logo tile, a home tile and the player area all show the same picture (with an 8px minimum so the smallest tiles stay calm).',true],
+  ['liquid','Liquid mesh','Three colors per stream: its deep shade, its bright shade and a soft tint of that, blended into one smooth field with no grain. The color fields are anchored at the edges and corners, so they run into each other across the whole card instead of floating as blobs in the middle. Each stream gets its own arrangement, worked out from its ID, so neighboring cards differ but a card looks the same every time. The deep shade stays under the logo and the title, and the tint only comes in from the right edge, so white type stays at 4.5:1 or better.'],
   ['mesh','Mesh gradient (R7.0)','Soft color fields placed in percentages, so the art scales with every card size and is never cut off. Each stream gets its own arrangement of the same blues; the player area drifts slowly.'],
-  ['plain','Quiet brand field','A plain PBS blue background with a gentle shift from Medium Blue to PBS Blue, and no pattern. The logo, the headphones LIVE badge and the Now Playing bars say it’s live radio and whose it is; the background stays out of the way. Works at every size, never looks cut off or broken, and gives white text the most contrast.'],
-  ['glow','On-air glow','Every card shares one composition: light rises from the bottom edge to a thin teal crest, like a level meter or a horizon at dawn. The crest is low and still on tiles, rises when the stream starts, breathes gently with the sound while it plays, pulses while connecting and settles when paused. Navy at the top keeps the logo and LIVE badge clear.'],
-  ['rings','Broadcast rings (R1–R6)','Concentric circles from the lower-left corner. Get cut off at card edges, and jump between neighboring cards.'] ],
-  why:'The art should say “this stream” without competing with the logo and title. One smooth field of the stream’s own colors does that: it is calm enough to sit behind type, different enough per stream that a row of cards doesn’t look copied, and stable enough that a card is recognizable from one visit to the next. Because the fields are anchored at the edges, nothing looks cut off at any card size, from the 48px logo tile to the player area. The colors come from the station’s color family (PBS blues on pbs.org, the Bento theme on station sites). The previous mesh is retired to ?archive; the quiet brand field and the on-air glow stay as options for comparison.' };
+  ['plain','Quiet brand field','A plain PBS blue background with a gentle shift from Medium Blue to PBS Blue, and no pattern. The logo, the headphones LIVE badge and the Now Playing bars say it’s live radio and whose it is; the background stays out of the way. Works at every size, never looks cut off or broken, and gives white text the most contrast.'] ],
+  why:'Of the ideas we tried, rings are the one that means radio: a signal spreading out from the station. Earlier versions drew them on a fixed square that sat partly inside the card, so the outer rings stopped in mid-air and the cut moved with each card’s shape. Now the rings fill the card and only the card’s own edge stops them, at every size. The liquid mesh and the quiet brand field stay as alternatives; the R7.0 mesh is in ?archive.' };
 const NPS_NOTE = { key:'npStyle', title:'Now playing on Live TV', sub:'Play a channel or a radio row', opts:[
   ['badge','Now Playing badge in the cell','Today’s pbs.org/livestream.'],
   ['bars','Animated bars under the channel logo','As on PBS’s TV apps: the playing channel’s logo gets moving bars underneath, and the cell stays clean. The bars stop when you pause.',true] ],
