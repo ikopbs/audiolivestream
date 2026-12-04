@@ -2,6 +2,17 @@
 
 Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round are not deleted: add `?archive` to the URL (for example `index.html?archive#home`) to see them again in the notes panel, marked “Retired in R2”.
 
+## R8 (Dec 4, 2026)
+
+From the Dec 4 design team review (Figma Read me › UI Fixes R6), the clear action items:
+- Real phones: the prototype now switches to the phone layout by itself on screens under 768px. Before, it kept the desktop layout (the device toggle is hidden on small screens), so the 500px floating card was squeezed onto an iPhone. The Desktop/Mobile toggle still works on a computer.
+- Phones: the floating card is the default (the docked bar stays as an option). It shows simplified info like the docked bar: art, LIVE badge, station, title, play and close. It sits 12px from the sides and the bottom. Tap the info to open details; the Details pill is not shown on phones.
+- Header tooltip: restyled to match the Shop menu. It starts at the bottom edge of the nav, a 340px panel with a soft blur, and covers the category row cleanly instead of cutting through it.
+- Live TV schedule: the Now Playing bars sit flush to the bottom of the channel cell, and the playing channel's cell turns Medium Blue, like the PBS apps. This applies to TV and radio channels.
+- Floating card: uses the design system's Min badge (H7, 8px caps) at every breakpoint.
+- Phone Live TV player area: fits in 16:9. The logo tile is 64px beside the text, the title is 16px (two lines max), the sub-line is 12px on one line, and Up next is hidden. The progress bar and controls sit at the bottom.
+- Back to live: pausing a live stream and playing again picks up where you left off, behind live. A "Back to live" button appears next to the controls, the same as the Live TV player. In the floating card and bottom player, it takes the LIVE badge's place. Pressing it jumps to the live edge. This needs streams with a rewind window (HLS with DVR). Plain Icecast/MP3 streams can only rejoin live.
+
 ## R7 (Dec 3, 2026)
 
 From the Dec 2 design team review (Figma Read me › UI Fixes R5) and comments from Mary, Laura and Iko:
