@@ -1216,6 +1216,26 @@ button.mm-i:hover{color:var(--pebble)}
 .up.cmp .up-body{gap:16px;padding:14px 14px 14px 14px}
 .up.cmp .up-ctl{gap:8px}
 .up.m-card:not(.cmp) .up-det{display:none}
+
+/* R7.3: On-air glow card art */
+@property --gh{syntax:'<percentage>';inherits:false;initial-value:60%}
+.field.glow{--gh:60%;background:
+  radial-gradient(135% var(--gh) at 50% 100%,transparent 95%,rgba(72,211,205,.6) 97%,transparent 99.5%),
+  radial-gradient(140% calc(var(--gh) + 5%) at 50% 100%,transparent 90%,rgba(72,211,205,.1) 95%,transparent 99.5%),
+  radial-gradient(135% var(--gh) at 50% 100%,rgba(64,96,206,.95) 0,rgba(38,56,196,.9) 62%,rgba(38,56,196,0) 99%),
+  linear-gradient(180deg,#0a145a 0,#0f1e8c 60%,#16239f 100%);transition:--gh .6s cubic-bezier(.2,.8,.2,1)}
+.field.glow::before{display:none}
+.field.glow.g-on{--gh:68%;animation:ghBreathe 4.8s ease-in-out .6s infinite alternate}
+.field.glow.g-tune{animation:ghPulse 1.4s ease-in-out infinite alternate}
+@keyframes ghBreathe{from{--gh:66%}to{--gh:71%}}
+@keyframes ghPulse{from{--gh:57%}to{--gh:64%}}
+/* where the logo is centered (logo tiles, player art, floating art) the crest stays low, below the logo */
+:is(.sq,.st-art,.bp-art,.up-art,.up-media,.sq-spec,.b-np-art,.np-head .sq) > .field.glow{--gh:24%}
+:is(.sq,.st-art,.bp-art,.up-art,.up-media,.sq-spec,.b-np-art,.np-head .sq) > .field.glow.g-on{--gh:30%;animation-name:ghBreatheSq}
+:is(.sq,.st-art,.bp-art,.up-art,.up-media,.sq-spec,.b-np-art,.np-head .sq) > .field.glow.g-tune{animation-name:ghPulseSq}
+@keyframes ghBreatheSq{from{--gh:28%}to{--gh:33%}}
+@keyframes ghPulseSq{from{--gh:21%}to{--gh:27%}}
+@media (prefers-reduced-motion:reduce){.field.glow{transition:none}.field.glow.g-on,.field.glow.g-tune{animation:none}}
 /* ===== Notes drawer ===== */
 .notes{width:400px;border-left:1px solid var(--pt-line);background:var(--pt-bg);overflow-y:auto;min-height:0}
 .notes[hidden]{display:none}
@@ -1552,6 +1572,12 @@ function field(st, mode = S.opt.imagery) {
   if (mode === 'scenery' && st.scenery) return `<span class="field scenery" aria-hidden="true"><img src="${st.scenery}" alt=""></span>`;
   const [c1, c2] = colorsFor(st);
   if (mode === 'art' && st.item && st.item.art) return `<span class="field art" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="cover">Album art</span></span>`;
+  if (S.opt.art === 'glow') {
+    // On-air glow: one fixed composition for every stream and size. Light rises from the bottom edge to a teal crest; its height shows the stream's state.
+    const s = P.id === st.id ? P.status : 'idle';
+    const state = ['playing', 'ad'].includes(s) ? 'on' : ['connecting', 'reconnecting'].includes(s) ? 'tune' : 'rest';
+    return `<span class="field brand glow g-${state}" aria-hidden="true"></span>`;
+  }
   if (S.opt.art === 'mesh') {
     // R7: a mesh of the stream's blues. Every point is placed in percentages, so the art scales with the card and nothing is ever cut off.
     let h = 0; for (const ch of (st.id || st.name || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -2359,6 +2385,18 @@ function drawViz(c, t) {
   if (playing && !VZ.prev) VZ.onAt = t; if (!playing && VZ.prev) VZ.offAt = t; VZ.prev = playing;
   VZ.lv += (level(t) - VZ.lv) * .035;                       // smoothed level: no jitter
   VZ.glow += ((playing ? 1 : 0) - VZ.glow) * .04;           // eases between stopped and playing
+  if (S.opt.art === 'glow') {
+    // On-air glow in the player area: the crest rises when the stream plays and breathes with its level; it settles when paused.
+    const base = g.createLinearGradient(0, 0, 0, h); base.addColorStop(0, '#0a145a'); base.addColorStop(.6, '#0f1e8c'); base.addColorStop(1, '#16239f'); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const pulse = tuning && !still ? .035 * (1 + Math.sin(t / 420)) : 0;
+    const H = h * (.18 + .08 * VZ.glow + (still ? 0 : .05 * VZ.lv * VZ.glow) + pulse * .6), RX = w * 1.35;
+    g.save(); g.translate(w / 2, h); g.scale(RX / H, 1);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, H); gr.addColorStop(0, 'rgba(64,96,206,.95)'); gr.addColorStop(.6, 'rgba(38,56,196,.9)'); gr.addColorStop(1, 'rgba(38,56,196,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, H, Math.PI, 2 * Math.PI); g.fill(); g.restore();
+    g.beginPath(); g.ellipse(w / 2, h, RX * .97, H * .97, 0, Math.PI, 2 * Math.PI); g.strokeStyle = 'rgba(72,211,205,.14)'; g.lineWidth = 14; g.stroke();
+    g.beginPath(); g.ellipse(w / 2, h, RX * .97, H * .97, 0, Math.PI, 2 * Math.PI); g.strokeStyle = `rgba(72,211,205,${.45 + .2 * VZ.glow})`; g.lineWidth = 2; g.stroke();
+    return;
+  }
   const maxR = Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy));
   const stillRings = (a) => { g.lineWidth = 1.5; for (let i = 1; i < 18; i++) { g.strokeStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(ox, oy, i * 46, 0, 7); g.stroke(); } };
   if (mode === 'rings') {
@@ -2549,9 +2587,10 @@ const STP_NOTE = { key:'stationPlayer', title:'Player on station sites', opts:[
   ['float','Floating player, lower right','The same corner card as PBS.org.'] ],
   why:'Design team (Dec 2): the bottom player stays the main option for station sites, which can still use the floating player.' };
 const ART_NOTE = { key:'art', title:'Art behind radio cards', sub:'Tiles, logo tiles, player area, floating player', opts:[
-  ['mesh','Mesh gradient in the stream’s blues','Soft color fields placed in percentages, so the art scales with every card size and is never cut off. Each stream gets its own arrangement of the same blues; the player area drifts slowly.',true],
+  ['mesh','Mesh gradient in the stream’s blues','Soft color fields placed in percentages, so the art scales with every card size and is never cut off. Each stream gets its own arrangement of the same blues; the player area drifts slowly.'],
+  ['glow','On-air glow','Every card shares one composition: light rises from the bottom edge to a thin teal crest, like a level meter or a horizon at dawn. The crest is low and still on tiles, rises when the stream starts, breathes gently with the sound while it plays, pulses while connecting and settles when paused. Navy at the top keeps the logo and LIVE badge clear.'],
   ['rings','Broadcast rings (R1–R6)','Concentric circles from the lower-left corner. Get cut off at card edges, and jump between neighboring cards.'] ],
-  why:'People found the rings confusing where they were cut off (player area, tiles in a row). A mesh has no edges to cut, and uses only the stream’s blues.' };
+  why:'Art behind radio should mean something: this is live sound, and here is its state. The glow carries the “on air” idea the rings had, but anchored to the bottom edge, so it meets the edge on purpose and is never cropped at any size. It uses only PBS blues, deepening at the top and brightening through PBS Blue and Light Blue toward a Teal crest, instead of tints mixed with white, which turn chalky. Where the teal crest meets the blue light it makes one bright line, the only point of emphasis. Stations are told apart by their logos and labels, not by a different pattern per card. The crest stays below the logo, and titles keep 4.5:1 contrast. With reduced motion turned on, it stays still.' };
 const NPS_NOTE = { key:'npStyle', title:'Now playing on Live TV', sub:'Play a channel or a radio row', opts:[
   ['badge','Now Playing badge in the cell','Today’s pbs.org/livestream.'],
   ['bars','Animated bars under the channel logo','As on PBS’s TV apps: the playing channel’s logo gets moving bars underneath, and the cell stays clean. The bars stop when you pause.',true] ],
