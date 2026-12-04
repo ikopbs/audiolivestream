@@ -1225,6 +1225,8 @@ button.mm-i:hover{color:var(--pebble)}
   radial-gradient(135% var(--gh) at 50% 100%,rgba(64,96,206,.95) 0,rgba(38,56,196,.9) 62%,rgba(38,56,196,0) 99%),
   linear-gradient(180deg,#0a145a 0,#0f1e8c 60%,#16239f 100%);transition:--gh .6s cubic-bezier(.2,.8,.2,1)}
 .field.glow::before{display:none}
+.field.plain{background:linear-gradient(160deg,#0f1e8c 0%,#2638c4 100%)}
+.field.plain::before{display:none}
 .field.glow.g-on{--gh:68%;animation:ghBreathe 4.8s ease-in-out .6s infinite alternate}
 .field.glow.g-tune{animation:ghPulse 1.4s ease-in-out infinite alternate}
 @keyframes ghBreathe{from{--gh:66%}to{--gh:71%}}
@@ -1572,6 +1574,7 @@ function field(st, mode = S.opt.imagery) {
   if (mode === 'scenery' && st.scenery) return `<span class="field scenery" aria-hidden="true"><img src="${st.scenery}" alt=""></span>`;
   const [c1, c2] = colorsFor(st);
   if (mode === 'art' && st.item && st.item.art) return `<span class="field art" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="cover">Album art</span></span>`;
+  if (S.opt.art === 'plain') return `<span class="field brand plain" aria-hidden="true"></span>`;
   if (S.opt.art === 'glow') {
     // On-air glow: one fixed composition for every stream and size. Light rises from the bottom edge to a teal crest; its height shows the stream's state.
     const s = P.id === st.id ? P.status : 'idle';
@@ -2588,6 +2591,7 @@ const STP_NOTE = { key:'stationPlayer', title:'Player on station sites', opts:[
   why:'Design team (Dec 2): the bottom player stays the main option for station sites, which can still use the floating player.' };
 const ART_NOTE = { key:'art', title:'Art behind radio cards', sub:'Tiles, logo tiles, player area, floating player', opts:[
   ['mesh','Mesh gradient in the stream’s blues','Soft color fields placed in percentages, so the art scales with every card size and is never cut off. Each stream gets its own arrangement of the same blues; the player area drifts slowly.'],
+  ['plain','Quiet brand field','A plain PBS blue background with a gentle shift from Medium Blue to PBS Blue, and no pattern. The logo, the headphones LIVE badge and the Now Playing bars say it’s live radio and whose it is; the background stays out of the way. Works at every size, never looks cut off or broken, and gives white text the most contrast.'],
   ['glow','On-air glow','Every card shares one composition: light rises from the bottom edge to a thin teal crest, like a level meter or a horizon at dawn. The crest is low and still on tiles, rises when the stream starts, breathes gently with the sound while it plays, pulses while connecting and settles when paused. Navy at the top keeps the logo and LIVE badge clear.'],
   ['rings','Broadcast rings (R1–R6)','Concentric circles from the lower-left corner. Get cut off at card edges, and jump between neighboring cards.'] ],
   why:'Art behind radio should mean something: this is live sound, and here is its state. The glow carries the “on air” idea the rings had, but anchored to the bottom edge, so it meets the edge on purpose and is never cropped at any size. It uses only PBS blues, deepening at the top and brightening through PBS Blue and Light Blue toward a Teal crest, instead of tints mixed with white, which turn chalky. Where the teal crest meets the blue light it makes one bright line, the only point of emphasis. Stations are told apart by their logos and labels, not by a different pattern per card. The crest stays below the logo, and titles keep 4.5:1 contrast. With reduced motion turned on, it stays still.' };
