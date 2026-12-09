@@ -1503,7 +1503,7 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'pill', homeTap:'live', liveFloat:'always', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'pill', homeTap:'live', liveFloat:'always', backLive:'live', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
@@ -1562,9 +1562,10 @@ const ACTIVE = ['playing','connecting','ad','reconnecting'];
 const audioActive = () => P.id && [...ACTIVE, 'offline', 'stopped', 'unsupported'].includes(P.status);
 const isPlaying = (id) => P.id === id && ACTIVE.includes(P.status);
 const behindLive = (id) => P.id === id && ((P.status === 'stopped' && P.pausedAt) || (P.behind > 0 && ['playing', 'ad', 'connecting', 'reconnecting'].includes(P.status)));
-const backBtn = (cls = '') => `<button class="golive ${cls}" data-golive="1" aria-label="Back to live${P.status === 'stopped' ? '' : ' (you’re behind the live broadcast)'}"><i aria-hidden="true"></i>Back to live</button>`;
+// R9 (Mary, Dec 9): short = the floating card shows just "LIVE" (gray dot = behind live); the label still says Back to live
+const backBtn = (cls = '', short = false) => `<button class="golive ${cls}" data-golive="1" aria-label="Back to live${P.status === 'stopped' ? '' : ' (you’re behind the live broadcast)'}"><i aria-hidden="true"></i>${short ? 'Live' : 'Back to live'}</button>`;
 // where the LIVE badge sits in the players: it becomes the Back to live control once you've paused
-const liveOrBack = (st, min = true) => behindLive(st.id) ? backBtn('min') : liveBadge(min);
+const liveOrBack = (st, min = true, short = false) => behindLive(st.id) ? backBtn('min', short) : liveBadge(min);
 const isErr = () => P.status === 'offline' || P.status === 'unsupported';
 const logoFor = (st, dark = true) => st.station === 'WXXI' ? IMG.wxxi : (dark ? IMG.wtjxMarkWhite : IMG.wtjxMark);
 const SHADES = {
@@ -1847,7 +1848,7 @@ function audioStage(st, banner) {
 }
 function stageCtl(st) {
   const on = isPlaying(st.id);
-  return `<div class="st-ctl"><button class="pp" data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}">${pIcon(st.id)}</button>${behindLive(st.id) ? backBtn() : ''}</div>`;
+  return `<div class="st-ctl"><button class="pp" data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}">${pIcon(st.id)}</button>${behindLive(st.id) && S.opt.backLive === 'btn' ? backBtn() : ''}</div>`;
 }
 function grid(stn = 'WXXI') {
   const t0 = Z(21), win = 120, sts = streamsFor(stn);
@@ -2212,7 +2213,7 @@ function upHTML(kind, st, o) {
       <div class="up-panel" ${P.expanded ? '' : 'inert'}><div class="up-panel-in">${panel}</div></div>
       <div class="up-body">${prog}
         ${sq ? (toLive ? `<button class="up-art" data-upret="1" aria-label="Open ${esc(st.name)} on the Live page" title="Open on the Live page">${art}</button>` : `<div class="up-art">${art}</div>`) : `<button class="up-pp up-ppr" ${ppAttr}>${pp}</button>`}
-        <div class="up-meta" ${link ? '' : 'data-expand="1"'} ${metaBtn}><span class="over">${liveOrBack(st)}${name}</span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
+        <div class="up-meta" ${link ? '' : 'data-expand="1"'} ${metaBtn}><span class="over">${liveOrBack(st, true, S.opt.backLive === 'live')}${name}</span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
         <div class="up-ctl">${sq ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}${mob || link ? '' : exp}</div>${close}
       </div></div>`;
   }
@@ -2663,6 +2664,10 @@ const UPD_NOTE = { key:'upDet', title:'Floating player: getting to details', sub
   ['pill','Details button (R7.2)','A labelled Details pill next to pause opens the schedule and the station’s other streams. A thin progress bar runs along the bottom.',true],
   ['link','Stream name opens details','The stream name (WXXI CLASSICAL) is a text link that opens the schedule; no Details pill and no progress bar. The card gets quieter and the title gets more room.'] ],
   why:'Amy (Dec 4): the card is a lot to take in. Fewer controls make the title the clear first read. The trade-off is that a link styled in caps is easier to miss than a labelled button, so this one is worth a quick check with people. On every floating card the X now sits in the upper-right corner as a 12px icon with a 32px tap area, which frees the controls column for play/pause.' };
+const BL_NOTE = { key:'backLive', title:'Back to live', sub:'Mary, Dec 9 · play radio, pause, then play again', opts:[
+  ['live','LIVE only in the floating player','No Back to live button in the Live TV player area. In the floating player, the LIVE badge stays a LIVE badge with a gray dot while you’re behind; tapping it jumps to the live edge.',true],
+  ['btn','Back to live button (R8)','A Back to live button next to the controls in the Live TV player area, and BACK TO LIVE in place of the LIVE badge in the floating player.'] ],
+  why:'Mary (Dec 9): the Back to live button adds one more control, and the full words crowd the small floating card. A gray dot on LIVE already says you’re behind, the same as the Live TV player. The trade-off is that a dot is easier to miss than words, so the badge keeps its Back to live label for screen readers.' };
 const HT_NOTE = { key:'homeTap', title:'Radio tile on the home page', sub:'Iko, Dec 4', opts:[
   ['live','Opens the Live page and plays','A radio tile takes you to the Live page, starts the stream in the player area, and the floating player opens with it. Laura expected a tile in the Live row to lead to the Live page (Dec 4).',true],
   ['here','Plays where you are (R7)','The stream starts in the floating player and you stay on the home page.'] ],
@@ -2719,7 +2724,7 @@ function decCard(d) {
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;
 function renderNotes() {
   const box = document.getElementById('notesIn');
-  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
+  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, BL_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
   const seen = new Set();
   box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams appear with their real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.' }[S.page]}</p>
     ${(() => { const uniq = decs.filter(d => { if (seen.has(d.key)) return false; seen.add(d.key); return true; });

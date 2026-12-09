@@ -6,6 +6,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 
 Mary's round, built on R8.1. It lives on the `r9-mary` branch and is previewed at https://ikopbs.github.io/audiolivestream/r9/ while the main link stays on R8.1.
 - Setup: the preview remembers its own option and scenario choices, separate from the main link (both are on the same site, so they would otherwise share them).
+- Back to live (Mary): no Back to live button in the Live TV player area, and the floating player says LIVE (gray dot while behind) instead of BACK TO LIVE. Tapping it still jumps to live. The R8 version stays as an option.
 
 ## R8 (Dec 4, 2026)
 
