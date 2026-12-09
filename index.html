@@ -1507,7 +1507,7 @@ const DEF = {
   scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
-try { const saved = JSON.parse(localStorage.getItem('alsp') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
+try { const saved = JSON.parse(localStorage.getItem('alsp-r9') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
 // R8: on a real phone (or any window under 768px) the page is the phone layout. The Desktop/Mobile switch is hidden there,
 // so S.device follows the window; the switch's own choice is kept for wider windows.
 const PHONE = matchMedia('(max-width:767px)');
@@ -1536,7 +1536,7 @@ const VID = { on:false, kind:null, ch:null, playing:true, pos:0, dur:0, over:'',
 const floatMode = () => S.page === 'station' ? S.opt.stationPlayer === 'float' : S.opt.player === 'float';
 const V = { ch:'WXXI', playing:true };   // /livestream TV player
 let stageVisible = false, toastTimer = null;
-const save = () => { try { localStorage.setItem('alsp', JSON.stringify({ opt:S.opt, scen:S.scen, device:userDev })); } catch (e) {} };
+const save = () => { try { localStorage.setItem('alsp-r9', JSON.stringify({ opt:S.opt, scen:S.scen, device:userDev })); } catch (e) {} };
 
 const pageFromHash = () => ({ '#livestream':'livestream', '#station':'station', '#home':'home', '#lab':'lab' })[location.hash] || 'home';
 S.page = pageFromHash();
