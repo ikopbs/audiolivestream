@@ -1268,6 +1268,16 @@ button.mm-i:hover{color:var(--pebble)}
 .yt-tip small{display:block;font-size:11px;font-weight:400;color:var(--slate)}
 .ytw:hover .yt-tip,.ytw:focus-within .yt-tip{opacity:1}
 #bp .yt-tip:not(.yt-float){display:none}
+/* Mary, Dec 10: mini player confirmation, anchored above the card */
+#bp .up-tip{position:absolute;z-index:47;width:max-content;max-width:min(300px,calc(100% - 24px));box-sizing:border-box;background:var(--fog);color:var(--midnight);border-radius:8px;padding:12px 40px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:var(--sans);font-size:14px;line-height:1.4;animation:tipup .25s ease-out .3s both}
+@keyframes tipup{from{opacity:0;transform:translateY(6px)}}
+#bp .up-tip b{display:block;font-weight:700}
+#bp .up-tip span{display:block;color:var(--blue-gray)}
+#bp .up-tip::after{content:'';position:absolute;top:100%;left:var(--caret,50%);translate:-50% 0;border:8px solid transparent;border-top-color:var(--fog);border-bottom:0}
+#bp .up-tip-x{position:absolute;top:6px;right:6px;width:28px;height:28px;display:grid;place-items:center;border:0;background:none;color:var(--midnight);cursor:pointer;border-radius:50%}
+#bp .up-tip-x svg{width:12px;height:12px}
+#bp .up-tip-x:hover{background:rgba(0,0,0,.06)}
+@media (prefers-reduced-motion: reduce){#bp .up-tip{animation:none}}
 .yt-float{position:fixed;top:0;translate:-50% -100%;z-index:90}.yt-float.on{opacity:1}
 .lbar .yt-tip{top:auto;bottom:calc(100% + 8px);left:auto;right:0;translate:none}
 .liveedge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--fog);white-space:nowrap;padding:3px 8px 3px 7px;border:1.5px solid var(--fog);border-radius:4px;line-height:1}
@@ -2360,8 +2370,12 @@ function floatPlayer(el) {
   if (!kind) { el.innerHTML = ''; UPS = { shown:false, kind:null }; setBarH(0); return; }
   let o = {};
   if (kind === 'audio') { const n = nowOf(st), [line1, line2] = barLines(st); o = { line1, line2, status:P.status, pct:n.prog ? Math.max(0, Math.min(100, (nowAt(st) - n.prog.s) / (n.prog.e - n.prog.s) * 100)) : null }; }
-  el.innerHTML = upHTML(kind, st, o);
+  el.innerHTML = upHTML(kind, st, o) + (kind === 'audio' && P.miniTip ? `<div class="up-tip" role="status"><b>Mini player is on</b><span>Radio keeps playing here as you browse PBS.org.</span><button class="up-tip-x" data-tipx="1" aria-label="Dismiss">${SVG.xm}</button></div>` : '');
   const card = el.querySelector('.up');
+  // Mary (Dec 10): the confirmation sits above the mini player with a caret pointing to it, instead of a toast on top of it
+  const tip = el.querySelector('.up-tip');
+  if (tip) { const w = tip.offsetWidth, left = Math.max(12, Math.min(card.offsetLeft + card.offsetWidth / 2 - w / 2, el.clientWidth - w - 12));
+    tip.style.left = left + 'px'; tip.style.top = (card.offsetTop - tip.offsetHeight - 14) + 'px'; tip.style.setProperty('--caret', (card.offsetLeft + card.offsetWidth / 2 - left) + 'px'); }
   if (!UPS.shown) upEnter(card, kind);
   else if (UPS.kind !== kind) card.querySelector('.up-body').animate([{ opacity:0 }, { opacity:1 }], { duration:200 });
   UPS = { shown:true, kind };
@@ -2574,7 +2588,8 @@ function startAudio(id) {
   if (h === 'ad') { connectTimer = setTimeout(() => { if (P.id !== id) return; P.status = 'ad'; P.sim = true; render(); connectTimer = setTimeout(() => { if (P.id === id && P.status === 'ad') { P.status = 'connecting'; go(); } }, 6000); }, 900); return; }
   go();
 }
-function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null; P.status = 'idle'; P.expanded = false; P.drawer = false; P.behind = 0; P.pausedAt = 0; P.mini = false; } else { P.status = 'stopped'; P.pausedAt = Date.now(); } render(); }
+let miniTipT = null;
+function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null; P.status = 'idle'; P.expanded = false; P.drawer = false; P.behind = 0; P.pausedAt = 0; P.mini = false; P.miniTip = false; } else { P.status = 'stopped'; P.pausedAt = Date.now(); } render(); }
 // R8: pausing a live stream works like the Live TV player: play picks up where you paused, and "Back to live" jumps to the live edge.
 function goLive() { if (!P.id) return; P.behind = 0; P.pausedAt = 0; startAudio(P.id); }
 function togglePlay(id, isSwitch) {
@@ -2991,7 +3006,8 @@ document.addEventListener('click', (e) => {
     return render();
   }
   if (d.golive) return goLive();
-  if (d.mini) { P.mini = true; render(); toast('Radio keeps playing in the mini player as you browse'); return; }
+  if (d.mini) { P.mini = true; P.miniTip = true; clearTimeout(miniTipT); miniTipT = setTimeout(() => { P.miniTip = false; bottomPlayer(); }, 6000); return render(); }
+  if (d.tipx) { P.miniTip = false; clearTimeout(miniTipT); return bottomPlayer(); }
   if (d.dev) { userDev = d.dev; applyPhone(); P.mmenu = false; save(); return render(); }
   if (t.id === 'notesBtn') { S.notes = !S.notes; return render(); }
   if (d.opt) { S.opt[d.opt] = d.val; save(); if (d.opt === 'liveClick') P.drawer = d.val === 'drawer' && P.id && P.status !== 'idle'; render(); if (d.opt === 'miniOn' || d.opt === 'mini') orphanCheck(); return; }
