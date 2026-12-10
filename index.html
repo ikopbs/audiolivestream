@@ -1371,9 +1371,6 @@ button.mm-i:hover{color:var(--pebble)}
 .up.cmp.go .up-ctl,.up.cmp.go .up-x,.up.cmp.go .up-ppr{position:relative;z-index:2}
 #bp .up.cmp.go .up-x{position:absolute;z-index:3}
 .up.cmp.go .up-ctl{pointer-events:none}.up.cmp.go .up-ctl button{pointer-events:auto}
-.up-gochev{display:grid;place-items:center;width:20px;height:32px;opacity:.55;transition:opacity .15s,translate .15s}
-.up-gochev svg{width:7px;height:12px;fill:currentColor}
-.up.cmp.go:has(.up-open:hover,.up-open:focus-visible) .up-gochev{opacity:1;translate:2px 0}
 .ch.radio.hl{position:relative}
 .ch.radio.hl::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border:2px solid var(--white);border-radius:16px 2px 2px 16px;animation:rowhl 2.2s ease-out forwards}
 @keyframes rowhl{0%,60%{opacity:1}100%{opacity:0}}
@@ -1600,12 +1597,13 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'live', homeTap:'live', liveFloat:'always', backLive:'live', liveMark:'yt', mini:'setting', miniOn:'on', autoplay:'on', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'live', homeTap:'live', liveFloat:'away', backLive:'live', liveMark:'yt', mini:'setting', miniOn:'on', autoplay:'on', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'none', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
 try { const saved = JSON.parse(localStorage.getItem('alsp') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); if (S.opt.liveMark === 'bar') S.opt.liveMark = 'yt';
-if (S.opt.upDet === 'pill') S.opt.upDet = 'live'; Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
+if (S.opt.upDet === 'pill') S.opt.upDet = 'live';
+if (S.opt.liveFloat === 'always') S.opt.liveFloat = 'away'; Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
 // R8: on a real phone (or any window under 768px) the page is the phone layout. The Desktop/Mobile switch is hidden there,
 // so S.device follows the window; the switch's own choice is kept for wider windows.
 const PHONE = matchMedia('(max-width:767px)');
@@ -1620,7 +1618,7 @@ const RETIRED = { homeTile:['B','C'], navLive:['radio','tv','live'], av:['ask','
   imagery:['art','scenery'], color:['station','genre'], logoSize:['box','height'], logoPad:['delivered'], logoVariant:['white','wcob'],
   vizAccent:['purple','yellow'], livePlace:['section','grid'], liveClick:['banner','bar','drawer'], theme:['brand'], badge:['radio','dot'], art:['mesh','liquid','plain'], liveMark:['bar'],
   // R10 cleanup (Iko, Dec 10)
-  player:['bar'], upAudio:['video','none'], upDet:['pill','link'], mplayer:['dock'], homeTap:['here'], liveFloat:['away'],
+  player:['bar'], upAudio:['video','none'], upDet:['pill','link'], mplayer:['dock'], homeTap:['here'], liveFloat:['always'],
   npHome:['replace'], npStyle:['badge'], mbar:['full','mini'], banner:['yield','none'], label:['full','logo'], viz:['rings','wave','still'] };
 const isRetired = (k, v) => (RETIRED[k] || []).includes(v);
 if (S.opt.livePlace === 'rows') S.opt.livePlace = 'cells';
@@ -2376,7 +2374,7 @@ function upHTML(kind, st, o) {
       <div class="up-body">${open}${prog}
         ${sq ? `<div class="up-art">${art}</div>` : `<button class="up-pp up-ppr" ${ppAttr}>${pp}</button>`}
         <div class="up-meta"><span class="over">${liveOrBack(st, true, S.opt.backLive === 'live')}<span>${esc(over)}</span></span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
-        <div class="up-ctl">${sq ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}${toLive ? `<span class="up-gochev" aria-hidden="true">${SVG.next}</span>` : ''}</div>${close}
+        <div class="up-ctl">${sq ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}</div>${close}
       </div></div>`;
     }
     const name = link ? `<button class="up-name" data-expand="1" aria-expanded="${!!P.expanded}" aria-label="${esc(over)}: ${P.expanded ? 'hide' : 'show'} schedule and other streams">${esc(over)}</button>` : `<span>${esc(over)}</span>`;
@@ -2405,10 +2403,17 @@ function floatPlayer(el) {
   let kind = null;
   if (VID.on) kind = vsrcVisible ? null : 'video';
   else if (audioOn) {
-    const hide = stageVisible && audioActive() && ((S.page === 'livestream' && st.station === 'WXXI' && stageMode() && S.opt.liveFloat !== 'always') || (embedOn() && st.station === 'WTJX' && stageMode()) || (S.page === 'station' && S.opt.widget === 'below' && st.station === 'WTJX'));
+    const hide = stageVisible && audioActive() && ((S.page === 'livestream' && st.station === 'WXXI' && stageMode() && S.opt.liveFloat !== 'always' && !(S.opt.mini === 'pip' && P.mini)) || (embedOn() && st.station === 'WTJX' && stageMode()) || (S.page === 'station' && S.opt.widget === 'below' && st.station === 'WTJX'));
     kind = hide || miniOff() ? null : 'audio';
   }
-  if (!kind) { el.innerHTML = ''; UPS = { shown:false, kind:null }; setBarH(0); return; }
+  if (!kind) {
+    // R10: scrolling back to the Live page's player area, the radio card slides out the way it came in
+    const old = el.querySelector('.up'), slide = old && UPS.shown && UPS.kind === 'audio' && stageVisible && !RM.matches;
+    UPS = { shown:false, kind:null }; setBarH(0);
+    if (slide) { el.querySelector('.up-tip')?.remove(); old.animate([{ opacity:1, transform:'none' }, { opacity:0, transform:'translateY(16px)' }], { duration:200, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards' }).onfinish = () => { if (!UPS.shown) el.innerHTML = ''; }; }
+    else el.innerHTML = '';
+    return;
+  }
   let o = {};
   if (kind === 'audio') { const n = nowOf(st), [line1, line2] = barLines(st); o = { line1, line2, status:P.status, pct:n.prog ? Math.max(0, Math.min(100, (nowAt(st) - n.prog.s) / (n.prog.e - n.prog.s) * 100)) : null }; }
   el.innerHTML = upHTML(kind, st, o) + (kind === 'audio' && P.miniTip ? `<div class="up-tip" role="status"><b>Mini player is on</b><span>Radio keeps playing here as you browse PBS.org.</span><button class="up-tip-x" data-tipx="1" aria-label="Dismiss">${SVG.xm}</button></div>` : '');
@@ -2863,7 +2868,7 @@ const UPM_NOTE = { key:'mplayer', title:'Floating player on phones', sub:'Switch
   ['dock','Docked compact bar','A slim bar along the bottom: logo tile, stream name, title, play/pause and close. Tap the text for the schedule. Banners stack above it.'] ],
   why:'Design review, Dec 4 (Laura, Amy): the floating card feels more modern and matches desktop, with the docked bar’s amount of information and the LIVE badge kept, so live radio isn’t mistaken for a podcast. Equal 12px gaps on the sides and bottom so it reads as one floating object.' };
 const UPD_NOTE = { key:'upDet', title:'Floating player: getting to details', sub:'Mary, Dec 10 · play a radio card', opts:[
-  ['live','The card opens the Live page (Mary, Dec 10)','No Details drawer. Click or tap anywhere on the card, except play/pause, LIVE and X, to go to the Live page, which scrolls to that stream’s row and outlines it for a moment. A small arrow on the right brightens on hover and focus so the card reads as something you can open. Already on the Live page, it just scrolls to the row. The radio keeps playing.',true],
+  ['live','The card opens the Live page (Mary, Dec 10)','No Details drawer. Click or tap anywhere on the card, except play/pause, LIVE and X, to go to the Live page, which scrolls to that stream’s row and outlines it for a moment. On hover the card lightens and the pointer changes; there’s no extra arrow, the same as mini players in music and video apps. Already on the Live page, it just scrolls to the row. The radio keeps playing.',true],
   ['pill','Details button (R7.2)','A labelled Details pill next to pause opens the schedule and the station’s other streams. A thin progress bar runs along the bottom.'],
   ['link','Stream name opens details','The stream name (WXXI CLASSICAL) is a text link that opens the schedule; no Details pill and no progress bar. The card gets quieter and the title gets more room.'] ],
   why:'Mary (Dec 10): the Live page already shows everything the drawer did, each stream’s program and the station’s other streams, so the drawer was a second design for the same information, and the hardest part of the card to build (it changes the card’s height, needs its own focus handling and phone layout). With no schedule as the default, it mostly said “No schedule available.” Making the whole card the way in follows Iko’s suggestion and how people already use mini players in music and video apps, and it gives phones a big target. It’s built as one link with the buttons on top, so screen readers hear “WXXI Jazz: Impressions. Open on PBS.org Live,” then Pause and Close. Earlier, Amy (Dec 4): the card is a lot to take in. Fewer controls make the title the clear first read. The trade-off is that a link styled in caps is easier to miss than a labelled button, so this one is worth a quick check with people. On every floating card the X now sits in the upper-right corner as a 12px icon with a 32px tap area, which frees the controls column for play/pause.' };
@@ -2886,10 +2891,10 @@ const HT_NOTE = { key:'homeTap', title:'Radio tile on the home page', sub:'Iko, 
   ['live','Opens the Live page and plays','A radio tile takes you to the Live page, starts the stream in the player area, and the floating player opens with it. Laura expected a tile in the Live row to lead to the Live page (Dec 4).',true],
   ['here','Plays where you are (R7)','The stream starts in the floating player and you stay on the home page.'] ],
   why:'The Live row on the home page is a door to Live TV & Radio, so the tile goes there, the same as the Live TV tiles. The floating player opens at the same time, so the stream keeps playing with you when you leave the page.' };
-const LF_NOTE = { key:'liveFloat', title:'Floating player on the Live page', sub:'Iko, Dec 4 · play radio on Live TV', opts:[
-  ['always','Stays open','The floating player stays in the corner while the stream also plays in the Live player area, so it never jumps in and out as you scroll.',true],
-  ['away','Only when the player area scrolls away (R7)','The floating player hides while the stream is in the Live player area and slides in once you scroll past it. Only one set of controls at a time.'] ],
-  why:'Both show the same stream with the same controls, so they always agree. Keeping the card open means the player doesn’t appear and disappear as people scroll the schedule. The alternative avoids having two pause buttons on screen.' };
+const LF_NOTE = { key:'liveFloat', title:'Floating player on the Live page', sub:'Mary, Dec 10 · play radio on Live, then scroll down', opts:[
+  ['away','Only when the player area is out of view (Mary, Dec 10)','While the stream is in the Live page’s player area and you can see it, there’s no floating player. Scroll past it (or go to another page) and the floating player slides in; scroll back up and it slides away. The exception: with the Mini player button option, pressing Mini player opens it right away.',true],
+  ['always','Stays open (R10 draft)','The floating player stays in the corner while the stream also plays in the Live player area, so it never jumps in and out as you scroll.'] ],
+  why:'Mary (Dec 10): two sets of controls for the same stream on one screen is one too many. While you can see the player area it’s the player, and the floating player takes over only once it’s out of view, the same way the video player hands off to the mini player when you scroll away from it. The card slides in and out rather than popping, so the switch reads as the same player moving.' };
 const STP_NOTE = { key:'stationPlayer', title:'Player on station sites', opts:[
   ['bar','Bottom player','Station sites keep the full-width bottom player: radio is a bigger part of what many stations do.',true],
   ['float','Floating player, lower right','The same corner card as PBS.org.'] ],
@@ -2920,7 +2925,7 @@ const PLAYER_NOTE = { key:'bar', title:'Bottom player', sub:'Persists across pag
   why:'People already use the PBS video player, so the same icons in the same places mean nothing new to learn. There’s no seek bar: live radio can’t be scrubbed, and pause means stop and rejoin live.' };
 
 // Decided items read as notes, not options: no letters, badges or buttons.
-const DECIDED_IN = { ...Object.fromEntries(['player','upAudio','mplayer','homeTap','liveFloat','art','npHome','npStyle','mbar','banner','label','viz'].map(k => [k, 'R10 · Dec 10 (Iko)'])), upDet:'R10 · Dec 10 (Mary, Iko)', navLive:'R7 · Dec 3 (Mary’s suggestion)', badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20' };
+const DECIDED_IN = { ...Object.fromEntries(['player','upAudio','mplayer','homeTap','art','npHome','npStyle','mbar','banner','label','viz'].map(k => [k, 'R10 · Dec 10 (Iko)'])), upDet:'R10 · Dec 10 (Mary, Iko)', liveFloat:'R10 · Dec 10 (Mary)', navLive:'R7 · Dec 3 (Mary’s suggestion)', badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20' };
 const isDecided = (d) => d.opts.filter(o => !isRetired(d.key, o[0])).length === 1;
 function decNote(d) {
   const o = d.opts.find(x => !isRetired(d.key, x[0]));
@@ -2954,7 +2959,7 @@ function renderNotes() {
       <li><b>One at a time.</b> Starting a video pauses radio; starting radio stops the video. The card swaps in place.</li></ol>
       <p class="why">Motion: enters by rising 24px and fading in (280ms, decelerate). A video shrinks from the page into the card (360ms) and flies back when you scroll up. Closing fades and drops 16px (200ms, accelerate). Rising above a banner takes 300ms, in step with the banner. Swapping radio and video crossfades (200ms); expanding grows upward (280ms). With reduced motion, only fades (150ms).</p></section>
     <section class="dec rules"><h3>When the floating player shows up</h3><ol>
-      <li><b>Radio starts it.</b> It opens when radio starts anywhere: a home page tile, the Live row, the Live page, a station site. ${S.opt.liveFloat === 'always' ? 'On the Live page it shows along with the player area.' : 'On the Live page it waits until the player area scrolls off screen.'}</li>
+      <li><b>Radio starts it.</b> It opens when radio starts anywhere: a home page tile, the Live row, the Live page, a station site. ${S.opt.liveFloat === 'always' ? 'On the Live page it shows along with the player area.' : `On the Live page it waits until the player area is out of view${S.opt.mini === 'pip' ? ', unless you press Mini player' : ''}.`}</li>
       <li><b>It follows you.</b> It stays from page to page while radio plays or is paused. ${S.opt.upDet === 'live' ? 'Clicking the card opens the stream on the Live page. ' : ''}Pressing X stops the radio and closes it.</li>
       <li><b>Unless you turned it off.</b> ${S.opt.mini === 'setting' ? 'With Keep listening in a mini player off in Site Settings, it never opens.' : S.opt.mini === 'pip' ? 'It opens only after you press Mini player in the Live page’s player area.' : 'With the Always on option there’s no way to turn it off.'} Radio then plays only in the Live page’s player area.</li>
       <li><b>Never sound without a control.</b> If radio would keep playing with no control on screen, it stops instead, with a message saying why.</li></ol>
