@@ -1255,6 +1255,19 @@ button.mm-i:hover{color:var(--pebble)}
 .lbar .golive.min{font-size:11px;padding:3px 8px 3px 7px}
 .lbar .golive.min i{width:6px;height:6px}
 @media (prefers-reduced-motion: reduce){.lbar-f,.lbar-h{transition:none}}
+/* Mary, Dec 10: LIVE with a gray dot + "Skip ahead to live" tooltip */
+.golive.yt i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--pebble)}
+.golive.yt:hover i,.golive.yt:focus-visible i{background:var(--red);box-shadow:none}
+.ytw{position:relative;display:inline-flex}
+.yt-tip{position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;z-index:6;background:var(--fog);color:var(--midnight);font-size:12px;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none;padding:6px 10px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .15s}
+.yt-tip small{display:block;font-size:11px;font-weight:400;color:var(--slate)}
+.ytw:hover .yt-tip,.ytw:focus-within .yt-tip{opacity:1}
+#bp .yt-tip:not(.yt-float){display:none}
+.yt-float{position:fixed;top:0;translate:-50% -100%;z-index:90}.yt-float.on{opacity:1}
+.lbar .yt-tip{top:auto;bottom:calc(100% + 8px);left:auto;right:0;translate:none}
+.liveedge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--fog);white-space:nowrap;padding:3px 8px 3px 7px;border:1.5px solid var(--fog);border-radius:4px;line-height:1}
+.liveedge i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+@media (prefers-reduced-motion: reduce){.yt-tip{transition:none}}
 .mini-b{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--fog);border-radius:9999px;background:transparent;color:var(--fog);font:inherit;font-size:14px;font-weight:700;line-height:1;padding:7px 14px;cursor:pointer;white-space:nowrap}
 .mini-b svg{width:18px;height:14px}
 .mini-b:hover{border-color:var(--white);color:var(--white)}
@@ -1555,7 +1568,7 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'pill', homeTap:'live', liveFloat:'always', backLive:'live', liveMark:'bar', mini:'setting', miniOn:'on', autoplay:'on', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'pill', homeTap:'live', liveFloat:'always', backLive:'live', liveMark:'yt', mini:'setting', miniOn:'on', autoplay:'on', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'none', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
@@ -1620,7 +1633,7 @@ const behindLive = (id) => P.id === id && ((P.status === 'stopped' && P.pausedAt
 // R9 (Mary, Dec 9): short = the floating card shows just "LIVE" (gray dot = behind live); the label still says Back to live
 const backBtn = (cls = '', short = false) => `<button class="golive ${cls}" data-golive="1" aria-label="Back to live${P.status === 'stopped' ? '' : ' (you’re behind the live broadcast)'}"><i aria-hidden="true"></i>${short ? 'Live' : 'Back to live'}</button>`;
 // where the LIVE badge sits in the players: it becomes the Back to live control once you've paused
-const liveOrBack = (st, min = true, short = false) => behindLive(st.id) ? (S.opt.liveMark === 'bar' ? bhBtn(min) : backBtn('min', short)) : liveBadge(min);
+const liveOrBack = (st, min = true, short = false) => behindLive(st.id) ? (S.opt.liveMark === 'yt' ? ytBtn(min) : S.opt.liveMark === 'bar' ? bhBtn(min) : backBtn('min', short)) : liveBadge(min);
 // R10: how far behind live you are. It grows while paused and holds while playing.
 const DVR = 30 * 60000;   // assumed rewind window for the marker; the real one depends on the stream
 const behindMs = () => P.status === 'stopped' && P.pausedAt ? (P.behind || 0) + (Date.now() - P.pausedAt) : (P.behind || 0);
@@ -1630,10 +1643,14 @@ const bhSay = (ms = behindMs()) => { const t = Math.floor(ms / 1000), h = Math.f
 const bhAt = (ms = behindMs()) => Math.max(0, 100 - Math.min(ms, DVR) / DVR * 100);
 // LIVE −2:14: a hollow dot plus the time behind, so being behind never rests on color alone. Pressing it goes to live.
 const bhBtn = (min = true) => `<button class="golive bh ${min ? 'min' : ''}" data-golive="1" aria-label="${bhSay()}. Go to live" title="Go to live"><i aria-hidden="true"></i>Live <span class="bh-t" data-bh>${bhTxt()}</span></button>`;
+// Mary (Dec 10): LIVE with a gray (hollow) dot; the time behind is only in the tooltip, in words
+const bhWords = (ms = behindMs()) => { const m = Math.floor(ms / 60000); return m < 1 ? 'Less than a minute behind' : m < 60 ? `${m} min behind` : `${Math.floor(m / 60)} hr ${m % 60} min behind`; };
+const ytBtn = (min = true) => `<span class="ytw"><button class="golive yt ${min ? 'min' : ''}" data-golive="1" aria-label="Skip ahead to live. ${bhWords()}"><i aria-hidden="true"></i>Live</button><span class="yt-tip" aria-hidden="true">Skip ahead to live<small data-bhw>${bhWords()}</small></span></span>`;
+const liveEdge = () => `<span class="liveedge"><i aria-hidden="true"></i>Live</span>`;
 // the stage's live bar: where you are against the live edge, with the LIVE control at its right end
 const liveBar = (st) => { const b = behindLive(st.id), ms = b ? behindMs() : 0, at = bhAt(ms);
-  return `<div class="lbar ${b ? '' : 'edge'}"><span class="lbar-t" role="img" aria-label="${b ? bhSay(ms) : 'Playing live'}" data-lbar><i class="lbar-f" style="width:${at}%"></i><b class="lbar-h" style="left:${at}%"></b></span>${b ? bhBtn(true) : liveBadge(true)}</div>`; };
-const showBar = (st) => S.opt.liveMark === 'bar' && P.id === st.id && ['playing', 'ad', 'connecting', 'reconnecting', 'stopped'].includes(P.status);
+  return `<div class="lbar ${b ? '' : 'edge'}"><span class="lbar-t" role="img" aria-label="${b ? bhSay(ms) : 'Playing live'}" data-lbar><i class="lbar-f" style="width:${at}%"></i><b class="lbar-h" style="left:${at}%"></b></span>${S.opt.liveMark === 'yt' ? (b ? ytBtn(true) : liveEdge()) : b ? bhBtn(true) : liveBadge(true)}</div>`; };
+const showBar = (st) => S.opt.liveMark !== 'dot' && P.id === st.id && ['playing', 'ad', 'connecting', 'reconnecting', 'stopped'].includes(P.status);
 // R10: the floating player is skipped when the Site Settings switch is off, or (PiP option) until you press Mini player
 const miniOff = () => (S.opt.mini === 'setting' && S.opt.miniOn === 'off') || (S.opt.mini === 'pip' && !P.mini);
 // radio has to have a control on screen (WCAG 2.2.2 / 1.4.2): without the floating player, it plays only where its player area is
@@ -1931,7 +1948,7 @@ function audioStage(st, banner) {
     ${S.opt.imagery === 'scenery' && st.scenery ? field(st, 'scenery') : `<canvas id="viz" class="viz" data-c1="${c1}" data-c2="${c2}" aria-hidden="true"></canvas>`}
     <div class="st-art">${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, banner ? 26 : 54)}</div>
     <div class="st-info">
-      <span class="over">${showBar(st) && behindLive(st.id) ? '' : liveBadge()}<span>${esc(st.name)}</span></span>
+      <span class="over">${showBar(st) && (S.opt.liveMark === 'yt' || behindLive(st.id)) ? '' : liveBadge()}<span>${esc(st.name)}</span></span>
       <h2 class="${Date.now() < P.swapUntil ? 'swap' : ''}">${title}</h2>
       <p class="sub">${sub}</p>
       ${!banner && showBar(st) && (live || status === 'stopped') ? liveBar(st) : !banner && live && n.prog ? `<div class="st-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ''}
@@ -1943,7 +1960,7 @@ function audioStage(st, banner) {
 }
 function stageCtl(st) {
   const on = isPlaying(st.id);
-  return `<div class="st-ctl"><button class="pp" data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}">${pIcon(st.id)}</button>${behindLive(st.id) && S.opt.backLive === 'btn' && S.opt.liveMark !== 'bar' ? backBtn() : ''}${S.opt.mini === 'pip' && floatMode() && !P.mini && P.id === st.id && P.status !== 'idle' ? `<button class="mini-b" data-mini="1">${SVG.pip}Mini player</button>` : ''}</div>`;
+  return `<div class="st-ctl"><button class="pp" data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}">${pIcon(st.id)}</button>${behindLive(st.id) && S.opt.backLive === 'btn' && S.opt.liveMark === 'dot' ? backBtn() : ''}${S.opt.mini === 'pip' && floatMode() && !P.mini && P.id === st.id && P.status !== 'idle' ? `<button class="mini-b" data-mini="1">${SVG.pip}Mini player</button>` : ''}</div>`;
 }
 function grid(stn = 'WXXI') {
   const t0 = Z(21), win = 120, sts = streamsFor(stn);
@@ -2346,8 +2363,17 @@ function floatPlayer(el) {
 // R10: while paused, the time behind live counts up
 setInterval(() => { if (!P.id || P.status !== 'stopped' || !P.pausedAt) return; const ms = behindMs(), t = bhTxt(ms), say = bhSay(ms), at = bhAt(ms) + '%';
   document.querySelectorAll('[data-bh]').forEach(e => e.textContent = t);
+  const w = bhWords(ms); document.querySelectorAll('[data-bhw]').forEach(e => e.textContent = w);
+  document.querySelectorAll('.golive.yt').forEach(e => e.setAttribute('aria-label', 'Skip ahead to live. ' + w));
   document.querySelectorAll('.golive.bh').forEach(e => e.setAttribute('aria-label', say + '. Go to live'));
   document.querySelectorAll('[data-lbar]').forEach(e => { e.setAttribute('aria-label', say); e.firstElementChild.style.width = at; e.children[1].style.left = at; }); }, 1000);
+// Mary's "Skip ahead to live" tooltip: the floating card and bottom player clip overflow, so theirs is drawn outside
+const ytTipEl = document.createElement('div'); ytTipEl.className = 'yt-tip yt-float'; ytTipEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(ytTipEl);
+const ytShow = (e) => { const b = e.target.closest && e.target.closest('#bp .golive.yt'); const tip = b && b.parentElement.querySelector('.yt-tip');
+  if (!tip) { ytTipEl.classList.remove('on'); return; }
+  ytTipEl.innerHTML = tip.innerHTML; const r = b.getBoundingClientRect(); ytTipEl.style.left = (r.left + r.width / 2) + 'px'; ytTipEl.style.top = (r.top - 8) + 'px'; ytTipEl.classList.add('on'); };
+document.addEventListener('mouseover', ytShow); document.addEventListener('focusin', ytShow);
+document.addEventListener('click', () => ytTipEl.classList.remove('on'), true);
 // VOD progress
 setInterval(() => { if (!VID.on || VID.kind !== 'vod' || !VID.playing) return; VID.pos = Math.min(VID.dur, VID.pos + 1);
   document.querySelectorAll('.up-time').forEach(e => e.textContent = `${mmss(VID.pos)} / ${mmss(VID.dur)}`);
@@ -2765,9 +2791,10 @@ const UPD_NOTE = { key:'upDet', title:'Floating player: getting to details', sub
   ['link','Stream name opens details','The stream name (WXXI CLASSICAL) is a text link that opens the schedule; no Details pill and no progress bar. The card gets quieter and the title gets more room.'] ],
   why:'Amy (Dec 4): the card is a lot to take in. Fewer controls make the title the clear first read. The trade-off is that a link styled in caps is easier to miss than a labelled button, so this one is worth a quick check with people. On every floating card the X now sits in the upper-right corner as a 12px icon with a 32px tap area, which frees the controls column for play/pause.' };
 const LM_NOTE = { key:'liveMark', title:'Behind live', sub:'R10 · play radio, pause, wait, then play again', opts:[
+  ['yt','LIVE with a gray dot (Mary, Dec 10)','While you’re behind, the LIVE badge in the floating player and the bottom player keeps its words, and its dot turns from a red dot to a gray ring. Hover or focus it for “Skip ahead to live” and how far behind you are, in words (“2 min behind”); press it to go to live. On the Live page there’s one LIVE at the end of the bar (no second badge above the title), and the playhead sits back from the end while you’re behind.',true],
   ['bar','LIVE −2:14 and a live bar','While you’re behind, the LIVE badge in the floating player and the bottom player reads LIVE −2:14 with a hollow dot, and the time counts up while you’re paused. In the Live TV player area, a bar shows where you are against the live edge, with the same LIVE −2:14 control at its right end. At the live edge it reads LIVE with a filled red dot. Press LIVE −2:14 to go to live.',true],
   ['dot','Gray dot only (R9)','The LIVE badge keeps its words and only its dot turns gray while you’re behind.'] ],
-  why:'Being behind live has to show in more than color (WCAG 1.4.1, Use of Color). A gray dot alone is easy to miss and can look the same as red to people with color blindness. Here three things change together: the time appears, the dot goes from filled to hollow, and the playhead moves off the end of the bar. It works like the LIVE button on video players people already know: it shows how far back you are and takes you to live when pressed. Screen readers hear “2 minutes 14 seconds behind live. Go to live.” The bar only shows position for now. Whether people can drag it to go back depends on how much of each stream the servers keep, a question for Matt Norton; the prototype assumes 30 minutes. With this option the Back to live note doesn’t apply.' };
+  why:'Being behind live has to show in more than color (WCAG 1.4.1, Use of Color). Mary (Dec 10): LIVE −2:14 is cluttered, people may not know what the time means, and the Live page ended up with two LIVE badges. Her version works like YouTube live streams: LIVE stays LIVE, the dot goes gray, and hovering it offers “Skip ahead to live.” To keep it from resting on color alone, the gray dot is a ring (a change of shape, not just color), and on the Live page the playhead also sits back from the end of the bar. The time behind is still there, in words, in the tooltip and for screen readers (“Skip ahead to live. 2 min behind”). Phones have no hover, so a tap goes straight to live, as on YouTube. The bar only shows position for now; whether people can drag it back depends on how much of each stream the servers keep (a question for Matt Norton). With LIVE with a gray dot or LIVE −2:14, the Back to live note doesn’t apply.' };
 const MINI_NOTE = { key:'mini', title:'Turning off the floating player', sub:'Dec 9 status · play radio on Live, then go to another page', opts:[
   ['setting','A switch in Site Settings','A “Keep listening in a mini player” switch on PBS.org’s Site Settings page, next to Autoplay. It starts on. When it’s off, radio plays only in the Live page’s player area; leaving the page stops it, and a short message says where to turn the mini player back on. Try it: Site Settings in the toolbar above.',true],
   ['pip','A Mini player button','Radio plays only on the Live page until you press Mini player next to Play. Then the floating player opens and follows you around the site. Leaving without pressing it stops the radio.'],
