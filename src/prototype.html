@@ -1242,6 +1242,56 @@ button.mm-i:hover{color:var(--pebble)}
 .golive:hover{border-color:var(--white);color:var(--white)}.golive:hover i{background:var(--red)}
 .golive.min{font-size:10px;padding:1px 7px 1px 6px;border-width:1.5px;gap:4px;text-transform:uppercase;border-radius:4px}
 .golive.min i{width:5px;height:5px}
+/* R10: behind live = hollow dot + time, not color alone */
+.golive.bh i{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.golive.bh:hover i{background:var(--red);box-shadow:none}
+.golive .bh-t{font-variant-numeric:tabular-nums;letter-spacing:0}
+.lbar{display:flex;align-items:center;gap:12px;max-width:420px;min-height:22px}
+.lbar-t{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(148,161,178,.4)}
+.lbar-f{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--fog)}
+.lbar-h{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--white);translate:-50% -50%;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+.lbar-f,.lbar-h{transition:width 1s linear,left 1s linear}
+.lbar.edge .lbar-h{background:var(--red)}
+.lbar .golive.min{font-size:11px;padding:3px 8px 3px 7px}
+.lbar .golive.min i{width:6px;height:6px}
+@media (prefers-reduced-motion: reduce){.lbar-f,.lbar-h{transition:none}}
+.mini-b{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--fog);border-radius:9999px;background:transparent;color:var(--fog);font:inherit;font-size:14px;font-weight:700;line-height:1;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.mini-b svg{width:18px;height:14px}
+.mini-b:hover{border-color:var(--white);color:var(--white)}
+.toast-a{background:none;border:0;padding:0;font:inherit;color:var(--pbs-blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* R10: PBS.org Site Settings (pbs.org/settings/site-settings) */
+.set{max-width:1180px;margin:0 auto;padding:24px var(--si) 120px;color:var(--white)}
+.set-tabs{display:flex;justify-content:center;gap:56px;margin-bottom:40px}
+.set-tab{font-size:13px;font-weight:600;color:var(--moon);padding-bottom:6px}
+.set-tab.cur{color:var(--white);font-weight:700;box-shadow:inset 0 -2px 0 var(--teal)}
+.set-prof{display:flex;align-items:center;gap:20px;margin-bottom:48px}
+.set-av{width:74px;height:74px;border-radius:50%;background:var(--coral);color:var(--midnight);display:grid;place-items:center;font-size:26px;font-weight:700}
+.set-prof b{display:block;font-size:18px;margin-bottom:6px}
+.set-prof div span{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:10px}
+.set-prof div span i{width:14px;height:14px;border-radius:50%;background:var(--light-blue);display:inline-block}
+.set-prof em{font-style:normal;font-size:14px;font-weight:700}
+.set-prefs{display:flex;gap:56px;flex-wrap:wrap}
+.set-p{width:260px;display:grid;gap:16px;align-content:start}
+.set-p h2{font-size:18px;font-weight:700;margin:0}
+.set-p p{font-size:13px;line-height:1.6;margin:0;color:var(--fog)}
+.set-p.soon,.set-p.soon p{color:var(--pebble)}
+.set-new{display:inline-block;vertical-align:3px;margin-left:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--yellow);color:var(--midnight);padding:2px 6px;border-radius:4px}
+.tg-row{display:flex;align-items:center;gap:10px}
+.tg{position:relative;width:60px;height:18px;border:0;border-radius:9999px;background:var(--pbs-blue);color:var(--white);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0;flex:none}
+.tg::before{content:'';position:absolute;top:2px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--light-blue);filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));transition:transform .2s ease-in}
+.tg[aria-checked="true"]::before{transform:translateX(21px)}
+.tg[aria-checked="false"]{background:var(--slate)}
+.tg[aria-checked="false"]::before{transform:translateX(-21px);background:var(--moon)}
+.tg span{position:relative;transition:opacity .1s ease-in .1s}
+.tg .tg-on{left:-14px}.tg .tg-off{left:12px;display:none}
+.tg[aria-checked="false"] .tg-on{display:none}.tg[aria-checked="false"] .tg-off{display:inline}
+.tg:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.tg-l{font-size:13px;font-weight:600;margin:0}
+@media (prefers-reduced-motion: reduce){.tg::before,.tg span{transition:none}}
+@container dev (max-width:767px){
+  .set{padding:16px 16px 80px}.set-tabs{gap:32px;margin-bottom:28px}.set-prof{margin-bottom:32px}.set-av{width:56px;height:56px;font-size:20px}
+  .set-prefs{flex-direction:column;gap:40px}.set-p{width:auto}
+}
 .bp-t .over .golive.min{font-size:9.5px;color:var(--bp-fg);border-color:var(--bp-fg)}
 .up .golive.min{font-size:8px}
 /* 4. Now Playing on Live TV: the playing channel card turns Medium Blue (like the playing cell), and the bars sit flush on its bottom edge, as in the PBS apps */
@@ -1331,6 +1381,7 @@ button.up-art:focus-visible{outline:2px solid var(--white);outline-offset:2px}
       <button data-page="home">PBS.org Home</button>
       <button data-page="livestream">PBS.org Live TV</button>
       <button data-page="station">Station site</button>
+      <button data-page="settings">Site Settings</button>
       <button data-page="lab">Logo lab</button>
     </div>
     <div class="seg pt-dev" role="group" aria-label="Device">
@@ -1368,6 +1419,7 @@ const IMG = {
   evBall:'{{img:ev-basketball.jpg}}', evCourt:'{{img:ev-court.jpg}}'
 };
 const SVG = {
+  pip:'<svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="7.5" width="7" height="5" rx="1" fill="currentColor"/></svg>',
   /* Floating Video Player icons (PBS.org library): back to the full player, fullscreen */
   upRet:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v2H6.4l6.3 6.3-1.4 1.4L5 6.4V11H3zM13 21v-2h6v-6h2v8z"/></svg>',
   upFs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-5.3 5.3-1.4-1.4L17.6 5H14zM3 14h2v3.6l5.3-5.3 1.4 1.4L6.4 19H10v2H3z"/></svg>',
@@ -1503,11 +1555,11 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'pill', homeTap:'live', liveFloat:'always', backLive:'live', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
-  scen:{ health:'live', sched:'normal', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'pill', homeTap:'live', liveFloat:'always', backLive:'live', liveMark:'bar', mini:'setting', miniOn:'on', autoplay:'on', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  scen:{ health:'live', sched:'none', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
-try { const saved = JSON.parse(localStorage.getItem('alsp-r9') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
+try { const saved = JSON.parse(localStorage.getItem('alsp') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
 // R8: on a real phone (or any window under 768px) the page is the phone layout. The Desktop/Mobile switch is hidden there,
 // so S.device follows the window; the switch's own choice is kept for wider windows.
 const PHONE = matchMedia('(max-width:767px)');
@@ -1536,9 +1588,9 @@ const VID = { on:false, kind:null, ch:null, playing:true, pos:0, dur:0, over:'',
 const floatMode = () => S.page === 'station' ? S.opt.stationPlayer === 'float' : S.opt.player === 'float';
 const V = { ch:'WXXI', playing:true };   // /livestream TV player
 let stageVisible = false, toastTimer = null;
-const save = () => { try { localStorage.setItem('alsp-r9', JSON.stringify({ opt:S.opt, scen:S.scen, device:userDev })); } catch (e) {} };
+const save = () => { try { localStorage.setItem('alsp', JSON.stringify({ opt:S.opt, scen:S.scen, device:userDev })); } catch (e) {} };
 
-const pageFromHash = () => ({ '#livestream':'livestream', '#station':'station', '#home':'home', '#lab':'lab' })[location.hash] || 'home';
+const pageFromHash = () => ({ '#livestream':'livestream', '#station':'station', '#home':'home', '#lab':'lab', '#settings':'settings' })[location.hash] || 'home';
 S.page = pageFromHash();
 const curStationNoop = 0;
 const streamsFor = (st) => (st === 'WXXI' ? RADIO.WXXI.slice(0, S.scen.streams) : RADIO.WTJX).map(SN);
@@ -1565,7 +1617,29 @@ const behindLive = (id) => P.id === id && ((P.status === 'stopped' && P.pausedAt
 // R9 (Mary, Dec 9): short = the floating card shows just "LIVE" (gray dot = behind live); the label still says Back to live
 const backBtn = (cls = '', short = false) => `<button class="golive ${cls}" data-golive="1" aria-label="Back to live${P.status === 'stopped' ? '' : ' (you’re behind the live broadcast)'}"><i aria-hidden="true"></i>${short ? 'Live' : 'Back to live'}</button>`;
 // where the LIVE badge sits in the players: it becomes the Back to live control once you've paused
-const liveOrBack = (st, min = true, short = false) => behindLive(st.id) ? backBtn('min', short) : liveBadge(min);
+const liveOrBack = (st, min = true, short = false) => behindLive(st.id) ? (S.opt.liveMark === 'bar' ? bhBtn(min) : backBtn('min', short)) : liveBadge(min);
+// R10: how far behind live you are. It grows while paused and holds while playing.
+const DVR = 30 * 60000;   // assumed rewind window for the marker; the real one depends on the stream
+const behindMs = () => P.status === 'stopped' && P.pausedAt ? (P.behind || 0) + (Date.now() - P.pausedAt) : (P.behind || 0);
+const bhTxt = (ms = behindMs()) => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = String(t % 60).padStart(2, '0'); return '−' + (h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`); };
+const bhSay = (ms = behindMs()) => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60, u = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  return [h && u(h, 'hour'), m && u(m, 'minute'), !h && (x || !m) && u(x, 'second')].filter(Boolean).join(' ') + ' behind live'; };
+const bhAt = (ms = behindMs()) => Math.max(0, 100 - Math.min(ms, DVR) / DVR * 100);
+// LIVE −2:14: a hollow dot plus the time behind, so being behind never rests on color alone. Pressing it goes to live.
+const bhBtn = (min = true) => `<button class="golive bh ${min ? 'min' : ''}" data-golive="1" aria-label="${bhSay()}. Go to live" title="Go to live"><i aria-hidden="true"></i>Live <span class="bh-t" data-bh>${bhTxt()}</span></button>`;
+// the stage's live bar: where you are against the live edge, with the LIVE control at its right end
+const liveBar = (st) => { const b = behindLive(st.id), ms = b ? behindMs() : 0, at = bhAt(ms);
+  return `<div class="lbar ${b ? '' : 'edge'}"><span class="lbar-t" role="img" aria-label="${b ? bhSay(ms) : 'Playing live'}" data-lbar><i class="lbar-f" style="width:${at}%"></i><b class="lbar-h" style="left:${at}%"></b></span>${b ? bhBtn(true) : liveBadge(true)}</div>`; };
+const showBar = (st) => S.opt.liveMark === 'bar' && P.id === st.id && ['playing', 'ad', 'connecting', 'reconnecting', 'stopped'].includes(P.status);
+// R10: the floating player is skipped when the Site Settings switch is off, or (PiP option) until you press Mini player
+const miniOff = () => (S.opt.mini === 'setting' && S.opt.miniOn === 'off') || (S.opt.mini === 'pip' && !P.mini);
+// radio has to have a control on screen (WCAG 2.2.2 / 1.4.2): without the floating player, it plays only where its player area is
+const ownsAudio = (st) => (S.page === 'livestream' && st.station === 'WXXI') || (S.page === 'station' && st.station === 'WTJX');
+function orphanCheck() {
+  if (!P.id || P.status === 'idle' || !floatMode() || !miniOff() || ownsAudio(byId(P.id))) return;
+  stopAudio(true);
+  toast(S.opt.mini === 'pip' ? 'Radio stopped. Press Mini player to keep listening as you browse.' : S.page === 'settings' ? 'Radio stopped. With the mini player off, radio plays only on the Live page.' : 'Radio stopped. The mini player is off in <button class="toast-a" data-page="settings">Site Settings</button>.');
+}
 const isErr = () => P.status === 'offline' || P.status === 'unsupported';
 const logoFor = (st, dark = true) => st.station === 'WXXI' ? IMG.wxxi : (dark ? IMG.wtjxMarkWhite : IMG.wtjxMark);
 const SHADES = {
@@ -1801,6 +1875,24 @@ function pageHome() {
     ${footer()}
   </div>`;
 }
+// R10: pbs.org/settings/site-settings, from the PBS.org design and dotorg-next (SiteSettingsPage, SettingsAutoplay, Toggle)
+function pageSettings() {
+  const tg = (key, label) => { const on = S.opt[key] !== 'off';
+    return `<div class="tg-row"><button class="tg" role="switch" aria-checked="${on}" aria-label="${label}" data-opt="${key}" data-val="${on ? 'off' : 'on'}"><span class="tg-on">On</span><span class="tg-off">Off</span></button><h3 class="tg-l">${label}</h3></div>`; };
+  return `<div class="site">${nav()}
+    <main class="set">
+      <div class="set-tabs"><span class="set-tab">Membership &amp; Passport</span><span class="set-tab cur" aria-current="page">Site Settings</span></div>
+      <h1 class="sr">Site Settings</h1>
+      <div class="set-prof"><span class="set-av" aria-hidden="true">AR</span><div><b>Alex Rivera</b><span><i aria-hidden="true"></i>WXXI Passport Member</span><em>Edit Account ›</em></div></div>
+      <div class="set-prefs">
+        <div class="set-p"><h2>Autoplay</h2><p>Change your preferences for the next video autoplaying while streaming on this site.</p>${tg('autoplay', 'Autoplay next video')}</div>
+        ${S.opt.mini === 'setting' ? `<div class="set-p"><h2>Live Radio<span class="set-new">New</span></h2><p>Keep live radio playing in a mini player while you browse PBS.org. When this is off, radio plays only on the Live page and stops when you leave it.</p>${tg('miniOn', 'Keep listening in a mini player')}</div>` : ''}
+        <div class="set-p soon"><h2>More Settings Coming Soon</h2><p>Come back soon to change even more preferences.</p></div>
+      </div>
+    </main>
+    ${footer()}
+  </div>`;
+}
 function footer() {
   return `<footer class="foot"><div><b>Our Sites</b><span>PBS KIDS</span><span>PBS LearningMedia</span><span>Parents</span></div><div><b>Learn More</b><span>PBS Foundation</span><span>About Us</span><span>Careers</span></div><div><b>Connect With Us</b><span>Newsletters</span><span>Help &amp; FAQ</span></div></footer>`;
 }
@@ -1836,10 +1928,10 @@ function audioStage(st, banner) {
     ${S.opt.imagery === 'scenery' && st.scenery ? field(st, 'scenery') : `<canvas id="viz" class="viz" data-c1="${c1}" data-c2="${c2}" aria-hidden="true"></canvas>`}
     <div class="st-art">${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, banner ? 26 : 54)}</div>
     <div class="st-info">
-      <span class="over">${liveBadge()}<span>${esc(st.name)}</span></span>
+      <span class="over">${showBar(st) && behindLive(st.id) ? '' : liveBadge()}<span>${esc(st.name)}</span></span>
       <h2 class="${Date.now() < P.swapUntil ? 'swap' : ''}">${title}</h2>
       <p class="sub">${sub}</p>
-      ${!banner && live && n.prog ? `<div class="st-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ''}
+      ${!banner && showBar(st) && (live || status === 'stopped') ? liveBar(st) : !banner && live && n.prog ? `<div class="st-prog" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ''}
       ${!banner && live && n.next ? `<p class="next">Up next: ${esc(n.next.t)} at ${fmtS(n.next.s, tz)}</p>` : ''}
       ${banner ? '' : stageCtl(st)}
     </div>
@@ -1848,7 +1940,7 @@ function audioStage(st, banner) {
 }
 function stageCtl(st) {
   const on = isPlaying(st.id);
-  return `<div class="st-ctl"><button class="pp" data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}">${pIcon(st.id)}</button>${behindLive(st.id) && S.opt.backLive === 'btn' ? backBtn() : ''}</div>`;
+  return `<div class="st-ctl"><button class="pp" data-play="${st.id}" aria-label="${on ? 'Pause' : 'Play'} ${esc(st.name)}">${pIcon(st.id)}</button>${behindLive(st.id) && S.opt.backLive === 'btn' && S.opt.liveMark !== 'bar' ? backBtn() : ''}${S.opt.mini === 'pip' && floatMode() && !P.mini && P.id === st.id && P.status !== 'idle' ? `<button class="mini-b" data-mini="1">${SVG.pip}Mini player</button>` : ''}</div>`;
 }
 function grid(stn = 'WXXI') {
   const t0 = Z(21), win = 120, sts = streamsFor(stn);
@@ -2234,7 +2326,7 @@ function floatPlayer(el) {
   if (VID.on) kind = vsrcVisible ? null : 'video';
   else if (audioOn) {
     const hide = stageVisible && audioActive() && ((S.page === 'livestream' && st.station === 'WXXI' && stageMode() && S.opt.liveFloat !== 'always') || (embedOn() && st.station === 'WTJX' && stageMode()) || (S.page === 'station' && S.opt.widget === 'below' && st.station === 'WTJX'));
-    kind = hide ? null : 'audio';
+    kind = hide || miniOff() ? null : 'audio';
   }
   if (!kind) { el.innerHTML = ''; UPS = { shown:false, kind:null }; setBarH(0); return; }
   let o = {};
@@ -2248,6 +2340,11 @@ function floatPlayer(el) {
   const sc = el.querySelector('.sch-scroll'), cu = sc && sc.querySelector('.cur'); if (sc && cu) sc.scrollTop = Math.max(0, cu.offsetTop - sc.offsetTop - 8);
   setBarH(S.device === 'mobile' && S.opt.mplayer === 'dock' ? card.querySelector('.up-body').offsetHeight : 0);
 }
+// R10: while paused, the time behind live counts up
+setInterval(() => { if (!P.id || P.status !== 'stopped' || !P.pausedAt) return; const ms = behindMs(), t = bhTxt(ms), say = bhSay(ms), at = bhAt(ms) + '%';
+  document.querySelectorAll('[data-bh]').forEach(e => e.textContent = t);
+  document.querySelectorAll('.golive.bh').forEach(e => e.setAttribute('aria-label', say + '. Go to live'));
+  document.querySelectorAll('[data-lbar]').forEach(e => { e.setAttribute('aria-label', say); e.firstElementChild.style.width = at; e.children[1].style.left = at; }); }, 1000);
 // VOD progress
 setInterval(() => { if (!VID.on || VID.kind !== 'vod' || !VID.playing) return; VID.pos = Math.min(VID.dur, VID.pos + 1);
   document.querySelectorAll('.up-time').forEach(e => e.textContent = `${mmss(VID.pos)} / ${mmss(VID.dur)}`);
@@ -2428,7 +2525,7 @@ function startAudio(id) {
   if (h === 'ad') { connectTimer = setTimeout(() => { if (P.id !== id) return; P.status = 'ad'; P.sim = true; render(); connectTimer = setTimeout(() => { if (P.id === id && P.status === 'ad') { P.status = 'connecting'; go(); } }, 6000); }, 900); return; }
   go();
 }
-function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null; P.status = 'idle'; P.expanded = false; P.drawer = false; P.behind = 0; P.pausedAt = 0; } else { P.status = 'stopped'; P.pausedAt = Date.now(); } render(); }
+function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null; P.status = 'idle'; P.expanded = false; P.drawer = false; P.behind = 0; P.pausedAt = 0; P.mini = false; } else { P.status = 'stopped'; P.pausedAt = Date.now(); } render(); }
 // R8: pausing a live stream works like the Live TV player: play picks up where you paused, and "Back to live" jumps to the live edge.
 function goLive() { if (!P.id) return; P.behind = 0; P.pausedAt = 0; startAudio(P.id); }
 function togglePlay(id, isSwitch) {
@@ -2664,6 +2761,16 @@ const UPD_NOTE = { key:'upDet', title:'Floating player: getting to details', sub
   ['pill','Details button (R7.2)','A labelled Details pill next to pause opens the schedule and the station’s other streams. A thin progress bar runs along the bottom.',true],
   ['link','Stream name opens details','The stream name (WXXI CLASSICAL) is a text link that opens the schedule; no Details pill and no progress bar. The card gets quieter and the title gets more room.'] ],
   why:'Amy (Dec 4): the card is a lot to take in. Fewer controls make the title the clear first read. The trade-off is that a link styled in caps is easier to miss than a labelled button, so this one is worth a quick check with people. On every floating card the X now sits in the upper-right corner as a 12px icon with a 32px tap area, which frees the controls column for play/pause.' };
+const LM_NOTE = { key:'liveMark', title:'Behind live', sub:'R10 · play radio, pause, wait, then play again', opts:[
+  ['bar','LIVE −2:14 and a live bar','While you’re behind, the LIVE badge in the floating player and the bottom player reads LIVE −2:14 with a hollow dot, and the time counts up while you’re paused. In the Live TV player area, a bar shows where you are against the live edge, with the same LIVE −2:14 control at its right end. At the live edge it reads LIVE with a filled red dot. Press LIVE −2:14 to go to live.',true],
+  ['dot','Gray dot only (R9)','The LIVE badge keeps its words and only its dot turns gray while you’re behind.'] ],
+  why:'Being behind live has to show in more than color (WCAG 1.4.1, Use of Color). A gray dot alone is easy to miss and can look the same as red to people with color blindness. Here three things change together: the time appears, the dot goes from filled to hollow, and the playhead moves off the end of the bar. It works like the LIVE button on video players people already know: it shows how far back you are and takes you to live when pressed. Screen readers hear “2 minutes 14 seconds behind live. Go to live.” The bar only shows position for now. Whether people can drag it to go back depends on how much of each stream the servers keep, a question for Matt Norton; the prototype assumes 30 minutes. With this option the Back to live note doesn’t apply.' };
+const MINI_NOTE = { key:'mini', title:'Turning off the floating player', sub:'Dec 9 status · play radio on Live, then go to another page', opts:[
+  ['setting','A switch in Site Settings','A “Keep listening in a mini player” switch on PBS.org’s Site Settings page, next to Autoplay. It starts on. When it’s off, radio plays only in the Live page’s player area; leaving the page stops it, and a short message says where to turn the mini player back on. Try it: Site Settings in the toolbar above.',true],
+  ['pip','A Mini player button','Radio plays only on the Live page until you press Mini player next to Play. Then the floating player opens and follows you around the site. Leaving without pressing it stops the radio.'],
+  ['auto','Always on (R7 to R9)','The floating player opens whenever radio plays and follows you as you browse. There’s no way to turn it off.'] ],
+  why:'Most people will want radio to keep playing as they browse, so the floating player starts on. The people who don’t want it turn it off once, in the place they already turn off Autoplay, and it’s stored the same way Autoplay is. A Mini player button would ask everyone to decide every time they listen, and people who miss it lose their radio when they change pages. In every option, radio never plays without a control on screen (WCAG 2.2.2, Pause, Stop, Hide): with no floating player, leaving the Live page stops the sound. This switch is for radio only; the video mini player doesn’t change.' };
+NOTES.settings = [MINI_NOTE];
 const BL_NOTE = { key:'backLive', title:'Back to live', sub:'Mary, Dec 9 · play radio, pause, then play again', opts:[
   ['live','LIVE only, in the floating and bottom players','No Back to live button in the Live TV player area. In the floating player and the bottom player, the LIVE badge stays a LIVE badge with a gray dot while you’re behind; tapping it jumps to the live edge.',true],
   ['btn','Back to live button (R8)','A Back to live button next to the controls in the Live TV player area, and BACK TO LIVE in place of the LIVE badge in the floating player and the bottom player.'] ],
@@ -2724,9 +2831,9 @@ function decCard(d) {
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;
 function renderNotes() {
   const box = document.getElementById('notesIn');
-  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, BL_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
+  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, LM_NOTE, ...(S.opt.liveMark === 'dot' ? [BL_NOTE] : []), MINI_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
   const seen = new Set();
-  box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams appear with their real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.' }[S.page]}</p>
+  box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams start without schedules, since the first version may ship without them; set Schedule data to Full under Scenarios to see real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.', settings:'PBS.org’s Site Settings page, with a new Live Radio switch next to Autoplay. Play radio on the Live page, come here and turn Keep listening in a mini player off, then try going to other pages.' }[S.page]}</p>
     ${(() => { const uniq = decs.filter(d => { if (seen.has(d.key)) return false; seen.add(d.key); return true; });
         if (ARCHIVE) return uniq.map(decCard).join('');
         const done = uniq.filter(isDecided);
@@ -2738,7 +2845,17 @@ function renderNotes() {
       <li><b>Modals.</b> The player stays under the dimmed overlay. Radio keeps playing; a minimized video pauses until the modal closes.</li>
       <li><b>Stacking order.</b> Modal, then cookie banner, then player, then promo badge, then the page. Consent is never under the player.</li>
       <li><b>One at a time.</b> Starting a video pauses radio; starting radio stops the video. The card swaps in place.</li></ol>
-      <p class="why">Motion: enters by rising 24px and fading in (280ms, decelerate). A video shrinks from the page into the card (360ms) and flies back when you scroll up. Closing fades and drops 16px (200ms, accelerate). Rising above a banner takes 300ms, in step with the banner. Swapping radio and video crossfades (200ms); expanding grows upward (280ms). With reduced motion, only fades (150ms).</p></section>` : ''}
+      <p class="why">Motion: enters by rising 24px and fading in (280ms, decelerate). A video shrinks from the page into the card (360ms) and flies back when you scroll up. Closing fades and drops 16px (200ms, accelerate). Rising above a banner takes 300ms, in step with the banner. Swapping radio and video crossfades (200ms); expanding grows upward (280ms). With reduced motion, only fades (150ms).</p></section>
+    <section class="dec rules"><h3>When the floating player shows up</h3><ol>
+      <li><b>Radio starts it.</b> It opens when radio starts anywhere: a home page tile, the Live row, the Live page, a station site. ${S.opt.liveFloat === 'always' ? 'On the Live page it shows along with the player area.' : 'On the Live page it waits until the player area scrolls off screen.'}</li>
+      <li><b>It follows you.</b> It stays from page to page while radio plays or is paused. Pressing X stops the radio and closes it.</li>
+      <li><b>Unless you turned it off.</b> ${S.opt.mini === 'setting' ? 'With Keep listening in a mini player off in Site Settings, it never opens.' : S.opt.mini === 'pip' ? 'It opens only after you press Mini player in the Live page’s player area.' : 'With the Always on option there’s no way to turn it off.'} Radio then plays only in the Live page’s player area.</li>
+      <li><b>Never sound without a control.</b> If radio would keep playing with no control on screen, it stops instead, with a message saying why.</li></ol>
+    <h3>Video and radio</h3><ol>
+      <li><b>One sound at a time.</b> Starting a live channel or a video pauses radio, and the floating player turns into the video player. Starting radio stops the video.</li>
+      <li><b>Paused radio stays where you left it.</b> Press play to pick up from there, behind live, with LIVE −2:14 on the badge. Press LIVE −2:14 to go to live.</li>
+      <li><b>Audio or video comes from the data.</b> Each live stream carries an audio or video flag (the flag Jeff needs for connected TV), so the players know to show station art and the live bar for audio and the picture for video.</li>
+      <li><b>The radio switch is for radio.</b> The video mini player keeps its own rules. Whether one switch should cover both is an open question.</li></ol></section>` : ''}
     <h4 class="n-h">Scenarios</h4>
     <p class="n-intro" style="margin-top:-6px">Scenarios change what the prototype pretends is happening. Pick one, then press play on a radio stream (a home page radio tile, a radio row on Live TV, or the station widget). Your choice stays until you change it or press “Use recommended.”</p>
     <section class="dec scen">
@@ -2772,7 +2889,7 @@ function render() {
   document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dev === S.device));
   document.getElementById('stage').classList.toggle('mobile', S.device === 'mobile');
   const notes = document.getElementById('notes'); notes.hidden = !S.notes; document.getElementById('notesBtn').setAttribute('aria-pressed', S.notes);
-  document.getElementById('page').innerHTML = S.page === 'home' ? pageHome() : S.page === 'livestream' ? pageLive() : S.page === 'lab' ? pageLab() : pageStation();
+  document.getElementById('page').innerHTML = S.page === 'home' ? pageHome() : S.page === 'livestream' ? pageLive() : S.page === 'lab' ? pageLab() : S.page === 'settings' ? pageSettings() : pageStation();
   vp.scrollTop = top;
   ['.tiles', '.grid-scroll', '.rcards'].forEach((s, i) => document.querySelectorAll('#page ' + s).forEach((el, j) => { if (keep[i][j]) el.scrollLeft = keep[i][j]; }));
   if (P.picker) positionPicker();
@@ -2797,7 +2914,7 @@ function observeHero() {
   io = new IntersectionObserver(es => { const v = es[0].intersectionRatio > 0.25; if (v !== stageVisible) { stageVisible = v; bottomPlayer(); } }, { root: document.getElementById('vp'), threshold:[0, .25, .5] });
   io.observe(h);
 }
-function setPage(p) { P.mmenu = false; if (p === 'livestream' && floatMode() && VID.on && VID.kind === 'live') { V.ch = VID.ch; V.playing = VID.playing; } if (p !== 'livestream' && VID.kind === 'live' && VID.on) { /* keeps playing in the floating player */ } document.querySelectorAll('#page .tiles,#page .grid-scroll,#page .rcards').forEach(el => el.scrollLeft = 0); S.page = p; P.picker = false; P.hdrPop = false; P.drawer = P.drawer && p === 'livestream'; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); document.getElementById('vp').scrollTop = 0; render(); }
+function setPage(p) { P.mmenu = false; if (p === 'livestream' && floatMode() && VID.on && VID.kind === 'live') { V.ch = VID.ch; V.playing = VID.playing; } if (p !== 'livestream' && VID.kind === 'live' && VID.on) { /* keeps playing in the floating player */ } document.querySelectorAll('#page .tiles,#page .grid-scroll,#page .rcards').forEach(el => el.scrollLeft = 0); S.page = p; P.picker = false; P.hdrPop = false; P.drawer = P.drawer && p === 'livestream'; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); document.getElementById('vp').scrollTop = 0; render(); orphanCheck(); }
 
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
@@ -2824,9 +2941,10 @@ document.addEventListener('click', (e) => {
     return render();
   }
   if (d.golive) return goLive();
+  if (d.mini) { P.mini = true; render(); toast('Radio keeps playing in the mini player as you browse'); return; }
   if (d.dev) { userDev = d.dev; applyPhone(); P.mmenu = false; save(); return render(); }
   if (t.id === 'notesBtn') { S.notes = !S.notes; return render(); }
-  if (d.opt) { S.opt[d.opt] = d.val; save(); if (d.opt === 'liveClick') P.drawer = d.val === 'drawer' && P.id && P.status !== 'idle'; return render(); }
+  if (d.opt) { S.opt[d.opt] = d.val; save(); if (d.opt === 'liveClick') P.drawer = d.val === 'drawer' && P.id && P.status !== 'idle'; render(); if (d.opt === 'miniOn' || d.opt === 'mini') orphanCheck(); return; }
   if (d.shiftdemo) { if (!P.id || !isPlaying(P.id)) { toast('Start a stream with a schedule first'); return; } if (P.shift) { P.shift = 0; } else { const n = nowOf(byId(P.id)); if (!n.next) { toast('This stream has no next program listed'); return; } P.shift = n.next.s - NOW + 60000; } P.swapUntil = Date.now() + 900; return render(); }
   if (d.scen) { S.scen[d.scen] = d.scen === 'streams' ? +d.val : d.val; if (d.scen === 'banners') P.cookieX = P.promoX = false; if (d.scen === 'pops') P.popX = false; save(); if (P.id && !streamsFor(byId(P.id).station).some(s => s.id === P.id)) stopAudio(true); return render(); }
   if (d.reset) { S.opt = JSON.parse(JSON.stringify(DEF.opt)); S.scen = { ...DEF.scen }; save(); return render(); }
@@ -2850,7 +2968,7 @@ document.addEventListener('click', (e) => {
   if (d.mute) { P.vol = P.vol ? 0 : (P.lastVol || 0.8); if (P.vol) P.lastVol = P.vol; audC.volume = audP.volume = P.vol; return bottomPlayer(); }
   if (d.wsel) { const cur = d.wsel; if (P.id && byId(P.id).station === 'WTJX' && isPlaying(P.id)) startAudio(cur); else { P.id = cur; P.status = 'idle'; render(); } return; }
   // R8.1 (Iko, Dec 4): a radio tile on the PBS.org home page opens the Live page and plays there (a tile for a stream that's already on just goes to the Live page)
-  if (d.play && S.page === 'home' && S.opt.homeTap === 'live' && t.classList.contains('tile')) { e.preventDefault(); setPage('livestream'); if (!isPlaying(d.play)) togglePlay(d.play); return; }
+  if (d.play && S.page === 'home' && (S.opt.homeTap === 'live' || (floatMode() && miniOff())) && t.classList.contains('tile')) { e.preventDefault(); setPage('livestream'); if (!isPlaying(d.play)) togglePlay(d.play); return; }
   if (d.play) { e.preventDefault(); return togglePlay(d.play, !!d.switch); }
   if (d.expand) { if (e.target.closest('[data-play],[data-closebar],[data-mute],input')) return; P.expanded = !P.expanded; return bottomPlayer(); }
   if (d.closebar) { stopAudio(true); return; }

@@ -2,6 +2,17 @@
 
 Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round are not deleted: add `?archive` to the URL (for example `index.html?archive#home`) to see them again in the notes panel, marked “Retired in R2”.
 
+## R10 (Dec 10, 2026)
+
+Built on R8.1 plus Mary's R9. From the Dec 9 status update:
+- Behind live without relying on color: while you're behind, the LIVE badge in the floating player and the bottom player reads LIVE −2:14, with a hollow dot in place of the filled one. The time counts up while you're paused. Press it to go to live. Screen readers hear "2 minutes 14 seconds behind live. Go to live." Mary's gray dot stays as an option.
+- Live bar: in the Live TV player area, a bar like the one on video players shows where you are against the live edge, with the LIVE control at its right end. It only shows position for now; dragging to go back depends on how much of each stream the servers keep. The prototype assumes 30 minutes.
+- Turning off the floating player: a new Site Settings page, modeled on PBS.org's (pbs.org/settings/site-settings), adds a Live Radio switch, "Keep listening in a mini player", next to Autoplay. It starts on. When it's off, radio plays only on the Live page, and leaving the page stops it with a short message. A Mini player button, like the one on YouTube, is the other option; always on (R7 to R9) is the third.
+- Radio never plays without a control on screen. If the floating player is off and you leave the Live page, the sound stops. With the floating player off, a radio tile on the home page goes to the Live page.
+- Written rules in the notes: when the floating player shows up, and how video and radio share it.
+- No schedules by default: the first version may ship without radio schedules, so the prototype starts with Schedule data set to None. Set it to Full under Scenarios to see schedules.
+- The preview remembers choices under the main key again (Mary's R9 preview used its own).
+
 ## R9 (Mary, in progress, Dec 9, 2026)
 
 Mary's round, built on R8.1. It lives on the `r9-mary` branch and is previewed at https://ikopbs.github.io/audiolivestream/r9/ while the main link stays on R8.1.
