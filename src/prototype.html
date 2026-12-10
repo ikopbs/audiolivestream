@@ -1571,8 +1571,11 @@ if (!['card', 'embed', 'header', 'below'].includes(S.opt.widget)) S.opt.widget =
 // R2 (Nov 19 review): options that were not kept. They stay in the code and come back with ?archive in the URL.
 const ARCHIVE = /(^|[?&#])archive\b/.test(location.search + '&' + location.hash.slice(1));
 const RETIRED = { homeTile:['B','C'], navLive:['radio','tv','live'], av:['ask','end'], bar:['B','C','D'], marquee:['loop','off'], panelBg:['navy'],
-  imagery:['art','scenery'], label:['full'], color:['station','genre'], logoSize:['box','height'], logoPad:['delivered'], logoVariant:['white','wcob'],
-  vizAccent:['purple','yellow'], livePlace:['section','grid'], liveClick:['banner','bar','drawer'], theme:['brand'], badge:['radio','dot'], art:['mesh'] };
+  imagery:['art','scenery'], color:['station','genre'], logoSize:['box','height'], logoPad:['delivered'], logoVariant:['white','wcob'],
+  vizAccent:['purple','yellow'], livePlace:['section','grid'], liveClick:['banner','bar','drawer'], theme:['brand'], badge:['radio','dot'], art:['mesh','liquid','plain'],
+  // R10 cleanup (Iko, Dec 10)
+  player:['bar'], upAudio:['video','none'], upDet:['link'], mplayer:['dock'], homeTap:['here'], liveFloat:['away'],
+  npHome:['replace'], npStyle:['badge'], mbar:['full','mini'], banner:['yield','none'], label:['full','logo'], viz:['rings','wave','still'] };
 const isRetired = (k, v) => (RETIRED[k] || []).includes(v);
 if (S.opt.livePlace === 'rows') S.opt.livePlace = 'cells';
 if (!ARCHIVE) for (const k of Object.keys(RETIRED)) if (isRetired(k, S.opt[k])) S.opt[k] = DEF.opt[k];
@@ -2813,7 +2816,7 @@ const PLAYER_NOTE = { key:'bar', title:'Bottom player', sub:'Persists across pag
   why:'People already use the PBS video player, so the same icons in the same places mean nothing new to learn. There’s no seek bar: live radio can’t be scrubbed, and pause means stop and rejoin live.' };
 
 // Decided items read as notes, not options: no letters, badges or buttons.
-const DECIDED_IN = { navLive:'R7 · Dec 3 (Mary’s suggestion)', badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20' };
+const DECIDED_IN = { ...Object.fromEntries(['player','upAudio','upDet','mplayer','homeTap','liveFloat','art','npHome','npStyle','mbar','banner','label','viz'].map(k => [k, 'R10 · Dec 10 (Iko)'])), navLive:'R7 · Dec 3 (Mary’s suggestion)', badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20' };
 const isDecided = (d) => d.opts.filter(o => !isRetired(d.key, o[0])).length === 1;
 function decNote(d) {
   const o = d.opts.find(x => !isRetired(d.key, x[0]));
@@ -2825,7 +2828,7 @@ function decCard(d) {
   if (decided && !ARCHIVE) return '';   // R3: only open choices are listed; decisions are in CHANGELOG.md and ?archive
   const btn = (x, extra) => `<button class="opt ${extra}" data-opt="${d.key}" data-val="${x.o[0]}" aria-pressed="${S.opt[d.key] === x.o[0]}"><span class="k">${x.k}</span><span><b>${x.o[1]}${x.o[3] && !decided && !x.ret ? '<span class="rec">Recommended</span>' : ''}</b>${x.o[2] ? `<span>${x.o[2]}</span>` : ''}</span></button>`;
   return `<section class="dec"><h3>${d.title}${decided ? '<span class="dec-tag">Decided</span>' : d.sub ? `<small>${d.sub}</small>` : ''}</h3>
-    <div class="opts">${live.map(x => btn(x, decided ? 'decided' : '')).join('')}${ARCHIVE && ret.length ? `<p class="n-ret">Retired in R2</p>${ret.map(x => btn(x, 'retired')).join('')}` : ''}</div>
+    <div class="opts">${live.map(x => btn(x, decided ? 'decided' : '')).join('')}${ARCHIVE && ret.length ? `<p class="n-ret">Retired</p>${ret.map(x => btn(x, 'retired')).join('')}` : ''}</div>
     ${d.why ? `<p class="why">${d.why}</p>` : ''}</section>`;
 }
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;

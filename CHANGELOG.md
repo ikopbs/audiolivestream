@@ -12,6 +12,7 @@ Built on R8.1 plus Mary's R9. From the Dec 9 status update:
 - Written rules in the notes: when the floating player shows up, and how video and radio share it.
 - No schedules by default: the first version may ship without radio schedules, so the prototype starts with Schedule data set to None. Set it to Full under Scenarios to see schedules.
 - The preview remembers choices under the main key again (Mary's R9 preview used its own).
+- Options cleanup (Iko, Dec 10): settled Player on PBS.org (floating player), Floating player for radio (square logo tile), Getting to details (Details button), Floating player on phones (small card), Radio tile on the home page (opens Live and plays), Floating player on the Live page (stays open), Art behind radio cards (broadcast rings), Now Playing on home page cards (badge above the title), Now playing on Live TV (animated bars), Bottom player on phones (two lines), Cookie and promo banners (banners above the player; moot now that the floating player is the default), Stream name in the logo tile (short label) and Animation in the radio player area (ambient color drift). They moved to Design decisions; the other options are under `?archive`. Still open: Behind live and Turning off the floating player.
 
 ## R9 (Mary, in progress, Dec 9, 2026)
 
