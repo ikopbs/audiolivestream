@@ -2399,7 +2399,7 @@ function upHTML(kind, st, o) {
 }
 function floatPlayer(el) {
   const st = P.id ? byId(P.id) : null;
-  const audioOn = st && P.status !== 'idle';
+  const audioOn = st && P.status !== 'idle' && !P.closed;
   let kind = null;
   if (VID.on) kind = vsrcVisible ? null : 'video';
   else if (audioOn) {
@@ -2604,7 +2604,7 @@ function stopAudioEl() {
 function startAudio(id) {
   const st = byId(id);
   stopAudioEl();
-  P.id = id; P.status = 'connecting'; P.sim = false; P.pausedBy = null; P.shift = 0;
+  P.id = id; P.status = 'connecting'; P.sim = false; P.pausedBy = null; P.shift = 0; P.closed = false;
   render();
   const h = S.scen.health;
   const ok = (sim) => {
@@ -2635,7 +2635,9 @@ function startAudio(id) {
   go();
 }
 let miniTipT = null;
-function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null; P.status = 'idle'; P.expanded = false; P.drawer = false; P.behind = 0; P.pausedAt = 0; P.mini = false; P.miniTip = false; } else { P.status = 'stopped'; P.pausedAt = Date.now(); } render(); }
+const keepsStage = () => { const st = P.id && byId(P.id); return !!st && S.page === 'livestream' && st.station === 'WXXI' && stageMode(); };
+function closeToStage() { stopAudioEl(); clearTimeout(miniTipT); Object.assign(P, { shift:0, status:'stopped', behind:0, pausedAt:0, closed:true, mini:false, miniTip:false }); render(); }
+function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null; P.status = 'idle'; P.closed = false; P.expanded = false; P.drawer = false; P.behind = 0; P.pausedAt = 0; P.mini = false; P.miniTip = false; } else { P.status = 'stopped'; P.pausedAt = Date.now(); } render(); }
 // R8: pausing a live stream works like the Live TV player: play picks up where you paused, and "Back to live" jumps to the live edge.
 function goLive() { if (!P.id) return; P.behind = 0; P.pausedAt = 0; startAudio(P.id); }
 function togglePlay(id, isSwitch) {
@@ -2960,7 +2962,7 @@ function renderNotes() {
       <p class="why">Motion: enters by rising 24px and fading in (280ms, decelerate). A video shrinks from the page into the card (360ms) and flies back when you scroll up. Closing fades and drops 16px (200ms, accelerate). Rising above a banner takes 300ms, in step with the banner. Swapping radio and video crossfades (200ms); expanding grows upward (280ms). With reduced motion, only fades (150ms).</p></section>
     <section class="dec rules"><h3>When the floating player shows up</h3><ol>
       <li><b>Radio starts it.</b> It opens when radio starts anywhere: a home page tile, the Live row, the Live page, a station site. ${S.opt.liveFloat === 'always' ? 'On the Live page it shows along with the player area.' : `On the Live page it waits until the player area is out of view${S.opt.mini === 'pip' ? ', unless you press Mini player' : ''}.`}</li>
-      <li><b>It follows you.</b> It stays from page to page while radio plays or is paused. ${S.opt.upDet === 'live' ? 'Clicking the card opens the stream on the Live page. ' : ''}Pressing X stops the radio and closes it.</li>
+      <li><b>It follows you.</b> It stays from page to page while radio plays or is paused. ${S.opt.upDet === 'live' ? 'Clicking the card opens the stream on the Live page. ' : ''}Pressing X stops the radio and closes it. On the Live page the player area keeps that stream, stopped, with Play ready to pick up from live; it doesn’t switch back to Live TV.</li>
       <li><b>Unless you turned it off.</b> ${S.opt.mini === 'setting' ? 'With Keep listening in a mini player off in Site Settings, it never opens.' : S.opt.mini === 'pip' ? 'It opens only after you press Mini player in the Live page’s player area.' : 'With the Always on option there’s no way to turn it off.'} Radio then plays only in the Live page’s player area.</li>
       <li><b>Never sound without a control.</b> If radio would keep playing with no control on screen, it stops instead, with a message saying why.</li></ol>
     <h3>Video and radio</h3><ol>
@@ -3026,7 +3028,7 @@ function observeHero() {
   io = new IntersectionObserver(es => { const v = es[0].intersectionRatio > 0.25; if (v !== stageVisible) { stageVisible = v; bottomPlayer(); } }, { root: document.getElementById('vp'), threshold:[0, .25, .5] });
   io.observe(h);
 }
-function setPage(p) { P.mmenu = false; if (p === 'livestream' && floatMode() && VID.on && VID.kind === 'live') { V.ch = VID.ch; V.playing = VID.playing; } if (p !== 'livestream' && VID.kind === 'live' && VID.on) { /* keeps playing in the floating player */ } document.querySelectorAll('#page .tiles,#page .grid-scroll,#page .rcards').forEach(el => el.scrollLeft = 0); S.page = p; P.picker = false; P.hdrPop = false; P.drawer = P.drawer && p === 'livestream'; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); document.getElementById('vp').scrollTop = 0; render(); orphanCheck(); }
+function setPage(p) { P.mmenu = false; if (P.closed && p !== 'livestream') Object.assign(P, { id:null, status:'idle', closed:false }); if (p === 'livestream' && floatMode() && VID.on && VID.kind === 'live') { V.ch = VID.ch; V.playing = VID.playing; } if (p !== 'livestream' && VID.kind === 'live' && VID.on) { /* keeps playing in the floating player */ } document.querySelectorAll('#page .tiles,#page .grid-scroll,#page .rcards').forEach(el => el.scrollLeft = 0); S.page = p; P.picker = false; P.hdrPop = false; P.drawer = P.drawer && p === 'livestream'; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); document.getElementById('vp').scrollTop = 0; render(); orphanCheck(); }
 
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
@@ -3068,7 +3070,8 @@ document.addEventListener('click', (e) => {
   if (d.mmenu) { P.mmenu = !P.mmenu; return render(); }
   if (d.ckx) { P.cookieX = true; return renderBanners(); }
   if (d.popx) { P.popX = true; if (VID.pausedByModal) { VID.playing = true; VID.pausedByModal = false; } renderBanners(); return bottomPlayer(); }
-  if (d.upclose) { return upExit(() => { P.expanded = false; if (VID.on) { closeVid(); } else { stopAudio(true); } }); }
+  // R10 (Mary, Dec 10): on the Live page, closing the floating player stops the radio but leaves the player area on that stream (stopped, ready to play from live) instead of swapping back to Live TV.
+  if (d.upclose) { return upExit(() => { P.expanded = false; if (VID.on) { closeVid(); } else if (keepsStage()) { closeToStage(); } else { stopAudio(true); } }); }
   if (d.vidpp) { VID.playing = !VID.playing; if (VID.kind === 'live') V.playing = VID.playing; return render(); }
   if (d.uplive) { e.preventDefault(); return goStream(d.uplive); }
   if (d.upret) { const k = VID.on ? VID.kind : 'audio'; P.expanded = false; setPage(k === 'vod' ? 'home' : 'livestream'); if (k === 'live') { V.playing = true; } return; }
