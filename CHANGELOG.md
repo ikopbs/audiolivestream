@@ -2,6 +2,11 @@
 
 Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round are not deleted: add `?archive` to the URL (for example `index.html?archive#home`) to see them again in the notes panel, marked “Retired in R2”.
 
+## R10.1 (Dec 11, 2026)
+
+- Floating player look (desktop): the five directions from the Figma sprint board are a new option in the notes panel. B, play on the logo (recommended, now the default); C, slim row; D, pill with no logo; D2, D as a rounded row; E, ultra-mini with what's playing in a card above it on hover or keyboard focus (Esc hides it). A keeps the R10 card. Every look keeps the R10 rules: the card opens the Live page, and Live is the way back to live when you're behind. In B, D, D2 and E "Live" is plain text with a coral dot; while you're behind the dot becomes a gray ring and "Live" gets an outline, so it reads as a button, without moving anything. The phone card stays as it was.
+- Icons from the PBS.org library: Close, Play, Pause, Menu, Search, Caret-down, the tile arrows, Shows, My Station, My List, Shop, Fullscreen and Picture in Picture now use the library's own glyphs instead of hand-drawn copies (there were three different X's). The headphones on the LIVE badge and "Back to the full player" stay custom; the library has no icon for either.
+
 ## R10 (Dec 10, 2026)
 
 Built on R8.1 plus Mary's R9. From the Dec 9 status update:
