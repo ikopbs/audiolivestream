@@ -2342,7 +2342,7 @@ function syncVid() {
   else if (VID.kind === 'live') VID.on = false;
 }
 function startVod() {
-  if (P.id && ['playing', 'connecting'].includes(P.status)) { stopAudioEl(); P.status = 'paused-video'; toast(`${esc(byId(P.id).name)} paused while video plays`); }
+  if (P.id && ['playing', 'connecting'].includes(P.status)) { stopAudioEl(); P.status = 'paused-video'; }   // Iko (Dec 11): no toast; the swap in the card says it
   V.playing = false;
   Object.assign(VID, { on:true, kind:'vod', ch:null, playing:true, pos:0, dur:54 * 60, over:'Crime and Punishment in America', title:'“A House of Repentance” (Beginnings - 1880)', sub:'S1 Ep1 | 54min', img:IMG.lwxxi });
   render();
@@ -2813,7 +2813,7 @@ function startVideo(chId, label, navigateTo) {
   if (!audioOn) { if (chId === 'vod') { toast('Video would start here (outside this prototype)'); return; } go(); return; }
   const name = byId(P.id).name;
   const apply = () => {
-    if (S.opt.av === 'pause') { stopAudioEl(); P.status = 'paused-video'; P.pausedBy = chId; toast(`${name} paused while video plays`); }
+    if (S.opt.av === 'pause') { stopAudioEl(); P.status = 'paused-video'; P.pausedBy = chId; }
     else { stopAudio(true); toast(`Stopped ${name}`); }
     if (chId === 'vod') { render(); return; }
     go();
