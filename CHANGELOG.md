@@ -8,6 +8,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 - Clicking the floating player goes to the top of the Live page, where the player area shows the stream, instead of scrolling to the stream's row (Iko and Mary, Dec 11).
 - Behind live looks the same for TV and radio (Mary, Dec 11): the dot turns gray and stays filled, as on the Live TV player, instead of becoming a ring. So it doesn’t rest on color alone, the LIVE badge dims with it.
 - "Mini player is on" uses the design system's toast (My List Modal, Toast type): translucent Midnight with a blur, white text, and the white Close X from the modal type. It's one line of copy now.
+- Autoplay doesn't open the floating player (Iko, Dec 11): the Live TV player on the Live page still starts on its own, but if you haven't played anything, leaving the page or scrolling past it no longer opens a floating video player. Only a channel or video you start yourself follows you. Added to the written rules.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
