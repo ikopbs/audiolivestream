@@ -16,6 +16,9 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 - Phones, "Mini player is on": it could end up on top of the mini player when the cookie banner appeared or the phone's toolbar changed height. It's now anchored to the card, so it stays 14px above it.
 - Phones, floating card: a long stream name scrolls once, after the title, like the title does, instead of only being cut off.
 - Notes panel: the Sound chip is gone. Each option's "Why" rationale and the two rules boxes ("How the floating player avoids other popups", "When the floating player shows up") start collapsed; what you open stays open.
+- Turning off the floating player: Always on (R7 to R9) is retired (in ?archive), leaving the Site Settings switch and the Mini player button.
+- Notes panel: the "Real data: …" footer is gone.
+- Notes panel (Mary, Dec 11): each option's description is hidden behind a "Details" toggle, like "Why", so a note shows just the option names until you open it. What you open stays open.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
