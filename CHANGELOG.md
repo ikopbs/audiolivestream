@@ -4,7 +4,14 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 
 ## R10.1 (Dec 11, 2026)
 
-- Floating player look (desktop): the five directions from the Figma sprint board are a new option in the notes panel. B, play on the logo; C, slim row (Iko's recommendation, now the default); D, pill with no logo; D2, D as a rounded row; E, ultra-mini with what's playing in a card above it on hover or keyboard focus (Esc hides it). A keeps the R10 card. Every look keeps the R10 rules: the card opens the Live page, and Live is the way back to live when you're behind. In B, D, D2 and E "Live" is plain text with a coral dot; while you're behind the dot becomes a gray ring and "Live" gets an outline, so it reads as a button, without moving anything. The phone card stays as it was.
+- Floating player look (desktop): after the Figma sprint board, two looks stay (Iko, Dec 11). C, slim row, is the recommendation and the default; E is the ultra-mini pill, with what's playing in a card above it on hover or keyboard focus (Esc hides it), and that card now shows the whole title. A, B, D and D2 are under ?archive. Both keep the R10 rules: Live is the way back to live when you're behind. Long station names and titles scroll once, and again when you point at the card, so people can tell what they're hearing. The phone card stays as it was.
+- Clicking the floating player goes to the top of the Live page, where the player area shows the stream, instead of scrolling to the stream's row (Iko and Mary, Dec 11).
+- Behind live looks the same for TV and radio (Mary, Dec 11): the dot turns gray and stays filled, as on the Live TV player, instead of becoming a ring. So it doesn’t rest on color alone, the LIVE badge dims with it.
+- "Mini player is on" uses the design system's toast (My List Modal, Toast type): translucent Midnight with a blur, white text, and the white Close X from the modal type. It's one line of copy now.
+- Autoplay doesn't open the floating player (Iko, Dec 11): the Live TV player on the Live page still starts on its own, but if you haven't played anything, leaving the page or scrolling past it no longer opens a floating video player. Only a channel or video you start yourself follows you. Added to the written rules.
+- Mini player icon: the small box sits in the lower right.
+- Row height on Live TV: Compact rows is the recommendation and the default.
+- No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
 - Icons from the PBS.org library: Close, Play, Pause, Menu, Search, Caret-down, the tile arrows, Shows, My Station, My List, Shop, Fullscreen and Picture in Picture now use the library's own glyphs instead of hand-drawn copies (there were three different X's). The headphones on the LIVE badge and "Back to the full player" stay custom; the library has no icon for either.
 
 ## R10 (Dec 10, 2026)
