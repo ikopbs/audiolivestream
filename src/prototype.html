@@ -3073,7 +3073,7 @@ function decCard(d) {
   const live = all.filter(x => !x.ret), ret = all.filter(x => x.ret), decided = live.length === 1;
   if (decided && !ARCHIVE) return '';   // R3: only open choices are listed; decisions are in CHANGELOG.md and ?archive
   const btn = (x, extra) => `<button class="opt ${extra}" data-opt="${d.key}" data-val="${x.o[0]}" aria-pressed="${S.opt[d.key] === x.o[0]}"><span class="k">${x.k}</span><span><b>${x.o[1]}${x.o[3] && !decided && !x.ret ? '<span class="rec">Recommended</span>' : ''}</b>${x.o[2] ? `<span>${x.o[2]}</span>` : ''}</span></button>`;
-  return `<section class="dec"><h3>${d.title}${decided ? '<span class="dec-tag">Decided</span>' : d.sub ? `<small>${d.sub}</small>` : ''}</h3>
+  return `<section class="dec"><h3>${d.title}${decided ? '<span class="dec-tag">Decided</span>' : ''}</h3>
     <div class="opts">${live.map(x => btn(x, decided ? 'decided' : '')).join('')}${ARCHIVE && ret.length ? `<p class="n-ret">Retired</p>${ret.map(x => btn(x, 'retired')).join('')}` : ''}</div>
     ${d.why ? `<details class="why-d" data-open-k="why-${d.key}" ${OPEN.has('why-' + d.key) ? 'open' : ''}><summary>Why</summary><p class="why">${d.why}</p></details>` : ''}</section>`;
 }
