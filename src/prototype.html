@@ -1068,6 +1068,11 @@ button.mm-i:hover{color:var(--pebble)}
 .promo b{margin-right:6px}
 .promo-x{position:absolute;right:14px;top:50%;translate:0 -50%;width:20px;height:20px;border:0;background:none;padding:0;cursor:pointer;color:var(--midnight)}
 .promo-x svg{width:14px;height:14px;fill:currentColor}
+.promo-m{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:16px 44px;background:var(--yellow);color:var(--midnight);font-size:14px;line-height:1.4;text-align:center}
+.promo-m b{margin-right:4px}
+.promo-m .promo-cta{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--midnight)}
+.promo-m .promo-cta svg{height:.8em;width:auto;fill:currentColor}
+.promo-m .promo-x{top:10px;right:16px;translate:none;width:24px;height:24px;display:grid;place-items:center}
 @container dev (max-width:767px){.ck{flex-direction:column;align-items:stretch;gap:12px;padding:16px;font-size:13px}.ck-b{justify-content:flex-end;flex-wrap:wrap}}
 /* R6.1: radio channel column: center every line of the lockup, like the TV logos above (logo was left-aligned, text centered) */
 .ch-btn .lockup{align-items:center;text-align:center}
@@ -1390,6 +1395,14 @@ button.mm-i:hover{color:var(--pebble)}
 .up.ul .ul-stn{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .up.ul .ul-t .mq-in,.up.ul .ul-stn .mq-in{font:inherit;color:inherit;white-space:nowrap}
 .up.ul-e .ul-stn{max-width:200px}
+/* phones: the LIVE chip on the card is 35x15, too small to tap; grow its hit area (not its look) to about 47x43 */
+#bp .up.m-card .up-meta,#bp .up.m-card .over{min-width:0}
+#bp .up.m-card .over{overflow:visible}
+#bp .up.m-card .over>span.ytw{overflow:visible;flex:none}   /* the LIVE chip keeps its size; before, “Live” was cut to “LIV” while behind */
+#bp .up.m-card .over>span:not(.ytw){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bp .up.m-card .up-meta>.mq{max-width:100%}
+#bp .up.m-card .golive.min{position:relative}
+#bp .up.m-card .golive.min::after{content:'';position:absolute;inset:-14px -6px}
 #bp .up.ul .ul-meta{min-width:0;flex:1 1 auto}
 #bp .up.ul .ul-over{min-width:0;max-width:100%}   /* a long station name scrolls inside the card instead of pushing past play */
 .up.ul-c .ul-stn,.up.ul-d .ul-stn,.up.ul-d2 .ul-stn{color:var(--pebble)}
@@ -1938,8 +1951,10 @@ function nav() {
     <div class="nav-m"><span class="nvm-div" aria-hidden="true"></span><span class="nvm-stn"><img src="${IMG.wxxi}" alt="WXXI">${SVG.caretD}</span>
       <span class="nvm-ic nvm-s">${SVG.search}</span><button class="nvm-ic" data-mmenu="1" aria-expanded="${P.mmenu}" aria-label="${P.mmenu ? 'Close menu' : 'Menu'}">${P.mmenu ? SVG.xm : SVG.burger}</button></div></div>
     ${S.page === 'home' ? '<div class="subnav"><span>Featured</span><span>Drama</span><span>Mystery</span><span>Documentaries &amp; Indie Films</span><span>History</span><span>News &amp; Public Affairs</span><span>Science &amp; Nature</span><span>Food</span></div>' : ''}
-  </nav>`;
+  </nav>${promoBand()}`;
 }
+// dotorg-next PromoBadge below 768px: a full-width band at the top of the page (headline over the link, X top right), not the bottom tab
+const promoBand = () => S.device === 'mobile' && ['promo','both'].includes(S.scen.banners) && !P.promoX ? `<div class="promo-m" role="region" aria-label="Promotion"><span><b>PBS Shop</b> Gifts for every fan</span><a class="promo-cta">Shop Now ${SVG.next}</a><button class="promo-x" data-promox="1" aria-label="Dismiss">${SVG.xm}</button></div>` : '';
 
 function tvTile(ch) {
   const l = curL(ch);
@@ -3091,7 +3106,7 @@ function renderNotes() {
       ${scenRow('Live events', 'events', [['off','None'],['on','Live + upcoming']])}
       <p class="scen-h">${S.scen.events === 'on' ? 'A live event and an upcoming one, above the Live TV row on the home page and above the schedule on Live TV. The events are samples from the PBS.org Live TV designs.' : 'WXXI has no live events today. Turn this on to see a station with live events, live TV and live radio.'}</p>
       ${scenRow('Bottom banners', 'banners', [['none','None'],['cookie','Cookie'],['promo','Promo'],['both','Both']])}
-      <p class="scen-h">pbs.org’s cookie banner and promo badge, to test with the bottom player. Play a stream, then compare the options under Cookie and promo banners. On phones the promo badge sits at the top of the page, so only the cookie banner shows.</p>
+      <p class="scen-h">pbs.org’s cookie banner and promo badge, to test with the bottom player. Play a stream, then compare the options under Cookie and promo banners. On phones the promo badge is a band at the top of the page, under the header, so only the cookie banner shows.</p>
       ${scenRow('Other popups', 'pops', [['none','None'],['local','Localization'],['passport','Passport'],['emergency','Emergency']])}
       <p class="scen-h">The rest of Laura’s audit of popups on PBS.org. Localization and the emergency message sit at the top right, clear of the floating player. The Passport prompt is a modal: the player stays put under it, radio keeps playing and a minimized video pauses until it closes.</p>
       <label>Program change <button class="pt-btn" data-shiftdemo="1">${P.shift ? 'Back to now' : 'Preview next program'}</button></label>
@@ -3183,7 +3198,7 @@ document.addEventListener('click', (e) => {
   if (d.uplive) { e.preventDefault(); return goStream(d.uplive); }
   if (d.upret) { const k = VID.on ? VID.kind : 'audio'; P.expanded = false; setPage(k === 'vod' ? 'home' : 'livestream'); if (k === 'live') { V.playing = true; } return; }
   if (d.upch) { V.ch = d.upch; VID.ch = d.upch; const ch = TV.find(c => c.id === d.upch), l = curL(ch) || {}; Object.assign(VID, { over:ch.name, title:l.show || ch.name, sub:l.ep || (l.e ? remain(l.e) : ''), img:l.img || IMG.lwxxi, playing:true }); return bottomPlayer(); }
-  if (d.promox) { P.promoX = true; return renderBanners(); }
+  if (d.promox) { P.promoX = true; return S.device === 'mobile' ? render() : renderBanners(); }
   if (d.ev) return toast('Live events play in the Live TV player. Not built in this prototype.');
   if (d.scroll) { const tr = t.parentElement.querySelector('.tiles'); tr.scrollBy({ left: +d.scroll * tr.clientWidth * 0.75, behavior:'smooth' }); setTimeout(() => { if (P.picker) positionPicker(); }, 400); return; }
   if (d.picker) { P.picker = !P.picker; return render(); }

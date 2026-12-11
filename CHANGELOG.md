@@ -11,6 +11,8 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 - Autoplay doesn't open the floating player (Iko, Dec 11): the Live TV player on the Live page still starts on its own, but if you haven't played anything, leaving the page or scrolling past it no longer opens a floating video player. Only a channel or video you start yourself follows you. Added to the written rules.
 - Behind live: the Gray dot only option (R9) is retired, so LIVE with a gray dot is the one way it works (under ?archive with the rest).
 - Site Settings moved to third in the prototype's page switcher, after PBS.org Home and PBS.org Live.
+- Phones, promo badge (Iko, Dec 11): the promo badge didn't show on phones at all. It's now a band at the top of the page under the header, the way dotorg-next's PromoBadge works below 768px (headline, then Shop Now, X at the top right). On desktop it stays the tab along the bottom.
+- Phones, floating card while behind live: "Live" was cut to "LIV" and the station name ran over it. The chip keeps its full size now and the station name trims with "…". The chip is also easier to tap: it looks the same, but the area you can tap grew from 35×15 to about 47×43.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
