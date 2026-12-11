@@ -1490,6 +1490,9 @@ button.up-art:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 .why-d summary::before,details.dec.rules>summary::before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:-45deg;transition:rotate .15s}
 .why-d[open] summary::before,details.dec.rules[open]>summary::before{rotate:45deg}
 .why-d[open] summary{margin-bottom:8px}
+.det-d[open] summary{margin-bottom:0}
+/* Mary (Dec 11): option descriptions hide behind Details, like Why; titles stay */
+.dec:has(> .det-d:not([open])) .opt-d{display:none}
 .why-d summary:hover{color:var(--pt-text)}
 .why-d summary:focus-visible,details.dec.rules>summary:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 details.dec.rules>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;color:var(--pt-text)}
@@ -3072,9 +3075,10 @@ function decCard(d) {
   const all = d.opts.map((o, i) => ({ o, k:o[4] || 'ABCD'[i], ret:isRetired(d.key, o[0]) }));
   const live = all.filter(x => !x.ret), ret = all.filter(x => x.ret), decided = live.length === 1;
   if (decided && !ARCHIVE) return '';   // R3: only open choices are listed; decisions are in CHANGELOG.md and ?archive
-  const btn = (x, extra) => `<button class="opt ${extra}" data-opt="${d.key}" data-val="${x.o[0]}" aria-pressed="${S.opt[d.key] === x.o[0]}"><span class="k">${x.k}</span><span><b>${x.o[1]}${x.o[3] && !decided && !x.ret ? '<span class="rec">Recommended</span>' : ''}</b>${x.o[2] ? `<span>${x.o[2]}</span>` : ''}</span></button>`;
+  const btn = (x, extra) => `<button class="opt ${extra}" data-opt="${d.key}" data-val="${x.o[0]}" aria-pressed="${S.opt[d.key] === x.o[0]}"><span class="k">${x.k}</span><span><b>${x.o[1]}${x.o[3] && !decided && !x.ret ? '<span class="rec">Recommended</span>' : ''}</b>${x.o[2] ? `<span class="opt-d">${x.o[2]}</span>` : ''}</span></button>`;
   return `<section class="dec"><h3>${d.title}${decided ? '<span class="dec-tag">Decided</span>' : d.sub ? `<small>${d.sub}</small>` : ''}</h3>
     <div class="opts">${live.map(x => btn(x, decided ? 'decided' : '')).join('')}${ARCHIVE && ret.length ? `<p class="n-ret">Retired</p>${ret.map(x => btn(x, 'retired')).join('')}` : ''}</div>
+    ${all.some(x => x.o[2]) ? `<details class="why-d det-d" data-open-k="det-${d.key}" ${OPEN.has('det-' + d.key) ? 'open' : ''}><summary>Details</summary></details>` : ''}
     ${d.why ? `<details class="why-d" data-open-k="why-${d.key}" ${OPEN.has('why-' + d.key) ? 'open' : ''}><summary>Why</summary><p class="why">${d.why}</p></details>` : ''}</section>`;
 }
 // Iko (Dec 11): rationale and rules start collapsed; what you open stays open across re-renders
