@@ -6,7 +6,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 
 - Floating player look (desktop): after the Figma sprint board, two looks stay (Iko, Dec 11). C, slim row, is the recommendation and the default; E is the ultra-mini pill, with what's playing in a card above it on hover or keyboard focus (Esc hides it), and that card now shows the whole title. A, B, D and D2 are under ?archive. Both keep the R10 rules: Live is the way back to live when you're behind. Long station names and titles scroll once, and again when you point at the card, so people can tell what they're hearing. The phone card stays as it was.
 - Clicking the floating player goes to the top of the Live page, where the player area shows the stream, instead of scrolling to the stream's row (Iko and Mary, Dec 11).
-- Behind live looks the same for TV and radio (Mary, Dec 11): the dot turns gray and stays filled, as on the Live TV player, instead of becoming a ring. So it doesn't rest on color alone, the LIVE badge dims with it, and it still shows how far behind you are.
+- Behind live looks the same for TV and radio (Mary, Dec 11): the dot turns gray and stays filled, as on the Live TV player, instead of becoming a ring. So it doesn’t rest on color alone, the LIVE badge dims with it.
 - "Mini player is on" uses the design system's toast (My List Modal, Toast type): translucent Midnight with a blur, white text, and the white Close X from the modal type. It's one line of copy now.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
