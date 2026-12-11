@@ -1401,6 +1401,8 @@ button.mm-i:hover{color:var(--pebble)}
 #bp .up.m-card .over>span.ytw{overflow:visible;flex:none}   /* the LIVE chip keeps its size; before, “Live” was cut to “LIV” while behind */
 #bp .up.m-card .over>span:not(.ytw){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bp .up.m-card .up-meta>.mq{max-width:100%}
+#bp .up.m-card .over>.mq.mq-on{text-overflow:clip}
+#bp .up.m-card .over>.mq .mq-in{font:inherit;color:inherit;text-transform:inherit;white-space:nowrap}
 #bp .up.m-card .golive.min{position:relative}
 #bp .up.m-card .golive.min::after{content:'';position:absolute;inset:-14px -6px}
 #bp .up.ul .ul-meta{min-width:0;flex:1 1 auto}
@@ -1483,6 +1485,17 @@ button.up-art:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 .opt span{font-size:12px;line-height:1.45;color:var(--pt-sub);display:block;margin-top:2px}
 .rec{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--midnight);background:var(--yellow);border-radius:3px;padding:1px 5px}
 .why{font-size:12.5px;line-height:1.5;color:var(--pt-text);margin:0;border-left:2px solid var(--yellow);padding-left:10px}
+.why-d summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:700;color:var(--pt-sub);list-style:none;border-radius:4px}
+.why-d summary::-webkit-details-marker,details.dec.rules>summary::-webkit-details-marker{display:none}
+.why-d summary::before,details.dec.rules>summary::before{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:-45deg;transition:rotate .15s}
+.why-d[open] summary::before,details.dec.rules[open]>summary::before{rotate:45deg}
+.why-d[open] summary{margin-bottom:8px}
+.why-d summary:hover{color:var(--pt-text)}
+.why-d summary:focus-visible,details.dec.rules>summary:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+details.dec.rules>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;color:var(--pt-text)}
+details.dec.rules>summary h3{flex:1}
+details.dec.rules:not([open]){gap:0}
+@media (prefers-reduced-motion:reduce){.why-d summary::before,details.dec.rules>summary::before{transition:none}}
 .scen{display:grid;gap:8px}
 .scen label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
 .scen .seg button{padding:4px 8px;font-size:11.5px}
@@ -1514,7 +1527,6 @@ button.up-art:focus-visible{outline:2px solid var(--white);outline-offset:2px}
       <button data-dev="mobile">Mobile</button>
     </div>
     <div class="pt-spacer"></div>
-    <span class="pt-chip" id="soundChip"><i></i><span>Sound: idle</span></span>
     <button class="pt-btn" id="notesBtn" aria-pressed="true">Options &amp; notes</button>
   </header>
   <div class="workspace">
@@ -2456,7 +2468,7 @@ function upHTML(kind, st, o) {
       return `<div class="up cmp ${sq ? 'sqa' : 'noimg'} ${mob ? 'm-card' : ''} ${toLive ? 'go' : ''} audio ${paused ? 'paused' : ''}" role="region" aria-label="${aria}">
       <div class="up-body">${open}${prog}
         ${sq ? `<div class="up-art">${art}</div>` : `<button class="up-pp up-ppr" ${ppAttr}>${pp}</button>`}
-        <div class="up-meta"><span class="over">${liveOrBack(st, true, S.opt.backLive === 'live')}<span>${esc(over)}</span></span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
+        <div class="up-meta"><span class="over">${liveOrBack(st, true, S.opt.backLive === 'live')}${mob ? mq('ln', over) : `<span>${esc(over)}</span>`}</span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${sq && !mob ? mq('s', sub, 'span', 'l2') : ''}</div>
         <div class="up-ctl">${sq ? `<button class="up-ic up-ppb" ${ppAttr}>${pp}</button>` : ''}</div>${close}
       </div></div>`;
     }
@@ -2534,7 +2546,9 @@ function floatPlayer(el) {
   // Mary (Dec 10): the confirmation sits above the mini player with a caret pointing to it, instead of a toast on top of it
   const tip = el.querySelector('.up-tip');
   if (tip) { const w = tip.offsetWidth, left = Math.max(12, Math.min(card.offsetLeft + card.offsetWidth / 2 - w / 2, el.clientWidth - w - 12));
-    tip.style.left = left + 'px'; tip.style.top = (card.offsetTop - tip.offsetHeight - 14) + 'px'; tip.style.setProperty('--caret', (card.offsetLeft + card.offsetWidth / 2 - left) + 'px'); }
+    tip.style.left = left + 'px';
+    // anchored from the bottom like the card, so when a banner arrives or a phone's toolbar changes height, the tip moves with the card instead of covering it
+    const bn = parseFloat(getComputedStyle(card).getPropertyValue('--bn-h')) || 0; tip.style.top = 'auto'; tip.style.bottom = `calc(var(--bn-h,0px) + ${(parseFloat(getComputedStyle(card).bottom) || 0) - bn + card.offsetHeight + 14}px)`; tip.style.setProperty('--caret', (card.offsetLeft + card.offsetWidth / 2 - left) + 'px'); }
   if (!UPS.shown) upEnter(card, kind);
   else if (UPS.kind !== kind) card.querySelector('.up-body').animate([{ opacity:0 }, { opacity:1 }], { duration:200 });
   UPS = { shown:true, kind };
@@ -2706,7 +2720,7 @@ function ensureCtx() {
   } catch (e) { analyser = null; }
 }
 function setSound() {
-  const c = document.getElementById('soundChip'), on = P.status === 'playing' || P.status === 'ad';
+  const c = document.getElementById('soundChip'), on = P.status === 'playing' || P.status === 'ad'; if (!c) return;   // Iko (Dec 11): the Sound chip is gone
   c.classList.toggle('on', on);
   c.querySelector('span').textContent = on ? (P.sim ? 'Sound: simulated (this page can’t load streams)' : liveViz ? 'Sound: live stream · visual reacts to audio' : 'Sound: live stream') : 'Sound: idle';
 }
@@ -3061,8 +3075,10 @@ function decCard(d) {
   const btn = (x, extra) => `<button class="opt ${extra}" data-opt="${d.key}" data-val="${x.o[0]}" aria-pressed="${S.opt[d.key] === x.o[0]}"><span class="k">${x.k}</span><span><b>${x.o[1]}${x.o[3] && !decided && !x.ret ? '<span class="rec">Recommended</span>' : ''}</b>${x.o[2] ? `<span>${x.o[2]}</span>` : ''}</span></button>`;
   return `<section class="dec"><h3>${d.title}${decided ? '<span class="dec-tag">Decided</span>' : d.sub ? `<small>${d.sub}</small>` : ''}</h3>
     <div class="opts">${live.map(x => btn(x, decided ? 'decided' : '')).join('')}${ARCHIVE && ret.length ? `<p class="n-ret">Retired</p>${ret.map(x => btn(x, 'retired')).join('')}` : ''}</div>
-    ${d.why ? `<p class="why">${d.why}</p>` : ''}</section>`;
+    ${d.why ? `<details class="why-d" data-open-k="why-${d.key}" ${OPEN.has('why-' + d.key) ? 'open' : ''}><summary>Why</summary><p class="why">${d.why}</p></details>` : ''}</section>`;
 }
+// Iko (Dec 11): rationale and rules start collapsed; what you open stays open across re-renders
+const OPEN = new Set();
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;
 function renderNotes() {
   const box = document.getElementById('notesIn');
@@ -3074,14 +3090,14 @@ function renderNotes() {
         const done = uniq.filter(isDecided);
         return uniq.filter(d => !isDecided(d)).map(decCard).join('') + (done.length ? `<details class="n-decs" ${P.decOpen ? 'open' : ''}><summary>Design decisions <span>(${done.length})</span></summary><p class="n-decs-i">Settled in review. Each note says what the design does and why.</p>${done.map(decNote).join('')}</details>` : ''); })()}
     <p class="n-arch">${ARCHIVE ? 'Showing retired options. <a href="?#' + S.page + '">Hide them</a>' : 'Retired options are hidden. <a href="?archive#' + S.page + '">Show them</a>'}</p>
-    ${floatMode() ? `<section class="dec rules"><h3>How the floating player avoids other popups</h3><ol>
+    ${floatMode() ? `<details class="dec rules" data-open-k="rules-popups" ${OPEN.has('rules-popups') ? 'open' : ''}><summary><h3>How the floating player avoids other popups</h3></summary><ol>
       <li><b>Corners.</b> The player owns the lower right. Localization and the emergency message use the top right; the Passport prompt is centered.</li>
       <li><b>Bottom banners.</b> The cookie banner and promo badge keep their places along the bottom; the player rises above them by their height and drops back when they’re dismissed.</li>
       <li><b>Modals.</b> The player stays under the dimmed overlay. Radio keeps playing; a minimized video pauses until the modal closes.</li>
       <li><b>Stacking order.</b> Modal, then cookie banner, then player, then promo badge, then the page. Consent is never under the player.</li>
       <li><b>One at a time.</b> Starting a video pauses radio; starting radio stops the video. The card swaps in place.</li></ol>
-      <p class="why">Motion: enters by rising 24px and fading in (280ms, decelerate). A video shrinks from the page into the card (360ms) and flies back when you scroll up. Closing fades and drops 16px (200ms, accelerate). Rising above a banner takes 300ms, in step with the banner. Swapping radio and video crossfades (200ms); expanding grows upward (280ms). With reduced motion, only fades (150ms).</p></section>
-    <section class="dec rules"><h3>When the floating player shows up</h3><ol>
+      <p class="why">Motion: enters by rising 24px and fading in (280ms, decelerate). A video shrinks from the page into the card (360ms) and flies back when you scroll up. Closing fades and drops 16px (200ms, accelerate). Rising above a banner takes 300ms, in step with the banner. Swapping radio and video crossfades (200ms); expanding grows upward (280ms). With reduced motion, only fades (150ms).</p></details>
+    <details class="dec rules" data-open-k="rules-when" ${OPEN.has('rules-when') ? 'open' : ''}><summary><h3>When the floating player shows up</h3></summary><ol>
       <li><b>Radio starts it.</b> It opens when radio starts anywhere: a home page tile, the Live row, the Live page, a station site. ${S.opt.liveFloat === 'always' ? 'On the Live page it shows along with the player area.' : `On the Live page it waits until the player area is out of view${S.opt.mini === 'pip' ? ', unless you press Mini player' : ''}.`}</li>
       <li><b>It follows you.</b> It stays from page to page while radio plays or is paused. ${S.opt.upDet === 'live' ? 'Clicking the card opens the stream on the Live page. ' : ''}Pressing X stops the radio and closes it. On the Live page the player area keeps that stream, stopped, with Play ready to pick up from live; it doesn’t switch back to Live TV.</li>
       <li><b>Unless you turned it off.</b> ${S.opt.mini === 'setting' ? 'With Keep listening in a mini player off in Site Settings, it never opens.' : S.opt.mini === 'pip' ? 'It opens only after you press Mini player in the Live page’s player area.' : 'With the Always on option there’s no way to turn it off.'} Radio then plays only in the Live page’s player area.</li>
@@ -3091,7 +3107,7 @@ function renderNotes() {
       <li><b>Autoplay isn’t a choice.</b> The Live TV player starts on its own when you open the Live page. That doesn’t count as you choosing to watch: leave the page or scroll past it and it stops, with no floating video player. Only a channel or video you start yourself follows you.</li>
       <li><b>Paused radio stays where you left it.</b> Press play to pick up from there, behind live. ${S.opt.liveMark === 'yt' ? 'The LIVE badge’s dot turns gray and the badge dims; press LIVE to go to live.' : 'The LIVE badge’s dot turns gray; press Back to live to go to live.'}</li>
       <li><b>Audio or video comes from the data.</b> Each live stream carries an audio or video flag (the flag Jeff needs for connected TV), so the players know to show station art and the live bar for audio and the picture for video.</li>
-      <li><b>The radio switch is for radio.</b> The video mini player keeps its own rules. Whether one switch should cover both is an open question.</li></ol></section>` : ''}
+      <li><b>The radio switch is for radio.</b> The video mini player keeps its own rules. Whether one switch should cover both is an open question.</li></ol></details>` : ''}
     <h4 class="n-h">Scenarios</h4>
     <p class="n-intro" style="margin-top:-6px">Scenarios change what the prototype pretends is happening. Pick one, then press play on a radio stream (a home page radio tile, a radio row on Live TV, or the station widget). Your choice stays until you change it or press “Use recommended.”</p>
     <section class="dec scen">
@@ -3219,7 +3235,7 @@ document.addEventListener('click', (e) => {
 });
 // resume from "paused while video plays"
 document.addEventListener('click', (e) => { const b = e.target.closest('.bp-play'); if (b && P.status === 'paused-video') { /* handled by togglePlay: status isn't playing, so it restarts */ } }, true);
-document.addEventListener('toggle', (e) => { if (e.target.classList && e.target.classList.contains('n-decs')) P.decOpen = e.target.open; }, true);
+document.addEventListener('toggle', (e) => { if (e.target.classList && e.target.classList.contains('n-decs')) P.decOpen = e.target.open; const k = e.target.dataset && e.target.dataset.openK; if (k) e.target.open ? OPEN.add(k) : OPEN.delete(k); }, true);
 document.addEventListener('change', (e) => {
   if (e.target.id === 'labSel') { S.lab.call = e.target.value; S.lab.stream = 0; render(); }
   if (e.target.dataset && e.target.dataset.lab === 'boxes') { S.lab.boxes = e.target.checked; render(); }

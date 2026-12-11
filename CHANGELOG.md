@@ -13,6 +13,9 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 - Site Settings moved to third in the prototype's page switcher, after PBS.org Home and PBS.org Live.
 - Phones, promo badge (Iko, Dec 11): the promo badge didn't show on phones at all. It's now a band at the top of the page under the header, the way dotorg-next's PromoBadge works below 768px (headline, then Shop Now, X at the top right). On desktop it stays the tab along the bottom.
 - Phones, floating card while behind live: "Live" was cut to "LIV" and the station name ran over it. The chip keeps its full size now and the station name trims with "…". The chip is also easier to tap: it looks the same, but the area you can tap grew from 35×15 to about 47×43.
+- Phones, "Mini player is on": it could end up on top of the mini player when the cookie banner appeared or the phone's toolbar changed height. It's now anchored to the card, so it stays 14px above it.
+- Phones, floating card: a long stream name scrolls once, after the title, like the title does, instead of only being cut off.
+- Notes panel: the Sound chip is gone. Each option's "Why" rationale and the two rules boxes ("How the floating player avoids other popups", "When the floating player shows up") start collapsed; what you open stays open.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
