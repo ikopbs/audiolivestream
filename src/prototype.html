@@ -1371,6 +1371,69 @@ button.mm-i:hover{color:var(--pebble)}
 .up.cmp.go .up-ctl,.up.cmp.go .up-x,.up.cmp.go .up-ppr{position:relative;z-index:2}
 #bp .up.cmp.go .up-x{position:absolute;z-index:3}
 .up.cmp.go .up-ctl{pointer-events:none}.up.cmp.go .up-ctl button{pointer-events:auto}
+/* ===== R10.1 sprint (Dec 11): floating player looks B, C, D, D2, E (desktop) ===== */
+#bp .up.ul{width:380px;border-radius:12px}
+#bp .up.ul-c{width:420px}
+#bp .up.ul-d,#bp .up.ul-e{border-radius:32px}
+#bp .up.ul-e{width:auto;overflow:visible}
+#bp .up.ul .up-body{display:flex;align-items:center;gap:14px;padding:12px}
+#bp .up.ul-b .up-body{padding-right:40px}
+#bp .up.ul-c .up-body{gap:12px;padding:10px 8px 10px 10px}
+#bp .up.ul-d .up-body,#bp .up.ul-d2 .up-body,#bp .up.ul-e .up-body{gap:12px;padding:8px}
+#bp .up.ul-e .up-body{padding-right:10px}
+.up.ul .ul-meta{flex:1;min-width:0;padding:0;gap:3px;align-content:center}
+.up.ul-e .ul-meta{flex:none}
+/* the top line: station and Live as quiet text, no caps */
+.up.ul .ul-over{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;line-height:1.3;text-transform:none;letter-spacing:0;color:var(--fog);overflow:visible}
+.up.cmp.ul .ul-over>span{text-transform:none}
+.up.ul .ul-stn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up.ul-c .ul-stn,.up.ul-d .ul-stn,.up.ul-d2 .ul-stn{color:var(--pebble)}
+.up.ul-e .ul-stn{font-size:15px;font-weight:700}
+/* Live as text: a coral dot when live; a gray ring with an outline when you're behind (the outline says it's a button). Same box either way, so nothing shifts. */
+.up.ul-txt .ul-over .bug.radio.min,.up.ul-txt .ul-over .golive.min{height:auto;box-sizing:border-box;padding:2px 7px;margin:0;gap:6px;border:1px solid transparent;border-radius:6px;font-size:13px;font-weight:400;line-height:1.3;text-transform:none;letter-spacing:0;color:var(--fog);background:transparent}
+.up.ul .ul-over>span.ytw,.up.ul .ul-over>.bug{overflow:visible;flex:none}
+#bp .up.ul-txt .ul-over{gap:2px}
+.up.ul-txt .ul-over .ul-stn{margin-right:5px}
+#bp .up.ul-d .ul-over>:first-child,#bp .up.ul-d2 .ul-over>:first-child{margin-left:-8px}
+#bp .up.ul-d .ul-over>.ul-stn,#bp .up.ul-d2 .ul-over>.ul-stn{margin-left:3px}
+.up.ul-txt .ul-over .bug.radio.min svg,.up.ul-chip .ul-over .bug.radio.min svg{display:none}
+.up.ul-txt .ul-over .bug.radio.min::before{display:inline-block;content:'';width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none}
+.up.ul-txt .ul-over .golive.min{border-color:rgba(148,161,178,.55);color:var(--pebble)}
+.up.ul-txt .ul-over .golive.min i{width:8px;height:8px}
+.up.ul-txt .ul-over .golive.min:hover,.up.ul-txt .ul-over .golive.min:focus-visible{border-color:var(--fog);color:var(--fog)}
+/* C: the outlined chip, with a dot instead of headphones */
+.up.ul-chip .ul-over .bug.radio.min,.up.ul-chip .ul-over .golive.min{height:18px;font-size:10px;padding:0 7px 0 6px;gap:5px;text-transform:uppercase;border-width:1.5px}
+.up.ul-chip .ul-over .bug.radio.min::before{display:inline-block;content:'';width:5px;height:5px;border-radius:50%;background:var(--coral);flex:none}
+/* title */
+.up.ul .ul-t{font-size:15px;line-height:1.3;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up.ul-b .ul-t{font-size:18px;line-height:23px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.up.ul-b .ul-meta{gap:4px}
+.up.ul-b .ul-s{font-size:13px;line-height:1.4;color:var(--pebble);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* logo tiles */
+.ul-tile{position:relative;flex:none;width:72px;height:72px;pointer-events:none}
+.up.cmp.ul-b .up-art{width:72px;height:72px}
+.up.cmp.ul-c .up-art{width:52px;height:52px;flex:none}
+/* play/pause: a white circle with a midnight icon (PBS.org library glyphs) */
+.up.ul .ul-pp{position:relative;z-index:2;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--white);color:var(--midnight);cursor:pointer;transition:box-shadow .15s}
+.up.ul .ul-pp svg{width:16px;height:16px}
+.up.ul.paused .ul-pp svg{translate:1.5px 0}
+.up.ul .ul-pp:hover{box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.up.ul .ul-pp:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.up.ul .ul-pp-tile{position:absolute;right:6px;bottom:6px;width:28px;height:28px;pointer-events:auto;box-shadow:0 2px 6px rgba(0,5,37,.4)}
+.up.ul .ul-pp-tile svg{width:11px;height:11px}
+.up.ul.paused .ul-pp-tile svg{translate:1px 0}
+.up.ul .ul-pp-tile:hover{box-shadow:0 0 0 3px rgba(255,255,255,.35),0 2px 6px rgba(0,5,37,.4)}
+.up.ul .ul-pp-c{width:40px;height:40px}
+.up.ul .ul-pp-d{width:44px;height:44px}
+/* X sits in the row for C, D, D2 and E */
+#bp .up.cmp.ul:not(.ul-b) .up-x{position:relative;top:auto;right:auto;flex:none;width:32px;height:32px}
+/* E: what's playing, above the pill on hover or keyboard focus */
+.ul-pop{position:absolute;right:0;bottom:calc(100% + 8px);width:300px;box-sizing:border-box;padding:14px 16px;border-radius:12px;background:var(--paynes);color:var(--fog);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(148,161,178,.18);display:grid;gap:4px;opacity:0;translate:0 4px;transition:opacity .15s,translate .15s;pointer-events:none;z-index:4}
+.ul-pop b{font-size:18px;line-height:23px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ul-pop span{font-size:13px;line-height:1.4;color:var(--pebble);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up.ul-e:hover .ul-pop,.up.ul-e:focus-within .ul-pop{opacity:1;translate:0 0;transition-delay:.35s}
+.up.ul-e.pop-x .ul-pop,.up.ul-e:has(.golive:hover) .ul-pop,.up.ul-e:has(.golive:focus-visible) .ul-pop{opacity:0;translate:0 4px;transition-delay:0s}
+@media (prefers-reduced-motion: reduce){.ul-pop{translate:none!important;transition:opacity .15s}}
 .ch.radio.hl{position:relative}
 .ch.radio.hl::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border:2px solid var(--white);border-radius:16px 2px 2px 16px;animation:rowhl 2.2s ease-out forwards}
 @keyframes rowhl{0%,60%{opacity:1}100%{opacity:0}}
@@ -1461,45 +1524,41 @@ const IMG = {
   evBall:'{{img:ev-basketball.jpg}}', evCourt:'{{img:ev-court.jpg}}'
 };
 const SVG = {
-  pip:'<svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="7.5" width="7" height="5" rx="1" fill="currentColor"/></svg>',
-  /* Floating Video Player icons (PBS.org library): back to the full player, fullscreen */
+  pip:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.91286 4.66666H22.0871C22.5913 4.66666 23 5.07707 23 5.58333V18.4167C23 18.9229 22.5913 19.3333 22.0871 19.3333H1.91286C1.4087 19.3333 1 18.9229 1 18.4167V5.58333C1 5.07707 1.4087 4.66666 1.91286 4.66666Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20.25 7.41667H13.8333V12H20.25V7.41667Z"/></svg>',
+  /* Fullscreen is the PBS.org library icon; Back to the full player has no library icon yet (custom) */
   upRet:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v2H6.4l6.3 6.3-1.4 1.4L5 6.4V11H3zM13 21v-2h6v-6h2v8z"/></svg>',
-  upFs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-5.3 5.3-1.4-1.4L17.6 5H14zM3 14h2v3.6l5.3-5.3 1.4 1.4L6.4 19H10v2H3z"/></svg>',
+  upFs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.2485 0.127416C23.7034 0.315816 24 0.759706 24 1.25208V6.03609C24 6.70839 23.455 7.25339 22.7827 7.25339C22.1104 7.25339 21.5654 6.70839 21.5654 6.03609V4.19137L15.6789 10.0791C15.2036 10.5546 14.4328 10.5547 13.9574 10.0793C13.482 9.60399 13.4819 8.83324 13.9572 8.3578L21.9219 0.391414C22.27 0.0432124 22.7936 -0.0609837 23.2485 0.127416Z"/><path d="M16.7484 1.2173C16.7484 0.545005 17.2934 0 17.9657 0H22.7479C23.2403 0 23.6842 0.296615 23.8726 0.751523C24.061 1.20643 23.9568 1.73004 23.6086 2.07816L15.6422 10.0428C15.1668 10.5181 14.396 10.5181 13.9207 10.0426C13.4454 9.56718 13.4454 8.79642 13.9209 8.32109L19.8086 2.43461H17.9657C17.2934 2.43461 16.7484 1.8896 16.7484 1.2173Z"/><path d="M10.0444 13.9208C10.5198 14.3962 10.5198 15.1669 10.0444 15.6423L2.07807 23.6087C1.72992 23.9568 1.20634 24.061 0.751462 23.8726C0.296586 23.6842 0 23.2403 0 22.7479V17.9639C0 17.2916 0.545005 16.7466 1.2173 16.7466C1.8896 16.7466 2.43461 17.2916 2.43461 17.9639V19.8091L8.32292 13.9208C8.79831 13.4454 9.56906 13.4454 10.0444 13.9208Z"/><path d="M10.0791 13.9555C10.5546 14.4308 10.5546 15.2016 10.0793 15.677L4.19218 21.5654H6.03607C6.70837 21.5654 7.25338 22.1104 7.25338 22.7827C7.25338 23.455 6.70837 24 6.03607 24H1.25381C0.761478 24 0.317622 23.7035 0.129191 23.2486C-0.0592398 22.7938 0.0448588 22.2702 0.39295 21.922L8.35759 13.9557C8.83293 13.4802 9.60368 13.4801 10.0791 13.9555Z"/></svg>',
   /* PBS.org library: / Misc Icons / Live Event, and the clock used on Upcoming badges */
   bolt:'<svg class="bolt" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.91.08c.37.15.54.45.41.73L13.05 8.13h6.04c.36 0 .69.15.83.38.14.23.08.5-.17.68L5.21 19.8c-.29.21-.75.26-1.12.11-.37-.15-.54-.45-.41-.72l3.27-7.32H.91c-.36 0-.69-.15-.83-.38-.14-.23-.08-.5.17-.68L14.79.2c.29-.21.75-.26 1.12-.12Z"/></svg>',
   boltS:'<svg viewBox="0 0 8 11" aria-hidden="true"><path d="M6.01.05c.14.08.2.24.16.4L4.93 4.46h2.28c.14 0 .26.08.32.21.05.13.03.27-.07.37L1.97 10.88a.33.33 0 0 1-.56-.34l1.24-4.02H.34a.34.34 0 0 1-.25-.58L5.59.11a.34.34 0 0 1 .42-.06Z"/></svg>',
   clock:'<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="4.5" stroke="currentColor"/><path d="M5 2.5V5l2.08 1.2" stroke="currentColor" stroke-linecap="round"/></svg>',
-  burger:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="2.2" rx="1"/><rect x="2" y="10.9" width="20" height="2.2" rx="1"/><rect x="2" y="17.8" width="20" height="2.2" rx="1"/></svg>',
-  xm:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.66 12l8.98-8.98a1.17 1.17 0 0 0-1.66-1.66L12 10.34 3.02 1.36a1.17 1.17 0 0 0-1.66 1.66L10.34 12l-8.98 8.98a1.17 1.17 0 0 0 1.66 1.66L12 13.66l8.98 8.98a1.17 1.17 0 0 0 1.66-1.66z"/></svg>',
-  caretD:'<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z"/></svg>',
+  burger:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.14894 4.99788H22.8511C23.4894 4.99788 24 4.48725 24 3.84895C24 3.21065 23.4894 2.70001 22.8511 2.70001H1.14894C0.510638 2.70001 0 3.21065 0 3.84895C0 4.48725 0.510638 4.99788 1.14894 4.99788Z"/><path d="M22.8511 10.8703H1.14894C0.510638 10.8703 0 11.3809 0 11.8915C0 12.5298 0.510638 13.0405 1.14894 13.0405H22.8511C23.4894 13.0405 24 12.5298 24 11.8915C24 11.3809 23.4894 10.8703 22.8511 10.8703Z"/><path d="M22.8511 18.9128H1.14894C0.510638 18.9128 0 19.4234 0 20.0617C0 20.7 0.510638 21.2106 1.14894 21.2106H22.8511C23.4894 21.2106 24 20.7 24 20.0617C24 19.4234 23.4894 18.9128 22.8511 18.9128Z"/></svg>',
+  xm:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6609 12L23.4602 2.20069C23.9585 1.70242 23.9585 0.871972 23.4602 0.373702C22.9619 -0.124567 22.1315 -0.124567 21.6332 0.373702L11.8339 10.3391L2.20069 0.539792C1.70242 0.0415225 0.871972 0.0415225 0.373702 0.539792C-0.124567 1.03806 -0.124567 1.86851 0.373702 2.36678L10.173 12.1661L0.373702 21.7993C-0.124567 22.2976 -0.124567 23.128 0.373702 23.6263C0.871972 24.1246 1.70242 24.1246 2.20069 23.6263L12 13.827L21.7993 23.6263C22.2976 24.1246 23.128 24.1246 23.6263 23.6263C24.1246 23.128 24.1246 22.2976 23.6263 21.7993L13.6609 12Z"/></svg>',
+  caretD:'<svg viewBox="0 6 24 11.4" aria-hidden="true"><path d="M11.6317 17.2424C11.8413 17.4305 12.1588 17.4305 12.3682 17.2424L23.816 6.96112C24.1921 6.62345 23.9531 6 23.4477 6H0.552209C0.0468503 6 -0.192013 6.62344 0.183972 6.96112L11.6317 17.2424Z"/></svg>',
   mGenres:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx=".6"/><rect x="9" y="1" width="6" height="6" rx=".6"/><rect x="1" y="9" width="6" height="6" rx=".6"/><rect x="9" y="9" width="6" height="6" rx=".6"/></svg>',
-  mShows:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h11v11h-2V3H4z"/><rect x="1" y="5" width="9" height="10"/></svg>',
-  mCheck:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 13.6.3 8.3l1.4-1.4 3.9 3.9 8.7-8.7 1.4 1.4z"/></svg>',
-  mBag:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5V4a3 3 0 0 1 6 0v1h3l-1 10H3L2 5zm1.5 0h3V4a1.5 1.5 0 0 0-3 0zM3.6 6.5l.7 7h7.4l.7-7z"/></svg>',
+  mShows:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7159 0H6.70473C5.99549 0 5.41946 0.576029 5.41946 1.28526C5.41946 1.9945 5.99549 2.57053 6.70473 2.57053H21.4295V17.2953C21.4295 18.0045 22.0055 18.5805 22.7147 18.5805C23.424 18.5805 24 18.0045 24 17.2953V1.28526C24.0012 0.576029 23.4252 0 22.7159 0Z"/><path d="M15.8132 6.89914H1.28526C0.576029 6.89914 0 7.47517 0 8.1844V22.7159C0 23.4252 0.576029 24.0012 1.28526 24.0012H15.8132C16.5224 24.0012 17.0985 23.4252 17.0985 22.7159V8.1844C17.0997 7.47277 16.5236 6.89914 15.8132 6.89914Z"/></svg>',
+  mCheck:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0.799455 12.4117L7.83814 20.2404C8.05361 20.4846 8.35527 20.6139 8.68566 20.6283C9.01604 20.6283 9.3177 20.499 9.53317 20.2548L23.194 5.55973C23.6249 5.10006 23.5962 4.36746 23.1365 3.93652C22.6768 3.50558 21.9442 3.53431 21.5133 3.99398L8.70002 17.7697L2.49449 10.8747C2.06355 10.4006 1.34531 10.3575 0.871278 10.7885C0.411609 11.205 0.368515 11.9376 0.799455 12.4117Z"/></svg>',
+  mBag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.257 0C15.7423 0 18.1945 3.43488 18.1945 7.15723C18.1945 7.16081 18.1946 7.16438 18.1945 7.16797H20.1242C21.6334 7.16828 22.8007 8.49045 22.6135 9.9873L21.4514 19.2676C21.1144 21.9567 18.8269 23.9746 16.1154 23.9746H7.75311C5.02737 23.9746 2.73312 21.9361 2.41327 19.2305L1.31756 9.96973C1.14175 8.47856 2.30748 7.16808 3.80975 7.16797H6.31952C6.3194 7.16439 6.31952 7.1608 6.31952 7.15723C6.31953 3.43521 8.77228 0.000619205 12.257 0ZM3.80975 9.31738C3.59535 9.3175 3.42845 9.50497 3.45331 9.71777L4.54901 18.9785C4.74099 20.6018 6.11772 21.8242 7.75311 21.8242H16.1154C17.7421 21.8242 19.1142 20.6142 19.3166 19.001L20.4787 9.7207C20.5054 9.50702 20.3396 9.3177 20.1242 9.31738H18.0344V12.0791C18.0343 12.6796 17.5472 13.166 16.9465 13.166C16.3458 13.166 15.8596 12.6795 15.8596 12.0791V9.31738H8.46991V11.9746C8.46991 12.575 7.98362 13.0613 7.38299 13.0615C6.78221 13.0615 6.2951 12.5751 6.2951 11.9746V9.31738H3.80975ZM12.257 2.09961C10.3435 2.10028 8.41914 4.13436 8.41913 7.15723C8.41913 7.1608 8.41901 7.16439 8.41913 7.16797H16.0959C16.096 7.16438 16.0959 7.16081 16.0959 7.15723C16.0959 4.13387 14.1709 2.09961 12.257 2.09961Z"/></svg>',
   pbs:`{{svg:pbs-logotype-white--blue-fill-face}}`,
-  play:'<svg class="pl" viewBox="0 0 10 12" aria-hidden="true"><path d="M9.37 6.05.89.75C.73.65.57.74.57.9v10.7c0 .16.16.24.32.16l8.48-5.31c.15-.16.15-.32 0-.4Z"/></svg>',
-  stop:'<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="1.5"/></svg>',
-  pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3.2" height="10" rx="1"/><rect x="7.3" y="1" width="3.2" height="10" rx="1"/></svg>',
-  close:'<svg viewBox="0 0 34 35" aria-hidden="true"><path d="M19.358 17.782 33.24 3.9a1.846 1.846 0 0 0 0-2.588 1.846 1.846 0 0 0-2.588 0L16.77 15.429 3.123 1.547a1.846 1.846 0 0 0-2.589 0 1.846 1.846 0 0 0 0 2.588l13.883 13.883L.534 31.664a1.846 1.846 0 0 0 0 2.588 1.846 1.846 0 0 0 2.589 0L17.005 20.37l13.882 13.883a1.846 1.846 0 0 0 2.588 0 1.846 1.846 0 0 0 0-2.588L19.358 17.782Z"/></svg>',
-  up:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.2 14.6 10.8l-1.4 1.4L8 7 2.8 12.2l-1.4-1.4z"/></svg>',
-  down:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11.8 1.4 5.2l1.4-1.4L8 9l5.2-5.2 1.4 1.4z"/></svg>',
-  vol:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2z"/><path d="M11 5.2a4 4 0 0 1 0 5.6l-.9-.9a2.7 2.7 0 0 0 0-3.8zM12.9 3.3a6.7 6.7 0 0 1 0 9.4l-.9-.9a5.4 5.4 0 0 0 0-7.6z"/></svg>',
+  play:'<svg class="pl" viewBox="2.6 0 18.9 24" aria-hidden="true"><path d="M21.1546 11.5696C21.467 11.7716 21.467 12.2285 21.1546 12.4304L3.39086 23.917C3.04982 24.1375 2.60001 23.8927 2.60001 23.4866V0.51338C2.60001 0.107261 3.04982 -0.137537 3.39085 0.0829851L21.1546 11.5696Z"/></svg>',
+  pause:'<svg viewBox="2.5 0 19.1 24" aria-hidden="true"><rect x="2.5" width="6.15" height="24"/><rect x="15.42" width="6.15" height="24"/></svg>',
+  close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6609 12L23.4602 2.20069C23.9585 1.70242 23.9585 0.871972 23.4602 0.373702C22.9619 -0.124567 22.1315 -0.124567 21.6332 0.373702L11.8339 10.3391L2.20069 0.539792C1.70242 0.0415225 0.871972 0.0415225 0.373702 0.539792C-0.124567 1.03806 -0.124567 1.86851 0.373702 2.36678L10.173 12.1661L0.373702 21.7993C-0.124567 22.2976 -0.124567 23.128 0.373702 23.6263C0.871972 24.1246 1.70242 24.1246 2.20069 23.6263L12 13.827L21.7993 23.6263C22.2976 24.1246 23.128 24.1246 23.6263 23.6263C24.1246 23.128 24.1246 22.2976 23.6263 21.7993L13.6609 12Z"/></svg>',
   head:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.13a4.88 4.88 0 0 0-4.88 4.87v3.15c0 .75.6 1.35 1.35 1.35h1.05V6.9H2.18V6a3.83 3.83 0 0 1 7.65 0v.9H8.48v3.6h1.05c.75 0 1.35-.6 1.35-1.35V6A4.88 4.88 0 0 0 6 1.13z"/></svg>',
-  sched:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v1.6H2zM2 7.2h12v1.6H2zM2 11.4h8v1.6H2z"/></svg>',
-  search:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M19.5 18.2 14 12.6A7.8 7.8 0 1 0 12.4 14.1l5.6 5.6a1.1 1.1 0 0 0 1.5-1.5ZM3.8 11.8a5.7 5.7 0 1 1 8 0 5.7 5.7 0 0 1-8 0Z"/></svg>',
-  pin:'<svg class="ic" viewBox="0 0 9 12" aria-hidden="true"><path d="M8.66 3.93a3.93 3.93 0 1 0-7.32 2L4.73 12l3.39-6.08a3.9 3.9 0 0 0 .54-1.99Zm-3.93-2.65a2.65 2.65 0 1 1 0 5.3 2.65 2.65 0 0 1 0-5.3Z"/></svg>',
-  next:'<svg viewBox="0 0 10.5 18.6" aria-hidden="true"><path d="M10.3 10.2c.5-.7.2-1.4-.3-2L2.4.4C1-.8-.8.9.4 2.4c.3.4 6.8 6.8 6.8 7 0 .3-6.3 6.6-6.7 7-1.2 1.2.7 3 1.9 1.9a148 148 0 007.9-8.1z"/></svg>',
-  prev:'<svg viewBox="0 0 10.6 18.6" aria-hidden="true"><path d="M.3 10.2c-.5-.7-.2-1.4.3-2C1.9 6.8 6.9 1.5 8.2.4c1.4-1.2 3.2.5 2 1.9-.3.4-6.8 6.8-6.8 7 0 .3 6.7 6.8 7 7.2.9 1.5-1 2.7-2.2 1.7a98.7 98.7 0 01-7.9-8z"/></svg>',
-  /* Brand Assets icons, exported from the PBS.org library (Pause, Play, Volume, Caret-up, Close) */
-  baPause:'<svg class="ba" viewBox="0 0 32 32" aria-hidden="true"><rect x="3.33" width="8.2" height="32"/><rect x="20.56" width="8.2" height="32"/></svg>',
-  baPlay:'<svg class="ba" viewBox="0 0 32 32" aria-hidden="true"><path d="M28.21 15.43c.41.27.41.88 0 1.15L4.52 31.89c-.45.29-1.05-.03-1.05-.57V.68c0-.54.6-.86 1.05-.57z"/></svg>',
+  search:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.6261 21.6445C23.6089 21.6275 23.6089 21.6275 23.5917 21.6106L23.6089 21.5937L16.9212 15.0078C19.7923 11.3509 19.5344 6.08558 16.1304 2.7334C14.2908 0.921861 11.8668 0.00762939 9.44269 0.00762939C7.03582 0.00762939 4.61175 0.921861 2.77221 2.7334C-0.924069 6.37339 -0.924069 12.2482 2.77221 15.8882C4.61175 17.6997 7.03582 18.6139 9.44269 18.6139C11.4198 18.6139 13.3968 18.0045 15.0473 16.8024L21.7693 23.4221C21.7865 23.4391 21.7865 23.4391 21.8037 23.456C22.3023 23.947 23.1275 23.947 23.6261 23.456C24.1246 22.9312 24.1246 22.1354 23.6261 21.6445ZM4.59456 14.0936C3.30516 12.8069 2.58309 11.1139 2.58309 9.30232C2.58309 7.49079 3.30516 5.79777 4.59456 4.528C5.88396 3.25823 7.62035 2.54716 9.44269 2.54716C11.2822 2.54716 13.0014 3.25823 14.2908 4.528C15.5802 5.79777 16.3023 7.50772 16.3023 9.30232C16.3023 10.826 15.8037 12.2651 14.8754 13.4333L13.6375 14.6523C12.4341 15.5665 10.9728 16.0575 9.44269 16.0575C7.62035 16.0744 5.88396 15.3633 4.59456 14.0936Z"/></svg>',
+  pin:'<svg class="ic" viewBox="4.1 0 15.7 24" aria-hidden="true"><path d="M19.8224 7.8612C19.8224 3.5184 16.3016 0 11.9612 0C7.61841 0 4.10001 3.5208 4.10001 7.8612C4.10001 9.3168 4.49601 10.68 5.18721 11.8488H5.18601L11.9612 24L18.7376 11.8488H18.7364C19.4264 10.68 19.8224 9.318 19.8224 7.8612ZM11.9612 2.5632C14.882 2.5632 17.2592 4.9404 17.2592 7.8612C17.2592 10.782 14.882 13.1592 11.9612 13.1592C9.04041 13.1592 6.66321 10.782 6.66321 7.8612C6.66321 4.9404 9.04041 2.5632 11.9612 2.5632Z"/></svg>',
+  next:'<svg viewBox="5 0 13.6 24" aria-hidden="true"><path d="M18.1617 13.1278C18.1799 13.1052 18.1965 13.0818 18.2137 13.0588C18.2321 13.0336 18.2508 13.0089 18.2678 12.983C18.2839 12.959 18.298 12.9341 18.3126 12.9094C18.328 12.8834 18.3437 12.8576 18.3576 12.831C18.3713 12.8051 18.383 12.7789 18.3951 12.7527C18.4074 12.7263 18.4203 12.6999 18.4311 12.6728C18.4421 12.6455 18.4515 12.6179 18.4612 12.5901C18.4704 12.5634 18.4803 12.5365 18.4883 12.5094C18.4968 12.4811 18.5033 12.4525 18.5103 12.424C18.5169 12.3966 18.5239 12.3695 18.5294 12.3419C18.5348 12.3131 18.5387 12.2843 18.5428 12.2553C18.5469 12.2274 18.5512 12.1996 18.5539 12.1715C18.5566 12.1429 18.5577 12.1141 18.559 12.0853C18.5604 12.0568 18.5623 12.0284 18.5623 11.9998C18.5623 11.9715 18.5604 11.9434 18.559 11.9151C18.5577 11.8861 18.5566 11.8572 18.5539 11.8282C18.5512 11.8003 18.5469 11.7726 18.5428 11.745C18.5387 11.7159 18.5348 11.6868 18.5292 11.6578C18.5239 11.6304 18.5169 11.6033 18.5103 11.5762C18.5033 11.5476 18.4968 11.5188 18.4883 11.4905C18.4803 11.4632 18.4704 11.4367 18.4612 11.4097C18.4515 11.3821 18.4421 11.3542 18.4311 11.3269C18.4203 11.3 18.4076 11.2738 18.3953 11.2475C18.3832 11.2211 18.3713 11.1944 18.3576 11.1687C18.3437 11.1422 18.3282 11.1167 18.313 11.091C18.2982 11.0659 18.2839 11.0409 18.2678 11.0163C18.251 10.9909 18.2322 10.9664 18.2142 10.9417C18.1968 10.9182 18.1799 10.8947 18.1615 10.8719C18.1421 10.848 18.1208 10.825 18.0998 10.8022C18.084 10.7844 18.0697 10.7662 18.053 10.7492L8.06807 0.53817C7.37719 -0.168223 6.24467 -0.180831 5.53811 0.509887C4.83189 1.20061 4.81911 2.33346 5.50983 3.03968L14.2718 11.9999L5.50983 20.9604C4.81911 21.6666 4.83189 22.7994 5.53828 23.49C6.24467 24.1809 7.37736 24.1683 8.06807 23.4617L18.053 13.2507C18.0695 13.2338 18.0837 13.2158 18.0993 13.1982C18.1205 13.1749 18.1421 13.152 18.1617 13.1278Z"/></svg>',
+  prev:'<svg viewBox="5 0 13.6 24" aria-hidden="true"><path d="M5.40056 10.8722C5.38233 10.8948 5.3658 10.9182 5.3486 10.9412C5.3302 10.9664 5.31145 10.9911 5.29442 11.017C5.2784 11.041 5.26426 11.0659 5.24961 11.0906C5.23427 11.1166 5.2186 11.1424 5.20463 11.169C5.191 11.1949 5.17924 11.2211 5.16714 11.2473C5.15487 11.2737 5.14193 11.3001 5.13119 11.3272C5.12012 11.3545 5.11075 11.3821 5.10104 11.4099C5.09183 11.4366 5.08195 11.4635 5.07394 11.4906C5.06543 11.5189 5.05895 11.5475 5.05197 11.576C5.04532 11.6034 5.03834 11.6305 5.03288 11.6581C5.02743 11.6869 5.02351 11.7157 5.01942 11.7447C5.01533 11.7726 5.01107 11.8004 5.00835 11.8285C5.00562 11.8571 5.0046 11.8859 5.00324 11.9147C5.00187 11.9432 5 11.9716 5 12.0002C5 12.0285 5.00187 12.0566 5.00324 12.0849C5.0046 12.1139 5.00562 12.1428 5.00835 12.1718C5.01107 12.1997 5.01533 12.2274 5.01942 12.255C5.02351 12.2841 5.02743 12.3132 5.03305 12.3422C5.03834 12.3696 5.04532 12.3967 5.05197 12.4238C5.05895 12.4524 5.06543 12.4812 5.07394 12.5095C5.08195 12.5368 5.09183 12.5633 5.10104 12.5903C5.11075 12.6179 5.12012 12.6458 5.13119 12.6731C5.14193 12.7 5.1547 12.7262 5.16697 12.7525C5.17907 12.7789 5.191 12.8056 5.20463 12.8313C5.2186 12.8578 5.2341 12.8833 5.24927 12.909C5.26409 12.9341 5.2784 12.9591 5.29442 12.9837C5.31128 13.0091 5.33003 13.0336 5.34809 13.0583C5.36546 13.0818 5.38233 13.1053 5.40073 13.1281C5.42016 13.152 5.44145 13.175 5.46241 13.1978C5.47826 13.2156 5.49257 13.2338 5.50926 13.2508L15.4942 23.4618C16.1851 24.1682 17.3176 24.1808 18.0241 23.4901C18.7304 22.7994 18.7431 21.6665 18.0524 20.9603L9.2905 12.0001L18.0524 3.03964C18.7431 2.33342 18.7304 1.20056 18.024 0.510015C17.3176 -0.180874 16.1849 -0.168264 15.4942 0.5383L5.50926 10.7493C5.49274 10.7662 5.4786 10.7842 5.46292 10.8018C5.44179 10.8251 5.42016 10.848 5.40056 10.8722Z"/></svg>',
+  /* PBS.org library icons (Brand Assets): Pause, Play, Volume, Caret-up, Close. Dec 11: every Close, Play, Pause, Menu, Search,
+     Caret-down, Chevron, Shows, My Station, My List, Shop, Fullscreen and Picture in Picture above is the library glyph too */
+  baPause:'<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" width="6.15" height="24"/><rect x="15.42" width="6.15" height="24"/></svg>',
+  baPlay:'<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.1546 11.5696C21.467 11.7716 21.467 12.2285 21.1546 12.4304L3.39086 23.917C3.04982 24.1375 2.60001 23.8927 2.60001 23.4866V0.51338C2.60001 0.107261 3.04982 -0.137537 3.39085 0.0829851L21.1546 11.5696Z"/></svg>',
   baVol:'<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 8.93v6.13c0 .25.1.49.27.66.18.18.41.28.66.28h4.01c.25 0 .49.1.66.27l4.8 4.8c.13.13.3.22.48.26.18.03.37.02.54-.05.17-.07.32-.19.42-.34.1-.15.16-.33.16-.52V3.58c0-.18-.05-.36-.16-.52a.93.93 0 0 0-.42-.34.93.93 0 0 0-1.02.2l-4.8 4.8a.93.93 0 0 1-.66.27H.93a.93.93 0 0 0-.66.28.93.93 0 0 0-.27.66zM18 12a5.98 5.98 0 0 0-1.74-4.22.93.93 0 0 0-1.6.66v7.12a.93.93 0 0 0 1.6.66A5.98 5.98 0 0 0 18 12zM14.67 1.54v.84c0 .19.06.37.16.53.11.15.26.27.43.34a9.34 9.34 0 0 1 6.07 8.75 9.34 9.34 0 0 1-6.07 8.75.93.93 0 0 0-.59.87v.84a.93.93 0 0 0 1.23.89A12 12 0 0 0 24 12 12 12 0 0 0 15.9.65a.93.93 0 0 0-1.23.89z"/></svg>',
   baMute:'<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 8.93v6.13c0 .25.1.49.27.66.18.18.41.28.66.28h4.01c.25 0 .49.1.66.27l4.8 4.8c.13.13.3.22.48.26.18.03.37.02.54-.05.17-.07.32-.19.42-.34.1-.15.16-.33.16-.52V3.58c0-.18-.05-.36-.16-.52a.93.93 0 0 0-.42-.34.93.93 0 0 0-1.02.2l-4.8 4.8a.93.93 0 0 1-.66.27H.93a.93.93 0 0 0-.66.28.93.93 0 0 0-.27.66z"/><path d="M15.4 8.4l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   baCaret:'<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.63 6.14a.55.55 0 0 1 .74 0l11.45 10.28c.37.34.13.96-.37.96H.55c-.5 0-.74-.62-.37-.96z"/></svg>',
-  baClose:'<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.66 12l9.8-9.8a1.3 1.3 0 0 0 0-1.83 1.3 1.3 0 0 0-1.83 0l-9.8 9.97L2.2.54A1.3 1.3 0 0 0 .37.54a1.3 1.3 0 0 0 0 1.83l9.8 9.8-9.8 9.63a1.3 1.3 0 0 0 0 1.83 1.3 1.3 0 0 0 1.83 0L12 13.83l9.8 9.8a1.3 1.3 0 0 0 1.83 0 1.3 1.3 0 0 0 0-1.83z"/></svg>',
+  baClose:'<svg class="ba" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6609 12L23.4602 2.20069C23.9585 1.70242 23.9585 0.871972 23.4602 0.373702C22.9619 -0.124567 22.1315 -0.124567 21.6332 0.373702L11.8339 10.3391L2.20069 0.539792C1.70242 0.0415225 0.871972 0.0415225 0.373702 0.539792C-0.124567 1.03806 -0.124567 1.86851 0.373702 2.36678L10.173 12.1661L0.373702 21.7993C-0.124567 22.2976 -0.124567 23.128 0.373702 23.6263C0.871972 24.1246 1.70242 24.1246 2.20069 23.6263L12 13.827L21.7993 23.6263C22.2976 24.1246 23.128 24.1246 23.6263 23.6263C24.1246 23.128 24.1246 22.2976 23.6263 21.7993L13.6609 12Z"/></svg>',
   /* DS Icon Button (36px, 2px outline) with the Play icon; Pause uses the same frame */
-  ibPlay:'<svg class="ib" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><path d="M24.4 17.57l-9.51-5.96c-.18-.09-.36 0-.36.18v12c0 .18.18.27.36.18l9.51-5.96c.18-.18.18-.36 0-.44z"/></svg>',
-  ibPause:'<svg class="ib" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><rect x="13" y="12" width="3.4" height="12"/><rect x="19.6" y="12" width="3.4" height="12"/></svg>',
+  ibPlay:'<svg class="ib" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><path transform="translate(13 12) scale(.5)" d="M21.1546 11.5696C21.467 11.7716 21.467 12.2285 21.1546 12.4304L3.39086 23.917C3.04982 24.1375 2.60001 23.8927 2.60001 23.4866V0.51338C2.60001 0.107261 3.04982 -0.137537 3.39085 0.0829851L21.1546 11.5696Z"/></svg>',
+  ibPause:'<svg class="ib" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><g transform="translate(12 12) scale(.5)"><rect x="2.5" width="6.15" height="24"/><rect x="15.42" width="6.15" height="24"/></g></svg>',
   heart:'<svg viewBox="0 0 22 18" aria-hidden="true"><path fill="#D6383A" d="M21.76 5.81A5.8 5.8 0 0 0 15.98 0c-1.87 0-3.53.89-4.6 2.28A5.78 5.78 0 0 0 6.78 0 5.8 5.8 0 0 0 1 5.81c0 1.68.7 3.19 1.83 4.24l6.96 7.24s1.54 1.6 3.14 0l6.98-7.2a5.8 5.8 0 0 0 1.85-4.28Z"/></svg>'
 };
 
@@ -1597,12 +1656,13 @@ const byId = (id) => SN(ALL.find(s => s.id === id));
 /* ---------- state ---------- */
 const DEF = {
   page:'home', device:'desktop', notes: window.innerWidth > 900,
-  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', art:'rings', npStyle:'bars', upAudio:'square', upDet:'live', homeTap:'live', liveFloat:'away', backLive:'live', liveMark:'yt', mini:'setting', miniOn:'on', autoplay:'on', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
+  opt:{ homeTile:'A', imagery:'brand', livePlace:'cells', liveClick:'stage', bar:'A', av:'pause', widget:'card', theme:'light', label:'derived', color:'shade', viz:'ambient', badge:'hp', marquee:'once', vizAccent:'coral', panelBg:'bluegray', navLive:'tip', mbar:'simple', density:'std', banner:'lift', player:'float', mplayer:'card', stationPlayer:'bar', upLook:'c', art:'rings', npStyle:'bars', upAudio:'square', upDet:'live', homeTap:'live', liveFloat:'away', backLive:'live', liveMark:'yt', mini:'setting', miniOn:'on', autoplay:'on', npHome:'below', logoSize:'area', logoPad:'trimmed', logoVariant:'chain' },
   scen:{ health:'live', sched:'none', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
 try { const saved = JSON.parse(localStorage.getItem('alsp') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); if (S.opt.liveMark === 'bar') S.opt.liveMark = 'yt';
 if (S.opt.upDet === 'pill') S.opt.upDet = 'live';
+if (!['a', 'b', 'c', 'd', 'd2', 'e'].includes(S.opt.upLook)) S.opt.upLook = 'c';
 if (S.opt.liveFloat === 'always') S.opt.liveFloat = 'away'; Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
 // R8: on a real phone (or any window under 768px) the page is the phone layout. The Desktop/Mobile switch is hidden there,
 // so S.device follows the window; the switch's own choice is kept for wider windows.
@@ -2368,6 +2428,8 @@ function upHTML(kind, st, o) {
     const art = `${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, 12)}`;
     // R10 (Mary, Dec 10): no Details drawer. The whole card is one link to the stream's row on the Live page; play/pause, LIVE and X sit above it.
     const go = S.opt.upDet === 'live';
+    // R10.1 sprint (Dec 11): the five desktop directions from the Figma sprint board. Phones keep the R10 card.
+    if (go && !mob && S.opt.upLook !== 'a') return lookHTML(S.opt.upLook, st, { over, title, sub, pp, ppAttr, toLive, paused, aria, close });
     if (go) {
       const open = toLive ? `<a class="up-open" href="#livestream" data-uplive="${st.id}" aria-label="${esc(over)}: ${esc(title)}. Open on PBS.org Live"></a>` : '';
       return `<div class="up cmp ${sq ? 'sqa' : 'noimg'} ${mob ? 'm-card' : ''} ${toLive ? 'go' : ''} audio ${paused ? 'paused' : ''}" role="region" aria-label="${aria}">
@@ -2396,6 +2458,35 @@ function upHTML(kind, st, o) {
         ${prog}</div>
       <div class="up-meta"><span class="over">${esc(over)}</span>${mob ? mq('t', title, 'b') : `<b class="up-t2" title="${esc(title)}">${esc(title)}</b>`}${mob ? '' : mq('s', sub, 'span', 'l2')}</div>
     </div></div>`;
+}
+// R10.1 sprint looks. B: play on the logo. C: slim row. D: pill, no logo. D2: D as a rounded row. E: ultra-mini, details on hover.
+// Every look keeps R10's rules: the card is one link to the Live page; play/pause, Live and X sit above it.
+function lookHTML(lk, st, x) {
+  const mark = liveOrBack(st, true, S.opt.backLive === 'live');
+  const open = x.toLive ? `<a class="up-open" href="#livestream" data-uplive="${st.id}" aria-label="${esc(x.over)}: ${esc(x.title)}. Open on PBS.org Live"></a>` : '';
+  const tile = (px) => `<div class="up-art ul-art">${field(st, S.opt.imagery === 'art' ? 'art' : 'brand')}${lockup(st, px)}</div>`;
+  const pp = (cls) => `<button class="ul-pp ${cls}" ${x.ppAttr}>${x.pp}</button>`;
+  const stn = `<span class="ul-stn">${esc(x.over)}</span>`;
+  const t = `<b class="ul-t" title="${esc(x.title)}">${esc(x.title)}</b>`;
+  let body = '';
+  switch (lk) {
+    case 'b':
+      body = `<div class="ul-tile">${tile(13)}${pp('ul-pp-tile')}</div><div class="up-meta ul-meta"><span class="over ul-over">${stn}${mark}</span>${t}${x.sub ? `<span class="ul-s">${esc(x.sub)}</span>` : ''}</div>${x.close}`;
+      break;
+    case 'c':
+      body = `${tile(10)}<div class="up-meta ul-meta"><span class="over ul-over">${mark}${stn}</span>${t}</div>${pp('ul-pp-c')}${x.close}`;
+      break;
+    case 'd':
+    case 'd2':
+      body = `${pp('ul-pp-d')}<div class="up-meta ul-meta"><span class="over ul-over">${mark}<span class="ul-stn"><span aria-hidden="true">· </span>${esc(x.over)}</span></span>${t}</div>${x.close}`;
+      break;
+    case 'e':
+      body = `${pp('ul-pp-d')}<div class="up-meta ul-meta"><span class="over ul-over">${stn}${mark}</span></div>${x.close}`;
+      break;
+  }
+  // E: what's playing shows in a read-only card above, on hover or keyboard focus (the link's label already says it for screen readers)
+  const pop = lk === 'e' ? `<div class="ul-pop" aria-hidden="true"><b>${esc(x.title)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ''}</div>` : '';
+  return `<div class="up cmp ul ul-${lk} ${lk === 'c' ? 'ul-chip' : 'ul-txt'} ${x.toLive ? 'go' : ''} ${P.ulPopX ? 'pop-x' : ''} audio ${x.paused ? 'paused' : ''}" role="region" aria-label="${x.aria}">${pop}<div class="up-body">${open}${body}</div></div>`;
 }
 function floatPlayer(el) {
   const st = P.id ? byId(P.id) : null;
@@ -2874,6 +2965,14 @@ const UPD_NOTE = { key:'upDet', title:'Floating player: getting to details', sub
   ['pill','Details button (R7.2)','A labelled Details pill next to pause opens the schedule and the station’s other streams. A thin progress bar runs along the bottom.'],
   ['link','Stream name opens details','The stream name (WXXI CLASSICAL) is a text link that opens the schedule; no Details pill and no progress bar. The card gets quieter and the title gets more room.'] ],
   why:'Mary (Dec 10): the Live page already shows everything the drawer did, each stream’s program and the station’s other streams, so the drawer was a second design for the same information, and the hardest part of the card to build (it changes the card’s height, needs its own focus handling and phone layout). With no schedule as the default, it mostly said “No schedule available.” Making the whole card the way in follows Iko’s suggestion and how people already use mini players in music and video apps, and it gives phones a big target. It’s built as one link with the buttons on top, so screen readers hear “WXXI Jazz: Impressions. Open on PBS.org Live,” then Pause and Close. Earlier, Amy (Dec 4): the card is a lot to take in. Fewer controls make the title the clear first read. The trade-off is that a link styled in caps is easier to miss than a labelled button, so this one is worth a quick check with people. On every floating card the X now sits in the upper-right corner as a 12px icon with a 32px tap area, which frees the controls column for play/pause.' };
+const ULOOK_NOTE = { key:'upLook', title:'Floating player look', sub:'R10.1 sprint, Dec 11 · desktop · play a radio card', opts:[
+  ['a','Current (R10)','Four stacked lines: LIVE badge and stream name, title, subtitle, with pause in its own column and X. 500px wide.',false,'A'],
+  ['b','Play on the logo','Play/pause is a 28px white circle in the corner of the logo tile, like album art in music apps, so the card loses its control column. The station and Live sit quietly above a two-line title, the biggest thing on the card. 380px, close to the 402px video mini player.',false,'B'],
+  ['c','Slim row','Small logo tile, the outlined LIVE chip and the station, the title on one line, then a 40px white play/pause and X. The shortest card with a logo, about 72px tall, and the clearest play/pause.',true,'C'],
+  ['d','Pill, no logo','A rounded pill: play/pause first, then Live and the station, then the title on one line. The most minimal with a title. No station logo, and the pill shape is new to PBS.org.',false,'D'],
+  ['d2','Rounded row, no logo','D with the same 12px corners as the other cards, so it looks like PBS.org’s video mini player instead of a new shape.',false,'D2'],
+  ['e','Ultra-mini, details on hover','Only play/pause, the station, Live and X. Hover or keyboard focus shows what’s playing in a read-only card above it, so nothing on the page moves; Esc hides it. Phones have no hover, so there the title only shows on the Live page.',false,'E'] ],
+  why:'Iko (Dec 11): the R10 card felt clunky: three text sizes and two all-caps labels compete, four lines to scan, and pause floats alone in a wide column. Each direction keeps only what was agreed on (logo, live status, program, play/pause, close) and the R10 rules: the card opens the Live page, and Live is the way back to live when you’re behind (a gray ring; hover for “Skip ahead to live”). B, D, D2 and E use “Live” as text; while you’re behind it gets an outline so it reads as a button, and nothing shifts. The phone card stays as it is for now. All icons are from the PBS.org library.' };
 const LM_NOTE = { key:'liveMark', title:'Behind live', sub:'R10 · play radio, pause, wait, then play again', opts:[
   ['yt','LIVE with a gray dot (Mary, Dec 10)','While you’re behind, the LIVE badge in the floating player and the bottom player keeps its words, and its dot turns from a red dot to a gray ring. Hover or focus it for “Skip ahead to live”; press it to go to live. On the Live page the bar is always there, with one LIVE at its end, so nothing moves when you play or pause. Drag or click the bar, or use the arrow keys, to go back up to 30 minutes; the lighter stretch between the playhead and LIVE is how far live is ahead of you.',true],
   ['bar','LIVE −2:14 and a live bar','While you’re behind, the LIVE badge in the floating player and the bottom player reads LIVE −2:14 with a hollow dot, and the time counts up while you’re paused. In the Live TV player area, a bar shows where you are against the live edge, with the same LIVE −2:14 control at its right end. At the live edge it reads LIVE with a filled red dot. Press LIVE −2:14 to go to live.',true],
@@ -2945,7 +3044,7 @@ function decCard(d) {
 const scenRow = (label, key, opts) => `<label>${label} <span class="seg">${opts.map(([v, l]) => `<button data-scen="${key}" data-val="${v}" aria-pressed="${String(S.scen[key]) === String(v)}">${l}</button>`).join('')}</span></label>`;
 function renderNotes() {
   const box = document.getElementById('notesIn');
-  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, LM_NOTE, ...(S.opt.liveMark === 'dot' ? [BL_NOTE] : []), MINI_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
+  const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, ULOOK_NOTE, LM_NOTE, ...(S.opt.liveMark === 'dot' ? [BL_NOTE] : []), MINI_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
   const seen = new Set();
   box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams start without schedules, since the first version may ship without them; set Schedule data to Full under Scenarios to see real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.', settings:'PBS.org’s Site Settings page, with a new Live Radio switch next to Autoplay. Play radio on the Live page, come here and turn Keep listening in a mini player off, then try going to other pages.' }[S.page]}</p>
     ${(() => { const uniq = decs.filter(d => { if (seen.has(d.key)) return false; seen.add(d.key); return true; });
@@ -3103,6 +3202,9 @@ document.addEventListener('change', (e) => {
   if (e.target.dataset && e.target.dataset.lab === 'boxes') { S.lab.boxes = e.target.checked; render(); }
 });
 document.addEventListener('input', (e) => { if (e.target.id === 'vol') { const was = !!P.vol; P.vol = +e.target.value; if (P.vol) P.lastVol = P.vol; audC.volume = audP.volume = P.vol; if (was !== !!P.vol) document.querySelectorAll('[data-mute]').forEach(b => { b.innerHTML = P.vol ? SVG.baVol : SVG.baMute; b.setAttribute('aria-label', P.vol ? 'Mute' : 'Unmute'); }); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('#bp .up.ul-e')) { P.ulPopX = true; document.querySelector('#bp .up.ul-e').classList.add('pop-x'); } });
+document.addEventListener('pointerout', (e) => { const c = e.target.closest && e.target.closest('#bp .up.ul-e'); if (c && !c.contains(e.relatedTarget)) { P.ulPopX = false; c.classList.remove('pop-x'); } });
+document.addEventListener('focusout', (e) => { const c = e.target.closest && e.target.closest('#bp .up.ul-e'); if (c && !c.contains(e.relatedTarget)) { P.ulPopX = false; c.classList.remove('pop-x'); } });
 document.addEventListener('keydown', (e) => { const rb = e.target.closest && e.target.closest('[role=button][data-expand]'); if (rb && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rb.click(); return; } if (e.key === 'Escape') { if (dialog) { dialog = null; layer(); } else if (P.picker || P.hdrPop || P.navPop || P.npSw || P.mmenu) { P.picker = P.hdrPop = P.navPop = P.npSw = P.mmenu = false; render(); } else if (P.expanded) { P.expanded = false; bottomPlayer(); } } });
 window.addEventListener('hashchange', () => { const p = pageFromHash(); if (p !== S.page) setPage(p); });
 window.addEventListener('resize', () => { if (P.picker) positionPicker(); });
