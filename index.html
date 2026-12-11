@@ -1700,7 +1700,7 @@ const P = { behind:0, pausedAt:0, decOpen:false, npSw:false, navPop:false, shift
 // R7: a video that follows you around the site in the floating player
 const VID = { on:false, kind:null, ch:null, playing:true, pos:0, dur:0, over:'', title:'', sub:'', img:'' };
 const floatMode = () => S.page === 'station' ? S.opt.stationPlayer === 'float' : S.opt.player === 'float';
-const V = { ch:'WXXI', playing:true, auto:true };   // /livestream TV player. auto: it started on its own (autoplay), not because you chose it
+const V = { ch:'WXXI', playing:false, started:false };   // /livestream TV player. Iko (Dec 11): no autoplay; it waits for you to press play
 let stageVisible = false, toastTimer = null;
 const save = () => { try { localStorage.setItem('alsp', JSON.stringify({ opt:S.opt, scen:S.scen, device:userDev })); } catch (e) {} };
 
@@ -2033,12 +2033,12 @@ function footer() {
 function tvPlayer(stn = 'WXXI') {
   const list = TVS[stn]; if (!list.some(c => c.id === V.ch)) V.ch = list[0].id;
   const ch = list.find(c => c.id === V.ch), l = curL(ch);
-  const pausedForAudio = !V.playing && P.id && P.status !== 'idle';
+  const pausedForAudio = !V.playing && V.started && P.id && P.status !== 'idle';
   return `<div class="lv-player" id="hero">
     ${l.img ? `<img class="frame" src="${l.img}" alt="">` : '<div class="frame ph-frame"><span>Video</span></div>'}
     <div class="ov"><div class="lv-meta"><span class="bug">Live TV</span><img src="${ch.logo}" alt="${esc(ch.name)}"><b>${esc(l.show)}</b><span class="lv-sub">${esc(l.ep || '')}</span><span>${remain(l.e).replace(' remaining', ' remaining')}</span></div>
     <div class="lv-ctl"><span>${V.playing ? SVG.pause : SVG.play}</span><span>LIVE</span><span style="margin-left:auto">CC</span><span>1x</span></div></div>
-    ${!V.playing ? `<div class="lv-paused"><div><button class="big" data-watchtv="${ch.id}" aria-label="Watch ${esc(ch.name)}">${SVG.play}</button><p>${pausedForAudio ? `Paused while ${esc(byId(P.id).name)} plays` : `${esc(ch.name)} is paused.`}</p></div></div>` : ''}
+    ${!V.playing ? `<div class="lv-paused"><div><button class="big" data-watchtv="${ch.id}" aria-label="Watch ${esc(ch.name)}">${SVG.play}</button><p>${pausedForAudio ? `Paused while ${esc(byId(P.id).name)} plays` : V.started ? `${esc(ch.name)} is paused.` : `Watch ${esc(ch.name)} live`}</p></div></div>` : ''}
   </div>`;
 }
 function audioStage(st, banner) {
@@ -2343,8 +2343,7 @@ function observeVsrc() {
 function syncVid() {
   if (!floatMode() || S.page !== 'livestream') return;
   const st = P.id ? byId(P.id) : null, audioHero = st && st.station === 'WXXI' && audioActive() && stageMode();
-  // Iko (Dec 11): video that autoplays doesn't count as something you chose, so it doesn't follow you into a floating player
-  if (V.playing && !V.auto && !audioHero) { const ch = TVALL.find(c => c.id === V.ch) || TV[0], l = curL(ch) || {}; Object.assign(VID, { on:true, kind:'live', ch:ch.id, playing:true, over:ch.name, title:l.show || ch.name, sub:l.ep || (l.e ? remain(l.e) : ''), img:l.img || IMG.lwxxi }); }
+  if (V.playing && !audioHero) { const ch = TVALL.find(c => c.id === V.ch) || TV[0], l = curL(ch) || {}; Object.assign(VID, { on:true, kind:'live', ch:ch.id, playing:true, over:ch.name, title:l.show || ch.name, sub:l.ep || (l.e ? remain(l.e) : ''), img:l.img || IMG.lwxxi }); }
   else if (VID.kind === 'live') VID.on = false;
 }
 function startVod() {
@@ -2814,7 +2813,7 @@ function drawViz(c, t) {
 
 /* video vs audio */
 function startVideo(chId, label, navigateTo) {
-  const go = () => { V.auto = false; if (navigateTo) { V.ch = chId || V.ch; V.playing = true; setPage('livestream'); } else { V.ch = chId || V.ch; V.playing = true; render(); } };
+  const go = () => { V.started = true; if (navigateTo) { V.ch = chId || V.ch; V.playing = true; setPage('livestream'); } else { V.ch = chId || V.ch; V.playing = true; render(); } };
   const audioOn = P.id && (P.status === 'playing' || P.status === 'connecting');
   if (chId === 'vod' && floatMode()) { startVod(); return; }
   if (!audioOn) { if (chId === 'vod') { toast('Video would start here (outside this prototype)'); return; } go(); return; }
@@ -3073,7 +3072,7 @@ function renderNotes() {
       <li><b>Never sound without a control.</b> If radio would keep playing with no control on screen, it stops instead, with a message saying why.</li></ol>
     <h3>Video and radio</h3><ol>
       <li><b>One sound at a time.</b> Starting a live channel or a video pauses radio, and the floating player turns into the video player. Starting radio stops the video.</li>
-      <li><b>Autoplay isn’t a choice.</b> The Live TV player starts on its own when you open the Live page. That doesn’t count as you choosing to watch: leave the page or scroll past it and it stops, with no floating video player. Only a channel or video you start yourself follows you.</li>
+      <li><b>No autoplay.</b> Nothing plays when the Live page opens. The Live TV player waits for you to press play, so the floating player only ever shows something you started.</li>
       <li><b>Paused radio stays where you left it.</b> Press play to pick up from there, behind live. ${S.opt.liveMark === 'yt' ? 'The LIVE badge’s dot turns gray and the badge dims; press LIVE to go to live.' : 'The LIVE badge’s dot turns gray; press Back to live to go to live.'}</li>
       <li><b>Audio or video comes from the data.</b> Each live stream carries an audio or video flag (the flag Jeff needs for connected TV), so the players know to show station art and the live bar for audio and the picture for video.</li>
       <li><b>The radio switch is for radio.</b> The video mini player keeps its own rules. Whether one switch should cover both is an open question.</li></ol></section>` : ''}
