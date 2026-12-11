@@ -1492,8 +1492,8 @@ button.up-art:focus-visible{outline:2px solid var(--white);outline-offset:2px}
     <div class="seg" role="group" aria-label="Page">
       <button data-page="home">PBS.org Home</button>
       <button data-page="livestream">PBS.org Live</button>
-      <button data-page="station">Station site</button>
       <button data-page="settings">Site Settings</button>
+      <button data-page="station">Station site</button>
       <button data-page="lab">Logo lab</button>
     </div>
     <div class="seg pt-dev" role="group" aria-label="Device">
@@ -1667,7 +1667,7 @@ const DEF = {
   scen:{ health:'live', sched:'none', names:'typical', streams:2, events:'off', banners:'none', pops:'none' }
 };
 let S = JSON.parse(JSON.stringify(DEF));
-try { const saved = JSON.parse(localStorage.getItem('alsp') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); if (S.opt.liveMark === 'bar') S.opt.liveMark = 'yt';
+try { const saved = JSON.parse(localStorage.getItem('alsp') || 'null'); if (saved) { Object.assign(S.opt, saved.opt || {}); if (['bar','dot'].includes(S.opt.liveMark)) S.opt.liveMark = 'yt';   // Iko (Dec 11): Gray dot only is retired too
 if (S.opt.upDet === 'pill') S.opt.upDet = 'live';
 if (!['a', 'b', 'c', 'd', 'd2', 'e'].includes(S.opt.upLook)) S.opt.upLook = 'c';
 if (S.opt.liveFloat === 'always') S.opt.liveFloat = 'away'; Object.assign(S.scen, saved.scen || {}); if (saved.device) S.device = saved.device; } } catch (e) {}
@@ -1683,7 +1683,7 @@ if (!['card', 'embed', 'header', 'below'].includes(S.opt.widget)) S.opt.widget =
 const ARCHIVE = /(^|[?&#])archive\b/.test(location.search + '&' + location.hash.slice(1));
 const RETIRED = { homeTile:['B','C'], navLive:['radio','tv','live'], av:['ask','end'], bar:['B','C','D'], marquee:['loop','off'], panelBg:['navy'],
   imagery:['art','scenery'], color:['station','genre'], logoSize:['box','height'], logoPad:['delivered'], logoVariant:['white','wcob'],
-  vizAccent:['purple','yellow'], livePlace:['section','grid'], liveClick:['banner','bar','drawer'], theme:['brand'], badge:['radio','dot'], art:['mesh','liquid','plain'], liveMark:['bar'],
+  vizAccent:['purple','yellow'], livePlace:['section','grid'], liveClick:['banner','bar','drawer'], theme:['brand'], badge:['radio','dot'], art:['mesh','liquid','plain'], liveMark:['bar','dot'],
   // R10 cleanup (Iko, Dec 10)
   player:['bar'], upLook:['a','b','d','d2'], upAudio:['video','none'], upDet:['pill','link'], mplayer:['dock'], homeTap:['here'], liveFloat:['always'],
   npHome:['replace'], npStyle:['badge'], mbar:['full','mini'], banner:['yield','none'], label:['full','logo'], viz:['rings','wave','still'] };
@@ -3033,7 +3033,7 @@ const PLAYER_NOTE = { key:'bar', title:'Bottom player', sub:'Persists across pag
   why:'People already use the PBS video player, so the same icons in the same places mean nothing new to learn. There’s no seek bar: live radio can’t be scrubbed, and pause means stop and rejoin live.' };
 
 // Decided items read as notes, not options: no letters, badges or buttons.
-const DECIDED_IN = { ...Object.fromEntries(['player','upAudio','mplayer','homeTap','art','npHome','npStyle','mbar','banner','label','viz'].map(k => [k, 'R10 · Dec 10 (Iko)'])), upDet:'R10 · Dec 10 (Mary, Iko)', liveFloat:'R10 · Dec 10 (Mary)', navLive:'R7 · Dec 3 (Mary’s suggestion)', badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20' };
+const DECIDED_IN = { ...Object.fromEntries(['player','upAudio','mplayer','homeTap','art','npHome','npStyle','mbar','banner','label','viz'].map(k => [k, 'R10 · Dec 10 (Iko)'])), upDet:'R10 · Dec 10 (Mary, Iko)', liveFloat:'R10 · Dec 10 (Mary)', navLive:'R7 · Dec 3 (Mary’s suggestion)', badge:'R2 UI fixes · Nov 20', livePlace:'R2 · Nov 20', imagery:'R4 · Nov 20', liveMark:'R10.1 · Dec 11 (Mary, Iko)' };
 const isDecided = (d) => d.opts.filter(o => !isRetired(d.key, o[0])).length === 1;
 function decNote(d) {
   const o = d.opts.find(x => !isRetired(d.key, x[0]));
