@@ -20,6 +20,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 - Notes panel: the "Real data: …" footer is gone.
 - Notes panel: the Recommended badge's text is Midnight on yellow again (13.5:1). A general rule for option text had turned it gray (1.95:1, failing contrast).
 - Notes panel (Mary, Dec 11): each option's description is hidden behind a "Details" toggle, like "Why", so a note shows just the option names until you open it. What you open stays open.
+- Notes panel (Iko, Dec 14): the gray status line under each note's title (e.g. "Dec 9 status · play radio on Live, then go to another page") moved inside "Why", so the header is just the title.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
