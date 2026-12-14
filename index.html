@@ -3115,9 +3115,8 @@ function renderNotes() {
       <li><b>Paused radio stays where you left it.</b> Press play to pick up from there, behind live. ${S.opt.liveMark === 'yt' ? 'The LIVE badge’s dot turns gray and the badge dims; press LIVE to go to live.' : 'The LIVE badge’s dot turns gray; press Back to live to go to live.'}</li>
       <li><b>Audio or video comes from the data.</b> Each live stream carries an audio or video flag (the flag Jeff needs for connected TV), so the players know to show station art and the live bar for audio and the picture for video.</li>
       <li><b>The radio switch is for radio.</b> The video mini player keeps its own rules. Whether one switch should cover both is an open question.</li></ol></details>` : ''}
-    <h4 class="n-h">Scenarios</h4>
-    <p class="n-intro" style="margin-top:-6px">Scenarios change what the prototype pretends is happening. Pick one, then press play on a radio stream (a home page radio tile, a radio row on Live TV, or the station widget). Your choice stays until you change it or press “Use recommended.”</p>
-    <section class="dec scen">
+    <details class="dec rules scen" data-open-k="scen" ${OPEN.has('scen') ? 'open' : ''}><summary><h3>Scenarios</h3></summary>
+      <p class="scen-h" style="margin:0 0 4px">Scenarios change what the prototype pretends is happening. Pick one, then press play on a radio stream (a home page radio tile, a radio row on Live TV, or the station widget). Your choice stays until you change it or press “Use recommended.”</p>
       ${scenRow('Stream health', 'health', [['live','Live'],['offline','Offline'],['stall','Drops'],['ad','Ad first'],['unsupported','Format']])}
       <p class="scen-h">${{ live:'Plays normally.', offline:'The stream doesn’t answer.', stall:'Plays, drops after 5 seconds, then reconnects.', ad:'Triton streams can play a pre-roll ad on connect. The API reports “Ad break.”', unsupported:'An AAC-only stream on a browser without AAC (7 stations offer only AAC).' }[S.scen.health]} Press play to see it.</p>
       ${scenRow('Schedule data', 'sched', [['normal','Full'],['gap','Gap now'],['none','None']])}
@@ -3135,7 +3134,7 @@ function renderNotes() {
       <label>Program change <button class="pt-btn" data-shiftdemo="1">${P.shift ? 'Back to now' : 'Preview next program'}</button></label>
       <p class="scen-h">While WXXI News or WTJX FM is playing, jumps to the next program so you can see the title change in the player and bottom player.</p>
       <label>Reset choices <button class="pt-btn" data-reset="1">Use recommended</button></label>
-    </section>`;
+    </details>`;   // R10.1: Scenarios collapse like the rules boxes (Iko)
 }
 
 /* ---------- render ---------- */
