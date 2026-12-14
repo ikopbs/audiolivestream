@@ -22,6 +22,11 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 - Notes panel (Mary, Dec 11): each option's description is hidden behind a "Details" toggle, like "Why", so a note shows just the option names until you open it. What you open stays open.
 - Notes panel (Iko, Dec 14): the gray status line under each note's title (e.g. "Dec 9 status · play radio on Live, then go to another page") moved inside "Why", so the header is just the title.
 - Notes panel (Iko, Dec 14): Scenarios is a collapsible box like the rules boxes, closed at first; once opened it stays open.
+- Safari on iPhone (Mary, Dec 14: "buggy on mobile"):
+  - Mary's link now starts with a doctype. GitHub Pages served the page without one, so Safari drew it in quirks mode, slightly differently from the preview artifact (which adds one).
+  - On iPhone and iPad, radio plays from a plain audio element instead of going through Web Audio. Through Web Audio, the phone's silent switch muted it, and the backup player that started after a failed first try was blocked as not coming from a tap; the player said "playing" with no sound. The radio art animates on its own there instead of following the sound.
+  - The Logo lab station picker uses 16px text on phones, so iPhone no longer zooms the page in when you tap it.
+  - The desktop Live menu's blur has Safari's prefix.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
