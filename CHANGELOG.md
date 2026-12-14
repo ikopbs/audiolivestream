@@ -18,7 +18,10 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
 - Notes panel: the Sound chip is gone. Each option's "Why" rationale and the two rules boxes ("How the floating player avoids other popups", "When the floating player shows up") start collapsed; what you open stays open.
 - Turning off the floating player: Always on (R7 to R9) is retired (in ?archive), leaving the Site Settings switch and the Mini player button.
 - Notes panel: the "Real data: …" footer is gone.
+- Notes panel: the Recommended badge's text is Midnight on yellow again (13.5:1). A general rule for option text had turned it gray (1.95:1, failing contrast).
 - Notes panel (Mary, Dec 11): each option's description is hidden behind a "Details" toggle, like "Why", so a note shows just the option names until you open it. What you open stays open.
+- Notes panel (Iko, Dec 14): the gray status line under each note's title (e.g. "Dec 9 status · play radio on Live, then go to another page") moved inside "Why", so the header is just the title.
+- Notes panel (Iko, Dec 14): Scenarios is a collapsible box like the rules boxes, closed at first; once opened it stays open.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.

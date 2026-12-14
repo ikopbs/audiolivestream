@@ -1484,6 +1484,9 @@ button.up-art:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 .opt b{font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .opt span{font-size:12px;line-height:1.45;color:var(--pt-sub);display:block;margin-top:2px}
 .rec{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--midnight);background:var(--yellow);border-radius:3px;padding:1px 5px}
+/* the badge sits inside .opt, whose span rule (gray, 12px, block) was winning: gray on yellow is 1.95:1. Midnight on yellow is 13.5:1 */
+.opt .rec{display:inline-block;margin-top:0;font-size:10px;line-height:1.4;color:var(--midnight)}
+.why-sub{font-size:12px;line-height:1.45;color:var(--pt-sub);margin:0 0 8px}
 .why{font-size:12.5px;line-height:1.5;color:var(--pt-text);margin:0;border-left:2px solid var(--yellow);padding-left:10px}
 .why-d summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:700;color:var(--pt-sub);list-style:none;border-radius:4px}
 .why-d summary::-webkit-details-marker,details.dec.rules>summary::-webkit-details-marker{display:none}
@@ -3076,10 +3079,10 @@ function decCard(d) {
   const live = all.filter(x => !x.ret), ret = all.filter(x => x.ret), decided = live.length === 1;
   if (decided && !ARCHIVE) return '';   // R3: only open choices are listed; decisions are in CHANGELOG.md and ?archive
   const btn = (x, extra) => `<button class="opt ${extra}" data-opt="${d.key}" data-val="${x.o[0]}" aria-pressed="${S.opt[d.key] === x.o[0]}"><span class="k">${x.k}</span><span><b>${x.o[1]}${x.o[3] && !decided && !x.ret ? '<span class="rec">Recommended</span>' : ''}</b>${x.o[2] ? `<span class="opt-d">${x.o[2]}</span>` : ''}</span></button>`;
-  return `<section class="dec"><h3>${d.title}${decided ? '<span class="dec-tag">Decided</span>' : d.sub ? `<small>${d.sub}</small>` : ''}</h3>
+  return `<section class="dec"><h3>${d.title}${decided ? '<span class="dec-tag">Decided</span>' : ''}</h3>
     <div class="opts">${live.map(x => btn(x, decided ? 'decided' : '')).join('')}${ARCHIVE && ret.length ? `<p class="n-ret">Retired</p>${ret.map(x => btn(x, 'retired')).join('')}` : ''}</div>
     ${all.some(x => x.o[2]) ? `<details class="why-d det-d" data-open-k="det-${d.key}" ${OPEN.has('det-' + d.key) ? 'open' : ''}><summary>Details</summary></details>` : ''}
-    ${d.why ? `<details class="why-d" data-open-k="why-${d.key}" ${OPEN.has('why-' + d.key) ? 'open' : ''}><summary>Why</summary><p class="why">${d.why}</p></details>` : ''}</section>`;
+    ${d.why || d.sub ? `<details class="why-d" data-open-k="why-${d.key}" ${OPEN.has('why-' + d.key) ? 'open' : ''}><summary>Why</summary>${d.sub && !decided ? `<p class="why-sub">${d.sub}</p>` : ''}${d.why ? `<p class="why">${d.why}</p>` : ''}</details>` : ''}</section>`;   // R10.1: subtitles live under Why (Iko)
 }
 // Iko (Dec 11): rationale and rules start collapsed; what you open stays open across re-renders
 const OPEN = new Set();
@@ -3112,9 +3115,8 @@ function renderNotes() {
       <li><b>Paused radio stays where you left it.</b> Press play to pick up from there, behind live. ${S.opt.liveMark === 'yt' ? 'The LIVE badge’s dot turns gray and the badge dims; press LIVE to go to live.' : 'The LIVE badge’s dot turns gray; press Back to live to go to live.'}</li>
       <li><b>Audio or video comes from the data.</b> Each live stream carries an audio or video flag (the flag Jeff needs for connected TV), so the players know to show station art and the live bar for audio and the picture for video.</li>
       <li><b>The radio switch is for radio.</b> The video mini player keeps its own rules. Whether one switch should cover both is an open question.</li></ol></details>` : ''}
-    <h4 class="n-h">Scenarios</h4>
-    <p class="n-intro" style="margin-top:-6px">Scenarios change what the prototype pretends is happening. Pick one, then press play on a radio stream (a home page radio tile, a radio row on Live TV, or the station widget). Your choice stays until you change it or press “Use recommended.”</p>
-    <section class="dec scen">
+    <details class="dec rules scen" data-open-k="scen" ${OPEN.has('scen') ? 'open' : ''}><summary><h3>Scenarios</h3></summary>
+      <p class="scen-h" style="margin:0 0 4px">Scenarios change what the prototype pretends is happening. Pick one, then press play on a radio stream (a home page radio tile, a radio row on Live TV, or the station widget). Your choice stays until you change it or press “Use recommended.”</p>
       ${scenRow('Stream health', 'health', [['live','Live'],['offline','Offline'],['stall','Drops'],['ad','Ad first'],['unsupported','Format']])}
       <p class="scen-h">${{ live:'Plays normally.', offline:'The stream doesn’t answer.', stall:'Plays, drops after 5 seconds, then reconnects.', ad:'Triton streams can play a pre-roll ad on connect. The API reports “Ad break.”', unsupported:'An AAC-only stream on a browser without AAC (7 stations offer only AAC).' }[S.scen.health]} Press play to see it.</p>
       ${scenRow('Schedule data', 'sched', [['normal','Full'],['gap','Gap now'],['none','None']])}
@@ -3132,7 +3134,7 @@ function renderNotes() {
       <label>Program change <button class="pt-btn" data-shiftdemo="1">${P.shift ? 'Back to now' : 'Preview next program'}</button></label>
       <p class="scen-h">While WXXI News or WTJX FM is playing, jumps to the next program so you can see the title change in the player and bottom player.</p>
       <label>Reset choices <button class="pt-btn" data-reset="1">Use recommended</button></label>
-    </section>`;
+    </details>`;   // R10.1: Scenarios collapse like the rules boxes (Iko)
 }
 
 /* ---------- render ---------- */
