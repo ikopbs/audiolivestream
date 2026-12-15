@@ -27,6 +27,11 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
   - On iPhone and iPad, radio plays from a plain audio element instead of going through Web Audio. Through Web Audio, the phone's silent switch muted it, and the backup player that started after a failed first try was blocked as not coming from a tap; the player said "playing" with no sound. The radio art animates on its own there instead of following the sound.
   - The Logo lab station picker uses 16px text on phones, so iPhone no longer zooms the page in when you tap it.
   - The desktop Live menu's blur has Safari's prefix.
+- Phone and floating player (Mary, Dec 15):
+  - No progress line along the bottom of the floating radio player. It made the card jumpy.
+  - The floating card's LIVE chip uses the dot on phones too, the same as the player area: coral when you're live, gray when you're behind. No headphones, so tapping it no longer flashes red and then turns into headphones.
+  - On phones, the logo in the Live page player area is sized for its 64px tile, the same as the floating card, and drops the tiny frequency line ("Online stream", "91.5 FM"). That's already written next to it.
+  - The headphones next to "WXXI Live Radio" on the Live page are 16px on phones, the same size as the red dot next to "WXXI Live TV Schedule".
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
