@@ -949,9 +949,9 @@ html,body{max-width:100%;overflow-x:hidden}
 /* ===== R6 (Nov 30 comments + R4 UI notes) ===== */
 /* radio heading in the grid: same as "Live TV Schedule" (h2, PBS Sans 700, Fog) with a red icon, like the red dot and Live Events bolt */
 .grid-h{display:flex;align-items:center;gap:10px;margin:36px 0 18px;font-size:22px;font-weight:700;line-height:1.25;color:var(--fog);position:sticky;left:0;width:max-content}
-.grid-h svg{width:16px;height:16px;fill:var(--red);flex:none}
+.grid-h svg{width:20px;height:20px;fill:var(--red);flex:none;margin:-2px}   /* Mary (Dec 15): the glyph itself is 16px, the same as the red dot (it fills 9.8 of the icon's 12 units) */
 .row-h .bolt{width:20px;height:20px;fill:var(--red);flex:none}
-@container dev (max-width:767px){.grid-h{font-size:16px;margin:28px 0 12px}.grid-h svg{width:16px;height:16px}.row-h .bolt{width:14px;height:14px}}
+@container dev (max-width:767px){.grid-h{font-size:16px;margin:28px 0 12px}.grid-h svg{width:20px;height:20px}.row-h .bolt{width:14px;height:14px}}
 /* scrollbars: dotorg-next's schedule pattern (Fog thumb on dark, Slate thumb on light; rail = the surface) */
 .sch-scroll{--sb-thumb:var(--fog);scrollbar-width:auto;scrollbar-color:var(--sb-thumb) transparent}
 .bp.th-light .sch-scroll{--sb-thumb:var(--slate)}
@@ -1380,6 +1380,12 @@ button.mm-i:hover{color:var(--pebble)}
 .up.cmp.go .up-ctl,.up.cmp.go .up-x,.up.cmp.go .up-ppr{position:relative;z-index:2}
 #bp .up.cmp.go .up-x{position:absolute;z-index:3}
 .up.cmp.go .up-ctl{pointer-events:none}.up.cmp.go .up-ctl button{pointer-events:auto}
+/* Mary (Dec 15): phone card X sits in the row beside play/pause, as on desktop, and both get 44px tap areas,
+   so a tap slightly off the play icon no longer lands on the card's link to the Live page */
+#bp .up.cmp.m-card .up-body{padding-right:6px;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:12px}
+#bp .up.cmp.m-card .up-ctl{flex:none}
+#bp .up.cmp.m-card .up-ppb{width:44px;height:44px}
+#bp .up.cmp.m-card.go .up-x,#bp .up.cmp.m-card .up-x{position:relative;top:auto;right:auto;width:44px;height:44px;flex:none;margin-left:-6px}
 /* ===== R10.1 sprint (Dec 11): floating player looks B, C, D, D2, E (desktop) ===== */
 #bp .up.ul{width:380px;border-radius:12px}
 #bp .up.ul-c{width:420px}
@@ -2057,7 +2063,7 @@ function pageSettings() {
       <div class="set-prof"><span class="set-av" aria-hidden="true">AR</span><div><b>Alex Rivera</b><span><i aria-hidden="true"></i>WXXI Passport Member</span><em>Edit Account ›</em></div></div>
       <div class="set-prefs">
         <div class="set-p"><h2>Autoplay</h2><p>Change your preferences for the next video autoplaying while streaming on this site.</p>${tg('autoplay', 'Autoplay next video')}</div>
-        ${S.opt.mini === 'setting' ? `<div class="set-p"><h2>Live Radio<span class="set-new">New</span></h2><p>Keep live radio playing in a mini player while you browse PBS.org. When this is off, radio plays only on the Live page and stops when you leave it.</p>${tg('miniOn', 'Keep listening in a mini player')}</div>` : ''}
+        ${S.opt.mini === 'setting' ? `<div class="set-p"><h2>Mini Player<span class="set-new">New</span></h2><p>Keep live radio playing in a mini player while you browse PBS.org. When this is off, radio plays only on the Live page and stops when you leave it.</p>${tg('miniOn', 'Keep listening in a mini player')}</div>` : ''}
         <div class="set-p soon"><h2>More Settings Coming Soon</h2><p>Come back soon to change even more preferences.</p></div>
       </div>
     </main>
@@ -3103,7 +3109,7 @@ function renderNotes() {
   const box = document.getElementById('notesIn');
   const decs = (S.page === 'lab' ? [...NOTES.lab, LABEL_NOTE, COLOR_NOTE] : [...(S.page === 'home' ? [...NOTES.home, NAV_NOTE, ...NOTES.home2] : S.page === 'livestream' ? [...NOTES.livestream, DENSITY_NOTE, NAV_NOTE] : NOTES[S.page]), BADGE_NOTE, ...(S.page === 'station' ? [STP_NOTE] : [UP_NOTE]), UPA_NOTE, UPD_NOTE, ULOOK_NOTE, LM_NOTE, ...(S.opt.liveMark === 'dot' ? [BL_NOTE] : []), MINI_NOTE, UPM_NOTE, ...(S.page === 'station' ? [] : [HT_NOTE, LF_NOTE]), ART_NOTE, NPH_NOTE, NPS_NOTE, PLAYER_NOTE, MBAR_NOTE, BANNER_NOTE, MARQUEE_NOTE, PANEL_NOTE, IMAGERY_NOTE, LABEL_NOTE, COLOR_NOTE, ...NOTES.lab]).filter(d => d.key !== '_moved');
   const seen = new Set();
-  box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams start without schedules, since the first version may ship without them; set Schedule data to Full under Scenarios to see real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.', settings:'PBS.org’s Site Settings page, with a new Live Radio switch next to Autoplay. Play radio on the Live page, come here and turn Keep listening in a mini player off, then try going to other pages.' }[S.page]}</p>
+  box.innerHTML = `<p class="n-intro">${{ home:'PBS.org home, localized to WXXI. Press a radio tile to start the bottom player, then move between pages.', livestream:'pbs.org/livestream for WXXI. Radio streams start without schedules, since the first version may ship without them; set Schedule data to Full under Scenarios to see real program schedules.', station:'WTJX’s Bento site with the Bento station header. WTJX has two streams: FM 93.1 and AFRO (HD2). AFRO publishes no schedule, so it shows the stream’s frequency instead of a program. Option B shows wtjx.org’s Live Stream page; the others show the home page.', lab:'Every station with radio, in every place a logo appears. Use the filters to find problem logos, and the choices below to fix them.', settings:'PBS.org’s Site Settings page, with a new Mini Player switch next to Autoplay. Play radio on the Live page, come here and turn Keep listening in a mini player off, then try going to other pages.' }[S.page]}</p>
     ${(() => { const uniq = decs.filter(d => { if (seen.has(d.key)) return false; seen.add(d.key); return true; });
         if (ARCHIVE) return uniq.map(decCard).join('');
         const done = uniq.filter(isDecided);
