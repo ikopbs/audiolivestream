@@ -1386,6 +1386,9 @@ button.mm-i:hover{color:var(--pebble)}
 #bp .up.cmp.m-card .up-ctl{flex:none}
 #bp .up.cmp.m-card .up-ppb{width:44px;height:44px}
 #bp .up.cmp.m-card.go .up-x,#bp .up.cmp.m-card .up-x{position:relative;top:auto;right:auto;width:44px;height:44px;flex:none;margin-left:-6px}
+/* Mary (Dec 15, round 3): iPhone Safari snaps a tap to the nearest link, and the card link sat under play/pause and X,
+   so taps on the icons could open the Live page. The link now stops 6px short of the controls (they start 100px from the right). */
+#bp .up.cmp.m-card.go .up-open{right:106px}
 /* ===== R10.1 sprint (Dec 11): floating player looks B, C, D, D2, E (desktop) ===== */
 #bp .up.ul{width:380px;border-radius:12px}
 #bp .up.ul-c{width:420px}
@@ -2791,7 +2794,7 @@ function closeToStage() { stopAudioEl(); clearTimeout(miniTipT); Object.assign(P
 function stopAudio(close) { stopAudioEl(); P.shift = 0; if (close) { P.id = null; P.status = 'idle'; P.closed = false; P.expanded = false; P.drawer = false; P.behind = 0; P.pausedAt = 0; P.mini = false; P.miniTip = false; } else { P.status = 'stopped'; P.pausedAt = Date.now(); } render(); }
 // R8: pausing a live stream works like the Live TV player: play picks up where you paused, and "Back to live" jumps to the live edge.
 function goLive() { if (!P.id) return; P.behind = 0; P.pausedAt = 0; startAudio(P.id); }
-function togglePlay(id, isSwitch) {
+function togglePlay(id, isSwitch, noScroll) {
   if (P.id === id && isPlaying(id)) { stopAudio(false); return; }
   const resume = P.id === id && P.status === 'stopped' && P.pausedAt;
   P.behind = resume ? (P.behind || 0) + (Date.now() - P.pausedAt) : 0; P.pausedAt = 0;
@@ -2800,6 +2803,8 @@ function togglePlay(id, isSwitch) {
   P.picker = false; P.npSw = false;
   if (S.page === 'livestream' && S.opt.liveClick === 'drawer' && !isSwitch) P.drawer = true;
   startAudio(id);
+  // Mary (Dec 15): play/pause in the floating player only controls playback; it never scrolls the page
+  if (noScroll) return;
   if (S.page === 'livestream' && stageMode() && byId(id).station === 'WXXI') { document.getElementById('vp').scrollTo({ top:0 }); }
   if (embedOn() && stageMode()) { requestAnimationFrame(() => { const vp = document.getElementById('vp'), el = document.querySelector('#page .embed'); if (el) vp.scrollTop = Math.min(vp.scrollTop, el.getBoundingClientRect().top - vp.getBoundingClientRect().top + vp.scrollTop - 16); }); }
 }
@@ -3234,7 +3239,11 @@ document.addEventListener('click', (e) => {
   // R10 (Mary, Dec 10): on the Live page, closing the floating player stops the radio but leaves the player area on that stream (stopped, ready to play from live) instead of swapping back to Live TV.
   if (d.upclose) { return upExit(() => { P.expanded = false; if (VID.on) { closeVid(); } else if (keepsStage()) { closeToStage(); } else { stopAudio(true); } }); }
   if (d.vidpp) { VID.playing = !VID.playing; if (VID.kind === 'live') V.playing = VID.playing; return render(); }
-  if (d.uplive) { e.preventDefault(); return goStream(d.uplive); }
+  if (d.uplive) { e.preventDefault();
+    // a tap that lands on the card link but within 12px of play/pause or X counts as that control (iPhone tap snapping)
+    const near = [...t.closest('.up').querySelectorAll('[data-play],[data-vidpp],[data-upclose]')].find(c => { const r = c.getBoundingClientRect(); return e.clientX > r.left - 12 && e.clientX < r.right + 12 && e.clientY > r.top - 12 && e.clientY < r.bottom + 12; });
+    if (near) { near.click(); return; }
+    return goStream(d.uplive); }
   if (d.upret) { const k = VID.on ? VID.kind : 'audio'; P.expanded = false; setPage(k === 'vod' ? 'home' : 'livestream'); if (k === 'live') { V.playing = true; } return; }
   if (d.upch) { V.ch = d.upch; VID.ch = d.upch; const ch = TV.find(c => c.id === d.upch), l = curL(ch) || {}; Object.assign(VID, { over:ch.name, title:l.show || ch.name, sub:l.ep || (l.e ? remain(l.e) : ''), img:l.img || IMG.lwxxi, playing:true }); return bottomPlayer(); }
   if (d.promox) { P.promoX = true; return S.device === 'mobile' ? render() : renderBanners(); }
@@ -3247,7 +3256,7 @@ document.addEventListener('click', (e) => {
   if (d.wsel) { const cur = d.wsel; if (P.id && byId(P.id).station === 'WTJX' && isPlaying(P.id)) startAudio(cur); else { P.id = cur; P.status = 'idle'; render(); } return; }
   // R8.1 (Iko, Dec 4): a radio tile on the PBS.org home page opens the Live page and plays there (a tile for a stream that's already on just goes to the Live page)
   if (d.play && S.page === 'home' && (S.opt.homeTap === 'live' || (floatMode() && miniOff())) && t.classList.contains('tile')) { e.preventDefault(); setPage('livestream'); if (!isPlaying(d.play)) togglePlay(d.play); return; }
-  if (d.play) { e.preventDefault(); return togglePlay(d.play, !!d.switch); }
+  if (d.play) { e.preventDefault(); return togglePlay(d.play, !!d.switch, !!t.closest('#bp')); }
   if (d.expand) { if (e.target.closest('[data-play],[data-closebar],[data-mute],input')) return; P.expanded = !P.expanded; return bottomPlayer(); }
   if (d.closebar) { stopAudio(true); return; }
   if (d.closedrawer) { P.drawer = false; return layer(); }
