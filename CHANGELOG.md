@@ -35,6 +35,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
   - Phone floating card: the X sits in the row beside play/pause, as on desktop. Both have 44px tap areas (play was 32px), so a tap slightly off the play icon plays the radio instead of opening the Live page.
   - Site Settings: the new section is called "Mini Player", since the switch turns off the floating player, not live radio.
   - The radio heading on the Live TV page reads "WXXI Live Radio Schedule", to match "WXXI Live TV Schedule" above it.
+  - Play and pause in the floating player only control playback. On the Live page they no longer scroll you back up to the player area, and on iPhone a tap on the icons can't open the Live page.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
