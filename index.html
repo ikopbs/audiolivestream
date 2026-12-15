@@ -2148,7 +2148,7 @@ function grid(stn = 'WXXI') {
   const tl = [0, 30, 60, 90].map(m => `<span style="left:calc(var(--chw) + var(--ppm)*${m} + 8px)">${fmtS(t0 + m * 60000, STN[stn].tz)}</span>`).join('');
   return `<div class="grid-scroll"><div class="grid"><div class="tl"><span class="day">Wed 11/18 ▾</span>${tl}<i class="nowm" style="left:calc(var(--chw) + var(--ppm)*5)"></i></div>
     ${tvRows}
-    ${(S.opt.livePlace === 'grid' || S.opt.livePlace === 'cells') && sts.length ? `<h2 class="grid-h">${SVG.head}${stn} Live Radio</h2>${radioRows}` : ''}
+    ${(S.opt.livePlace === 'grid' || S.opt.livePlace === 'cells') && sts.length ? `<h2 class="grid-h">${SVG.head}${stn} Live Radio Schedule</h2>${radioRows}` : ''}
   </div></div>`;
 }
 function radioSection(stn = 'WXXI') {

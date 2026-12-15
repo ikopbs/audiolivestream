@@ -34,6 +34,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
   - The headphones next to "WXXI Live Radio" are now as big as the red dot next to "WXXI Live TV Schedule" on phones and desktop. The icon was 16px, but the headphones themselves only filled about 13px of it. The icon is now 20px, so the drawing is 16px.
   - Phone floating card: the X sits in the row beside play/pause, as on desktop. Both have 44px tap areas (play was 32px), so a tap slightly off the play icon plays the radio instead of opening the Live page.
   - Site Settings: the new section is called "Mini Player", since the switch turns off the floating player, not live radio.
+  - The radio heading on the Live TV page reads "WXXI Live Radio Schedule", to match "WXXI Live TV Schedule" above it.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
