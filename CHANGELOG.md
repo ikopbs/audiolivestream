@@ -32,6 +32,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
   - The floating card's LIVE chip uses the dot on phones too, the same as the player area: coral when you're live, gray when you're behind. No headphones, so tapping it no longer flashes red and then turns into headphones.
   - On phones, the logo in the Live page player area is sized for its 64px tile, the same as the floating card, and drops the tiny frequency line ("Online stream", "91.5 FM"). That's already written next to it.
   - The headphones next to "WXXI Live Radio" on the Live page are 16px on phones, the same size as the red dot next to "WXXI Live TV Schedule".
+  - Floating player look E (Ultra-mini) now switches on phones too: a small pill in the lower-right corner, 12px from the edges. C on a phone stays the phone card, which is already the slim row. There's no hover on phones, so tapping the pill opens the Live page, where the title is.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
