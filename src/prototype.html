@@ -1385,8 +1385,6 @@ button.mm-i:hover{color:var(--pebble)}
 #bp .up.ul-c{width:420px}
 #bp .up.ul-d,#bp .up.ul-e{border-radius:32px}
 #bp .up.ul-e{width:auto;overflow:visible}
-#bp .up.ul.m-card{width:auto}   /* phones: full width less 12px margins, like the phone card */
-#bp .up.ul-e.m-card{left:auto;max-width:calc(100% - 24px)}   /* E stays a small pill in the corner */
 #bp .up.ul .up-body{display:flex;align-items:center;gap:14px;padding:12px}
 #bp .up.ul-b .up-body{padding-right:40px}
 #bp .up.ul-c .up-body{gap:12px;padding:10px 8px 10px 10px}
@@ -2476,8 +2474,7 @@ function upHTML(kind, st, o) {
     // R10 (Mary, Dec 10): no Details drawer. The whole card is one link to the stream's row on the Live page; play/pause, LIVE and X sit above it.
     const go = S.opt.upDet === 'live';
     // R10.1 sprint (Dec 11): the five desktop directions from the Figma sprint board. Phones keep the R10 card.
-    // Mary (Dec 15): B, D, D2 and E switch on phones too. C on a phone is the phone card, which is already the slim row.
-    if (go && S.opt.upLook !== 'a' && !(mob && S.opt.upLook === 'c')) return lookHTML(S.opt.upLook, st, { over, title, sub, pp, ppAttr, toLive, paused, aria, close, mob });
+    if (go && !mob && S.opt.upLook !== 'a') return lookHTML(S.opt.upLook, st, { over, title, sub, pp, ppAttr, toLive, paused, aria, close });
     if (go) {
       const open = toLive ? `<a class="up-open" href="#livestream" data-uplive="${st.id}" aria-label="${esc(over)}: ${esc(title)}. Open on PBS.org Live"></a>` : '';
       return `<div class="up cmp ${sq ? 'sqa' : 'noimg'} ${mob ? 'm-card' : ''} ${toLive ? 'go' : ''} audio ${paused ? 'paused' : ''}" role="region" aria-label="${aria}">
@@ -2535,7 +2532,7 @@ function lookHTML(lk, st, x) {
   }
   // E: what's playing shows in a read-only card above, on hover or keyboard focus (the link's label already says it for screen readers)
   const pop = lk === 'e' ? `<div class="ul-pop" aria-hidden="true"><b>${esc(x.title)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ''}</div>` : '';
-  return `<div class="up cmp ul ul-${lk} ${x.mob ? 'm-card' : ''} ${lk === 'c' ? 'ul-chip' : 'ul-txt'} ${x.toLive ? 'go' : ''} ${P.ulPopX ? 'pop-x' : ''} audio ${x.paused ? 'paused' : ''}" role="region" aria-label="${x.aria}">${pop}<div class="up-body">${open}${body}</div></div>`;
+  return `<div class="up cmp ul ul-${lk} ${lk === 'c' ? 'ul-chip' : 'ul-txt'} ${x.toLive ? 'go' : ''} ${P.ulPopX ? 'pop-x' : ''} audio ${x.paused ? 'paused' : ''}" role="region" aria-label="${x.aria}">${pop}<div class="up-body">${open}${body}</div></div>`;
 }
 function floatPlayer(el) {
   const st = P.id ? byId(P.id) : null;
@@ -3022,7 +3019,7 @@ const UPD_NOTE = { key:'upDet', title:'Floating player: getting to details', sub
   ['pill','Details button (R7.2)','A labelled Details pill next to pause opens the schedule and the station’s other streams. A thin progress bar runs along the bottom.'],
   ['link','Stream name opens details','The stream name (WXXI CLASSICAL) is a text link that opens the schedule; no Details pill and no progress bar. The card gets quieter and the title gets more room.'] ],
   why:'Mary (Dec 10): the Live page already shows everything the drawer did, each stream’s program and the station’s other streams, so the drawer was a second design for the same information, and the hardest part of the card to build (it changes the card’s height, needs its own focus handling and phone layout). With no schedule as the default, it mostly said “No schedule available.” Making the whole card the way in follows Iko’s suggestion and how people already use mini players in music and video apps, and it gives phones a big target. It’s built as one link with the buttons on top, so screen readers hear “WXXI Jazz: Impressions. Open on PBS.org Live,” then Pause and Close. Earlier, Amy (Dec 4): the card is a lot to take in. Fewer controls make the title the clear first read. The trade-off is that a link styled in caps is easier to miss than a labelled button, so this one is worth a quick check with people. On every floating card the X now sits in the upper-right corner as a 12px icon with a 32px tap area, which frees the controls column for play/pause.' };
-const ULOOK_NOTE = { key:'upLook', title:'Floating player look', sub:'R10.1 sprint, Dec 11 · desktop and phone (C on a phone is the phone card) · play a radio card', opts:[
+const ULOOK_NOTE = { key:'upLook', title:'Floating player look', sub:'R10.1 sprint, Dec 11 · desktop · play a radio card', opts:[
   ['a','Current (R10)','Four stacked lines: LIVE badge and stream name, title, subtitle, with pause in its own column and X. 500px wide.',false,'A'],
   ['b','Play on the logo','Play/pause is a 28px white circle in the corner of the logo tile, like album art in music apps, so the card loses its control column. The station and Live sit quietly above a two-line title, the biggest thing on the card. 380px, close to the 402px video mini player.',false,'B'],
   ['c','Slim row','Small logo tile, the outlined LIVE chip and the station, the title on one line, then a 40px white play/pause and X. The shortest card with a logo, about 72px tall, and the clearest play/pause.',true,'C'],
