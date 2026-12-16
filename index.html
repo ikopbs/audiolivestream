@@ -2165,7 +2165,7 @@ function liveBlock(stn) {
   const st = P.id ? byId(P.id) : null;
   const audioHero = st && st.station === stn && audioActive() && stageMode();
   return `<div class="lv-player-wrap">${audioHero ? audioStage(st, S.opt.liveClick === 'banner') : tvPlayer(stn)}</div>
-    ${eventsOn() ? `<div class="evsec ${S.opt.density === 'compact' ? 'compact' : ''}">${eventsRow(stn)}</div>` : ''}
+    ${eventsOn() ? `<div class="evsec">${eventsRow(stn)}</div>` : ''}
     <section class="sched ${S.opt.density === 'compact' ? 'compact' : ''} ${eventsOn() ? 'after-ev' : ''}"><div class="sched-h"><h2><span class="live-dot"></span>${stn} Live TV Schedule</h2><a>On Air Schedule ↗</a><span class="tz">Timezone: ${STN[stn].tzName}</span></div>
       ${grid(stn)}
       <p class="disclaim">Livestreams may follow a different schedule than your on-air broadcast.${TVS[stn][0].sample ? ' WTJX TV listings in this prototype are samples.' : ''}</p></section>
@@ -3008,9 +3008,9 @@ const BANNER_NOTE = { key:'banner', title:'Cookie and promo banners (bottom play
   ['yield','Player sits above the banners','The banners keep their place at the bottom of the screen and the player rises above them. Dismissing a banner drops the player back down.'],
   ['none','No coordination (today’s code)','Both are fixed to the bottom with nothing between them, so the cookie banner covers the player until it’s dismissed.'] ],
   why:'On pbs.org the cookie banner (Ketch) and the PromoBadge are both fixed to the bottom of the screen, and nothing in the code coordinates them: no shared height variable, no body padding. The site already overrides Ketch’s banner styles, so it can also move it up. Below 768px the PromoBadge is a band at the top of the page, so on phones only the cookie banner meets the player.' };
-const DENSITY_NOTE = { key:'density', title:'Row height on Live TV', sub:'Turn on Live events under Scenarios', opts:[
-  ['std','Standard rows','The schedule’s 136px rows and 135px event cards, as on pbs.org today.'],
-  ['compact','Compact rows','Schedule rows drop to 84px: title and time, with the play icon left out (the whole cell still plays). Event cards drop to 96px. Live events, TV and radio sit closer to one screen.',true] ],
+const DENSITY_NOTE = { key:'density', title:'Row height on Live TV', sub:'Schedule rows only', opts:[
+  ['std','Standard rows','The schedule’s 136px rows, as on pbs.org today.'],
+  ['compact','Compact rows','Schedule rows drop to 84px: title and time, with the play icon left out (the whole cell still plays). Live event cards keep their size (Iko, Dec 16). TV and radio sit closer to one screen.',true] ],
   why:'With live events, TV channels and radio, Live TV gets long. Compact rows show more of it on landing; the cost is room for longer titles, which cut off sooner.' };
 const UP_NOTE = { key:'player', title:'Player on PBS.org', sub:'Design team, Dec 2', opts:[
   ['float','Floating player, lower right','One player for both radio and the video that follows you around the site: a card in the lower-right corner, built from the Floating Video Player. Start radio, or scroll away from a video that’s playing (Watch Now on the home page, or Live TV), and it moves into the card. Press ↖ to go back to the full video player; Details opens what’s next. The radio card opens the Live page.',true],
