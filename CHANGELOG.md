@@ -38,6 +38,7 @@ Each round is tagged as a GitHub release (R1, R2, …). Options cut in a round a
   - Play and pause in the floating player only control playback. On the Live page they no longer scroll you back up to the player area, and on iPhone a tap on the icons can't open the Live page.
   - The live dot on the floating player chip is PBS Red, the same as every other live dot.
   - Compact rows only shorten the schedule rows (TV and radio). Live event cards keep their full size.
+  - On phones, compact rows are 84px, the same as desktop (they were 72px), so the channel logo, name, frequency and Now Playing bars have room.
 - Mini player icon: the small box sits in the lower right.
 - Row height on Live TV: Compact rows is the recommendation and the default.
 - No "(stream) paused while video plays" message (Iko, Dec 11): starting a video still pauses the radio, and the floating player swapping to the video says so.
